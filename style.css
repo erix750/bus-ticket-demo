@@ -7026,3 +7026,338 @@ html[data-theme="dark"] .available-trip-seats {
             url("assets/wayline-coach-rwanda-hills.png") center 55% / cover no-repeat;
     }
 }
+
+.site-header {
+    background: #07172b;
+    box-shadow: 0 8px 26px rgba(2, 10, 22, 0.32);
+}
+
+.header-inner {
+    width: min(100% - 40px, 1280px);
+    gap: clamp(14px, 2vw, 30px);
+}
+
+.header-inner > .brand {
+    margin-right: 0;
+}
+
+.desktop-header-nav {
+    display: flex !important;
+    margin-left: auto;
+}
+
+.desktop-header-nav .nav-link {
+    color: #e4ebf4;
+}
+
+.desktop-header-nav .nav-link:hover,
+.desktop-header-nav .nav-link.is-active {
+    color: #ff9a45;
+}
+
+.desktop-header-nav .nav-link[data-page-link="company"] {
+    padding: 9px 13px;
+    border: 1px solid rgba(255, 154, 69, 0.6);
+    border-radius: 9px;
+}
+
+.desktop-header-nav .nav-link[data-page-link="company"]:hover,
+.desktop-header-nav .nav-link[data-page-link="company"].is-active {
+    background: rgba(255, 154, 69, 0.12);
+}
+
+.hero-landing {
+    background:
+        linear-gradient(90deg, rgba(5, 18, 35, 0.92) 0%, rgba(5, 18, 35, 0.69) 48%, rgba(5, 18, 35, 0.12) 100%),
+        url("assets/wayline-coach-rwanda-hills.png") center 48% / cover no-repeat;
+}
+
+.hero-eyebrow {
+    color: #ff9a45;
+}
+
+.hero-landing .hero-copy > p:not(.eyebrow) {
+    max-width: 56ch;
+    white-space: normal;
+}
+
+.hero-trip-action .button-primary,
+.available-trip-card .button-primary {
+    border-color: #f1862c;
+    background: #f1862c;
+    color: #111d2c;
+    font-weight: 800;
+}
+
+.hero-trip-action .button-primary:hover:not(:disabled),
+.available-trip-card .button-primary:hover:not(:disabled) {
+    border-color: #ffad68;
+    background: #ffad68;
+}
+
+.home-trust {
+    width: 100%;
+    margin: 0;
+    padding: clamp(34px, 5vw, 64px) max(20px, calc((100% - 1280px) / 2)) 58px;
+    color: #f2f5f9;
+    background: #081a30;
+}
+
+.home-trust-heading {
+    margin: 0 0 18px;
+    padding: 0 0 20px;
+    border: 0;
+    border-bottom: 1px solid #28415e;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.home-trust-heading .eyebrow {
+    color: #ff9a45;
+}
+
+.home-trust-heading h2 {
+    color: #fff;
+}
+
+.home-trust-heading > p {
+    color: #c4d0de;
+}
+
+.home-demo-notice:not([hidden]) {
+    margin: 0 0 18px;
+    padding: 13px 16px;
+    border: 1px solid rgba(255, 154, 69, 0.55);
+    border-radius: 12px;
+    color: #ffe0c4;
+    background: rgba(241, 134, 44, 0.12);
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.home-route-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.home-route-card.available-trip-card {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    gap: 9px;
+    padding: 0 0 18px;
+    border: 1px solid #29415e;
+    border-radius: 18px;
+    color: #f2f5f9;
+    background: #10243d;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+    cursor: default;
+}
+
+.home-route-card.available-trip-card > :not(.available-trip-image) {
+    margin-right: 18px;
+    margin-left: 18px;
+}
+
+.available-trip-image {
+    width: 100%;
+    height: 190px;
+    margin: 0 !important;
+    overflow: hidden;
+    background: #d6dde5;
+}
+
+.available-trip-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.available-trip-image-placeholder {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #dce2e9, #bcc7d3);
+}
+
+.available-trip-placeholder-icon {
+    display: grid;
+    width: 72px;
+    height: 48px;
+    place-items: center;
+    border: 2px solid #657487;
+    border-radius: 12px 12px 8px 8px;
+    color: #4c5c6e;
+    background: rgba(255, 255, 255, 0.38);
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+}
+
+.available-trip-company {
+    margin-top: 6px !important;
+    margin-bottom: 0;
+    color: #ffad68;
+    font-size: 0.88rem;
+    font-weight: 800;
+}
+
+.available-trip-card .home-route-name {
+    margin-top: 0;
+    margin-bottom: 0;
+    color: #fff;
+    font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.available-trip-stops,
+.available-trip-timing {
+    margin-top: 0;
+    margin-bottom: 0;
+    color: #c4d0de;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.available-trip-seats {
+    margin-top: 0;
+    margin-bottom: 0;
+    color: #ffbd82;
+    font-size: 0.86rem;
+    font-weight: 750;
+}
+
+.available-trip-card .home-route-fare {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 4px;
+    margin-bottom: 0;
+    color: #fff;
+}
+
+.available-trip-card .home-route-fare-label {
+    color: #c4d0de;
+}
+
+.available-trip-card .home-route-action {
+    width: calc(100% - 36px);
+    margin-top: 6px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.available-trip-card .demo-trip-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-route-empty {
+    border-color: #40546b;
+    color: #d5deea;
+    background: #10243d;
+}
+
+.home-trust-points {
+    margin-top: 26px;
+}
+
+.home-trust-card {
+    border-color: #29415e;
+    background: #10243d;
+}
+
+.home-trust-card h3 {
+    color: #fff;
+}
+
+.home-trust-card p,
+.home-company-empty {
+    color: #c4d0de;
+}
+
+.home-trust-icon {
+    color: #10243d;
+    background: #ff9a45;
+}
+
+.home-company-chip {
+    border-color: #40546b;
+    color: #e4ebf4;
+    background: #172f4c;
+}
+
+@media (min-width: 900px) {
+    .header-menu-toggle {
+        display: none !important;
+    }
+
+    .desktop-header-nav {
+        display: flex !important;
+    }
+}
+
+@media (max-width: 899px) {
+    .desktop-header-nav {
+        display: none !important;
+    }
+
+    .header-inner {
+        width: calc(100% - 28px);
+        min-height: 68px;
+        flex-wrap: nowrap;
+    }
+
+    .header-inner > .brand {
+        margin-right: auto;
+    }
+
+    .header-menu-toggle {
+        display: inline-flex !important;
+        margin-left: 0;
+    }
+
+    .header-menu-panel:not([hidden]) {
+        border-color: #29415e;
+        background: #10243d;
+    }
+
+    .header-menu-panel .nav-link {
+        color: #f2f5f9;
+    }
+
+    .header-menu-panel .nav-link:hover,
+    .header-menu-panel .nav-link.is-active {
+        color: #ffad68;
+        background: #172f4c;
+    }
+
+    .header-menu-panel .header-page-nav {
+        display: grid;
+    }
+}
+
+@media (max-width: 700px) {
+    .home-route-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-trust-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .available-trip-image {
+        height: 176px;
+    }
+
+    .hero-landing .hero-copy > p:not(.eyebrow) {
+        max-width: 42ch;
+        font-size: 1rem;
+    }
+}

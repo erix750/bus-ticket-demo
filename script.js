@@ -1605,12 +1605,15 @@ function renderHomeTrustCues() {
     }
 
     const routeHighlights = document.getElementById("homeRouteHighlights");
+    const demoNotice = document.getElementById("homeDemoNotice");
     routeHighlights.replaceChildren();
 
     if (!availableBuses.length) {
-        routeHighlights.appendChild(makeElement("p", "home-route-empty", "No trips are available right now. Please check again later."));
+        demoNotice.hidden = false;
+        renderDemoTripCards(routeHighlights);
         return;
     }
+    demoNotice.hidden = true;
 
     availableBuses.slice().sort(function(first, second) {
         return first.date.localeCompare(second.date) ||
@@ -1624,10 +1627,14 @@ function renderHomeTrustCues() {
         const imageWrap = makeElement("div", "available-trip-image");
         const companyImage = makeCompanyLogo(bus, "available-trip-photo");
         if (companyImage) {
+            companyImage.alt = bus.company + " bus or company photo";
+            companyImage.onerror = function() {
+                imageWrap.classList.add("available-trip-image-placeholder");
+                imageWrap.replaceChildren(makeElement("span", "available-trip-placeholder-icon", "BUS"));
+            };
             imageWrap.appendChild(companyImage);
         } else {
-            imageWrap.classList.add("available-trip-image-placeholder");
-            imageWrap.appendChild(makeElement("span", "available-trip-placeholder-icon", "BUS"));
+            showAvailableTripPlaceholder(imageWrap);
         }
 
         const company = makeElement("p", "available-trip-company", bus.company);
@@ -1659,6 +1666,63 @@ function renderHomeTrustCues() {
 
         card.append(imageWrap, company, route, stopsText, timing, seats, fare, action);
         routeHighlights.appendChild(card);
+    });
+}
+
+function showAvailableTripPlaceholder(imageWrap) {
+    imageWrap.classList.add("available-trip-image-placeholder");
+    imageWrap.replaceChildren(makeElement("span", "available-trip-placeholder-icon", "BUS"));
+}
+
+function renderDemoTripCards(container) {
+    const sampleTrips = [
+        {
+            company: "Fictional Demo Operator",
+            from: "Kigali",
+            to: "Musanze",
+            stops: ["Rulindo", "Gakenke"],
+            departureTime: "08:00",
+            fare: 3000,
+            seats: 32
+        },
+        {
+            company: "Fictional Transport Company",
+            from: "Kigali",
+            to: "Rubavu",
+            stops: ["Muhanga", "Karongi"],
+            departureTime: "09:00",
+            fare: 4500,
+            seats: 40
+        },
+        {
+            company: "Fictional City Express",
+            from: "Kigali",
+            to: "Nyagatare",
+            stops: ["Rwamagana", "Kayonza"],
+            departureTime: "10:00",
+            fare: 5000,
+            seats: 45
+        }
+    ];
+
+    sampleTrips.forEach(function(trip) {
+        const card = makeElement("article", "home-route-card available-trip-card demo-trip-card");
+        const imageWrap = makeElement("div", "available-trip-image");
+        showAvailableTripPlaceholder(imageWrap);
+        const company = makeElement("p", "available-trip-company", trip.company);
+        const route = makeElement("h3", "home-route-name", routeUtils.formatRoute(trip.from, trip.to));
+        const stops = makeElement("p", "available-trip-stops", "Stops: " + trip.stops.join(" → "));
+        const timing = makeElement("p", "available-trip-timing", "Sample departure · " + trip.departureTime);
+        const seats = makeElement("p", "available-trip-seats", "Sample availability · " + trip.seats + " seats");
+        const fare = makeElement("p", "home-route-fare");
+        fare.append(
+            makeElement("span", "home-route-fare-label", "Sample fare"),
+            makeElement("strong", "", formatFare(trip.fare))
+        );
+        const action = makeElement("a", "button button-primary home-route-action demo-trip-action", "View Trip");
+        action.href = "demo.html";
+        card.append(imageWrap, company, route, stops, timing, seats, fare, action);
+        container.appendChild(card);
     });
 }
 

@@ -93,6 +93,12 @@
         };
     }
 
+    function isMissingCompanyVerificationColumn(error) {
+        return error &&
+            ["42703", "PGRST204"].includes(error.code) &&
+            /wayline_verified|transport_license_valid_until/.test(error.message || "");
+    }
+
     function mapBooking(record, companyView) {
         const passengerNames = Array.isArray(record.passenger_names)
             ? record.passenger_names.map(function(name) { return String(name).trim(); }).filter(Boolean)
@@ -128,11 +134,24 @@
     }
 
     async function loadBuses() {
-        const result = await supabase
+        let result = await supabase
             .from("buses")
             .select("*, companies(name, logo_data, wayline_verified, transport_license_valid_until)")
             .order("travel_date")
             .order("departure_time");
+
+        if (result.error && isMissingCompanyVerificationColumn(result.error)) {
+            console.warn(
+                "Company verification columns are missing from Supabase; loading trips without verification badges.",
+                result.error
+            );
+            result = await supabase
+                .from("buses")
+                .select("*, companies(name, logo_data)")
+                .order("travel_date")
+                .order("departure_time");
+        }
+
         return throwIfError(result).map(mapBus);
     }
 

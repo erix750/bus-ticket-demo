@@ -52,7 +52,7 @@
                 : ["home", "booking", "company", "about", "contact"].includes(fragment)
                     ? fragment
                     : homePage ? "home" : "";
-        menuPanel.querySelectorAll("[data-site-page], [data-page-link]").forEach(function(link) {
+        document.querySelectorAll(".header-page-nav [data-site-page], .header-page-nav [data-page-link]").forEach(function(link) {
             const page = link.dataset.sitePage || link.dataset.pageLink;
             const isCurrent = page === currentPage;
             link.classList.toggle("is-active", isCurrent);

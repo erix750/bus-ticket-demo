@@ -40,6 +40,11 @@
                 <img class="brand-mark" src="icons/wayline-192.png" alt="" aria-hidden="true">
                 <span>WAYLINE</span>
             </a>
+            <nav class="header-page-nav desktop-header-nav" aria-label="Main navigation">
+                <a class="nav-link is-active" href="#home" data-page-link="home" aria-current="page">Trips</a>
+                <a class="nav-link" href="#contact" data-page-link="contact">Help</a>
+                <a class="nav-link" href="#company" data-page-link="company">Company Sign In</a>
+            </nav>
             <button class="header-button header-menu-toggle" id="siteMenuToggle" type="button" aria-label="Menu" title="Menu" aria-controls="siteMenuPanel" aria-expanded="false">
                     <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
             </button>
@@ -297,7 +302,7 @@
                     </div>
                     <p>Choose a company and trip, then select your boarding point and destination.</p>
                 </div>
-                <p class="demo-preview-link"><a href="demo.html">Open the clearly labeled demo preview</a></p>
+                <p class="home-demo-notice" id="homeDemoNotice" hidden>DEMO — Sample companies and trips; not available for real booking.</p>
                 <div class="home-route-grid" id="homeRouteHighlights" aria-live="polite">
                     <p class="home-route-empty">Loading available bus trips...</p>
                 </div>

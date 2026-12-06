@@ -45,11 +45,9 @@
             </button>
             <div class="header-menu-panel" id="siteMenuPanel" hidden>
                 <nav class="header-page-nav" aria-label="Main navigation">
-                    <a class="nav-link is-active" href="#home" data-page-link="home" aria-current="page">Home</a>
-                    <a class="nav-link" href="#booking" data-page-link="booking">Book a Ticket</a>
-                    <a class="nav-link" href="#company" data-page-link="company">Company Portal</a>
-                    <a class="nav-link" href="#about" data-page-link="about">About Us</a>
-                    <a class="nav-link" href="#contact" data-page-link="contact">Contact Us</a>
+                    <a class="nav-link is-active" href="#home" data-page-link="home" aria-current="page">Trips</a>
+                    <a class="nav-link" href="#contact" data-page-link="contact">Help</a>
+                    <a class="nav-link" href="#company" data-page-link="company">Company Sign In</a>
                 </nav>
                 <div class="site-controls" role="group" aria-label="Website settings">
                     <button class="header-button icon-button" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
@@ -263,29 +261,12 @@
             <section class="intro hero-landing" aria-labelledby="page-title">
                 <div class="hero-copy">
                     <p class="eyebrow hero-eyebrow">Rwanda’s bus booking</p>
-                    <h1 id="page-title">Book bus tickets across Rwanda</h1>
-                    <p>No account needed to book.</p>
+                    <h1 id="page-title">All Your Bus Travel Options, In One Place.</h1>
+                    <p>Browse real trips published by transport companies and book directly, with no passenger account required.</p>
                 </div>
-                <form class="hero-search" id="heroSearchForm" aria-label="Search bus schedules">
-                    <div class="field">
-                        <label for="heroFrom">Leaving from</label>
-                        <input type="text" id="heroFrom" name="from" maxlength="60" placeholder="Departure city" autocomplete="address-level2" required>
-                    </div>
-                    <div class="field">
-                        <label for="heroTo">Going to</label>
-                        <input type="text" id="heroTo" name="to" maxlength="60" placeholder="Destination city" autocomplete="off" required>
-                    </div>
-                    <div class="field">
-                        <label for="heroDate">Travel date</label>
-                        <input type="date" id="heroDate" name="date" required>
-                    </div>
-                    <div class="field">
-                        <label for="heroPassengers">Passengers</label>
-                        <input type="number" id="heroPassengers" name="passengers" min="1" max="20" value="1" required>
-                    </div>
-                    <div id="heroPassengerNames" class="hero-passenger-names"></div>
-                    <button class="button button-primary" type="submit">Search buses <span aria-hidden="true">→</span></button>
-                </form>
+                <div class="hero-trip-action">
+                    <a class="button button-primary" href="#availableBusTrips">View available trips <span aria-hidden="true">↓</span></a>
+                </div>
                 <section class="company-staff-management" id="companyStaffManagement" hidden aria-labelledby="companyStaffTitle">
                     <h4 id="companyStaffTitle">Company staff access</h4>
                     <p class="field-hint">Only the owner can assign roles. Staff must have a confirmed Wayline account and two-step verification.</p>
@@ -308,15 +289,17 @@
                     </form>
                 </section>
             </section>
-            <section class="home-trust" aria-labelledby="homeTrustTitle">
+            <section class="home-trust" id="availableBusTrips" aria-labelledby="homeTrustTitle">
                 <div class="home-trust-heading">
                     <div>
-                        <p class="eyebrow">PLAN WITH CONFIDENCE</p>
-                        <h2 id="homeTrustTitle">See what’s available</h2>
+                        <p class="eyebrow">PUBLISHED BY TRANSPORT COMPANIES</p>
+                        <h2 id="homeTrustTitle">Available Bus Trips</h2>
                     </div>
-                    <p>Routes and starting fares are based on current published schedules.</p>
+                    <p>Choose a company and trip, then select your boarding point and destination.</p>
                 </div>
-                <div class="home-route-grid" id="homeRouteHighlights" aria-live="polite"></div>
+                <div class="home-route-grid" id="homeRouteHighlights" aria-live="polite">
+                    <p class="home-route-empty">Loading available bus trips...</p>
+                </div>
                 <div class="home-trust-points">
                     <article class="home-trust-card home-company-proof">
                         <span class="home-trust-icon" aria-hidden="true">✓</span>
@@ -544,6 +527,10 @@
                 <div class="field">
                     <label for="seatCount">Passengers</label>
                     <input type="number" id="seatCount" name="seatCount" min="1" max="20" value="1" required>
+                </div>
+                <div class="field field-wide" id="bookingPassengerNamesWrap" hidden>
+                    <p class="field-label">Passenger names</p>
+                    <div id="bookingPassengerNames" class="checkout-passenger-list"></div>
                 </div>
                 <div class="field field-wide form-action">
                     <button class="button button-primary" type="submit">Search buses <span aria-hidden="true">&#8594;</span></button>

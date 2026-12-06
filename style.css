@@ -6827,3 +6827,202 @@ html[data-theme="dark"] .not-found-page #message {
         grid-column: 1 / -1;
     }
 }
+
+.hero-trip-action {
+    width: min(100% - 40px, 1280px);
+    margin: 0 auto clamp(28px, 5vh, 48px);
+}
+
+.hero-trip-action .button {
+    min-height: 48px;
+}
+
+.available-trip-card {
+    min-height: 0;
+    overflow: hidden;
+    cursor: default;
+}
+
+.available-trip-image {
+    width: 100%;
+    height: 148px;
+    overflow: hidden;
+    margin: -18px -18px 2px;
+    width: calc(100% + 36px);
+    background: #dfe7f1;
+}
+
+.available-trip-photo {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.available-trip-image-placeholder {
+    display: grid;
+    place-items: center;
+    background:
+        linear-gradient(135deg, rgba(23, 63, 112, 0.96), rgba(31, 82, 139, 0.82)),
+        #173f70;
+}
+
+.available-trip-placeholder-icon {
+    display: grid;
+    width: 78px;
+    height: 42px;
+    place-items: center;
+    border: 3px solid #f4d63f;
+    border-radius: 12px 12px 8px 8px;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    box-shadow: 0 8px 20px rgba(5, 15, 28, 0.24);
+}
+
+.available-trip-company {
+    margin: 2px 0 0;
+    color: #d97706;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.available-trip-card .home-route-name {
+    margin: 0;
+    line-height: 1.25;
+}
+
+.available-trip-stops,
+.available-trip-timing,
+.available-trip-seats {
+    margin: 0;
+    color: #526276;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.available-trip-seats {
+    color: #173f70;
+    font-weight: 800;
+}
+
+.available-trip-card .home-route-fare {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid #edf1f5;
+}
+
+.available-trip-action {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 4px;
+    justify-content: center;
+}
+
+.booking-passenger-field {
+    min-width: 0;
+}
+
+.booking-passenger-field input {
+    width: 100%;
+}
+
+html[data-theme="dark"] .available-trip-card,
+html[data-theme="dark"] .available-trip-card .home-route-fare {
+    border-color: #31445a;
+}
+
+html[data-theme="dark"] .available-trip-stops,
+html[data-theme="dark"] .available-trip-timing {
+    color: #c6d1de;
+}
+
+html[data-theme="dark"] .available-trip-seats {
+    color: #f4d63f;
+}
+
+@media (max-width: 620px) {
+    .hero-trip-action {
+        width: calc(100% - 36px);
+    }
+
+    .hero-trip-action .button {
+        width: 100%;
+    }
+
+    .home-route-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .available-trip-card {
+        width: 100%;
+        min-height: 0;
+    }
+
+    .available-trip-image {
+        height: 132px;
+    }
+
+    .available-trip-card .home-route-fare {
+        align-items: center;
+    }
+}
+
+.hero-landing {
+    background:
+        linear-gradient(90deg, rgba(8, 24, 48, 0.94) 0%, rgba(8, 24, 48, 0.72) 48%, rgba(8, 24, 48, 0.12) 100%),
+        url("assets/wayline-coach-rwanda-hills.png") center 48% / cover no-repeat;
+}
+
+@media (min-width: 900px) {
+    .header-menu-toggle {
+        display: none !important;
+    }
+
+    .hero-landing {
+        min-height: 620px;
+    }
+
+    .hero-copy {
+        max-width: 720px;
+        margin-left: max(40px, calc((100% - 1280px) / 2));
+        margin-right: auto;
+        padding-top: 92px;
+    }
+
+    .hero-copy h1 {
+        max-width: 11ch;
+        font-size: clamp(3.8rem, 5.4vw, 6rem);
+    }
+
+    .hero-trip-action {
+        max-width: 1280px;
+        margin-top: auto;
+        margin-bottom: 52px;
+    }
+
+    .home-route-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .available-trip-card {
+        min-height: 420px;
+    }
+}
+
+@media (max-width: 899px) {
+    .header-menu-toggle {
+        display: inline-flex !important;
+    }
+
+    .hero-landing {
+        min-height: 520px;
+        background:
+            linear-gradient(180deg, rgba(8, 24, 48, 0.82) 0%, rgba(8, 24, 48, 0.58) 55%, rgba(8, 24, 48, 0.78) 100%),
+            url("assets/wayline-coach-rwanda-hills.png") center 55% / cover no-repeat;
+    }
+}

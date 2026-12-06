@@ -298,21 +298,6 @@ if (pageViews.some(function(view) { return view.dataset.pageView === initialPage
     navigateToPage(initialPage, false);
 }
 
-if (initialPage === "booking" && !passengerNames.length) {
-    window.history.replaceState(null, "", "?passengerNamesRequired=1#home");
-}
-if (new URLSearchParams(window.location.search).get("passengerNamesRequired") === "1") {
-    window.requestAnimationFrame(function() {
-        const heroForm = document.getElementById("heroSearchForm");
-        if (!heroForm.querySelector(".hero-search-message")) {
-            const message = document.createElement("p");
-            message.className = "form-message hero-search-message";
-            message.textContent = "Enter passenger names to continue.";
-            message.setAttribute("role", "alert");
-            heroForm.prepend(message);
-        }
-    });
-}
 
 function showPasswordRecoveryForm() {
     document.getElementById("partnerLoginForm").hidden = true;
@@ -1255,8 +1240,6 @@ function isTripUpcoming(bus) {
 const today = getRwandaDateTime().date;
 document.getElementById("date").min = today;
 document.getElementById("busDate").min = today;
-document.getElementById("heroDate").min = today;
-document.getElementById("heroDate").value = today;
 const routeDistanceInput = document.getElementById("routeDistance");
 const routeDistanceStatus = document.getElementById("routeDistanceStatus");
 const calculateRouteDistanceButton = document.getElementById("calculateRouteDistance");
@@ -1279,8 +1262,8 @@ function normalizedText(value) {
     return value.trim().toLocaleLowerCase();
 }
 
-function formatBookingReference(bookingId) {
-    return String(bookingId).replace(/-/g, "").slice(0, 12).toUpperCase();
+function formatBookingReference(bookingOrId) {
+    return window.WaylineBookingUtils.formatBookingReference(bookingOrId);
 }
 
 function formatDate(date) {
@@ -1621,59 +1604,60 @@ function renderHomeTrustCues() {
         companyNames.appendChild(makeElement("span", "home-company-empty", "No trips are currently listed."));
     }
 
-    const routes = new Map();
-    availableBuses.forEach(function(bus) {
-        const key = routeUtils.normalizeCity(bus.from) + "::" + routeUtils.normalizeCity(bus.to);
-        let route = routes.get(key);
-        if (!route) {
-            route = {
-                from: bus.from,
-                to: bus.to,
-                fare: Number(bus.fare),
-                date: bus.date,
-                departureTime: bus.departureTime,
-                departures: 0
-            };
-            routes.set(key, route);
-        }
-        route.departures += 1;
-        route.fare = Math.min(route.fare, Number(bus.fare));
-        if (bus.date < route.date ||
-            (bus.date === route.date && bus.departureTime < route.departureTime)) {
-            route.date = bus.date;
-            route.departureTime = bus.departureTime;
-        }
-    });
-
     const routeHighlights = document.getElementById("homeRouteHighlights");
     routeHighlights.replaceChildren();
-    const featuredRoutes = Array.from(routes.values()).sort(function(first, second) {
-        return second.departures - first.departures ||
-            first.fare - second.fare ||
-            first.from.localeCompare(second.from);
-    }).slice(0, 3);
 
-    if (!featuredRoutes.length) {
-        routeHighlights.appendChild(makeElement("p", "home-route-empty", "No trips are currently listed."));
+    if (!availableBuses.length) {
+        routeHighlights.appendChild(makeElement("p", "home-route-empty", "No trips are available right now. Please check again later."));
         return;
     }
 
-    featuredRoutes.forEach(function(route) {
-        const card = makeElement("button", "home-route-card");
-        card.type = "button";
-        card.dataset.from = route.from;
-        card.dataset.to = route.to;
-        card.dataset.date = route.date;
-        const fare = makeElement("span", "home-route-fare");
+    availableBuses.slice().sort(function(first, second) {
+        return first.date.localeCompare(second.date) ||
+            first.departureTime.localeCompare(second.departureTime) ||
+            first.company.localeCompare(second.company);
+    }).forEach(function(bus) {
+        const stops = routeUtils.parseStops(bus.intermediateStops);
+        const card = makeElement("article", "home-route-card available-trip-card");
+        card.dataset.busId = bus.id;
+
+        const imageWrap = makeElement("div", "available-trip-image");
+        const companyImage = makeCompanyLogo(bus, "available-trip-photo");
+        if (companyImage) {
+            imageWrap.appendChild(companyImage);
+        } else {
+            imageWrap.classList.add("available-trip-image-placeholder");
+            imageWrap.appendChild(makeElement("span", "available-trip-placeholder-icon", "BUS"));
+        }
+
+        const company = makeElement("p", "available-trip-company", bus.company);
+        const route = makeElement("h3", "home-route-name", routeUtils.formatRoute(bus.from, bus.to));
+
+        const stopsText = makeElement(
+            "p",
+            "available-trip-stops",
+            "Stops: " + (stops.length ? stops.join(" → ") : "Direct trip")
+        );
+        const timing = makeElement(
+            "p",
+            "available-trip-timing",
+            formatDate(bus.date) + " · " + bus.departureTime
+        );
+        const seats = makeElement(
+            "p",
+            "available-trip-seats",
+            bus.availableSeats + (bus.availableSeats === 1 ? " seat available" : " seats available")
+        );
+        const fare = makeElement("p", "home-route-fare");
         fare.append(
-            makeElement("span", "home-route-fare-label", "From"),
-            makeElement("strong", "", formatFare(route.fare))
+            makeElement("span", "home-route-fare-label", "Starting fare"),
+            makeElement("strong", "", formatFare(bus.fare))
         );
-        card.append(
-            makeElement("strong", "home-route-name", routeUtils.formatRoute(route.from, route.to)),
-            fare,
-            makeElement("span", "home-route-action", "Search this route")
-        );
+        const action = makeElement("button", "button button-primary home-route-action available-trip-action", "View Trip");
+        action.type = "button";
+        action.dataset.busId = bus.id;
+
+        card.append(imageWrap, company, route, stopsText, timing, seats, fare, action);
         routeHighlights.appendChild(card);
     });
 }
@@ -1843,7 +1827,8 @@ function openDemoCheckout(busId, seatCount, baseFare, totalFare, selectedBus) {
         from: selectedBus.selectedFrom || bus.from,
         to: selectedBus.selectedTo || bus.to,
         stops: selectedBus.selectedStops || routeUtils.parseStops(bus.intermediateStops),
-        distanceKm: Number(selectedBus.selectedDistanceKm) || bus.routeDistanceKm
+        distanceKm: Number(selectedBus.selectedDistanceKm) || bus.routeDistanceKm,
+        idempotencyKey: window.WaylineBookingUtils.createBookingIdempotencyKey()
     };
     document.getElementById("checkoutRoute").textContent =
         bus.company + " | " + bus.name + " | " + routeUtils.formatRoute(pendingBooking.from, pendingBooking.to) +
@@ -2000,7 +1985,7 @@ function populateBookingReview(bus) {
         document.getElementById("paymentMethod").value + " (not processed)";
 }
 
-async function bookTrip(busId, seatCount, baseFare, totalFare, passengerNamesToSave, passengerPhone, paymentMethod, from, to) {
+async function bookTrip(busId, seatCount, baseFare, totalFare, passengerNamesToSave, passengerPhone, paymentMethod, from, to, idempotencyKey) {
     const bus = buses.find(function(item) { return item.id === busId; });
     const normalizedPhone = normalizeRwandaPhoneNumber(passengerPhone);
 
@@ -2028,7 +2013,8 @@ async function bookTrip(busId, seatCount, baseFare, totalFare, passengerNamesToS
         seatCount,
         paymentMethod,
         from,
-        to
+        to,
+        idempotencyKey
     );
     try {
         await refreshAppData();
@@ -2117,6 +2103,8 @@ document.getElementById("confirmBooking").addEventListener("click", async functi
     setBookingProgress(3);
     const confirmButton = event.currentTarget;
     confirmButton.disabled = true;
+    const originalButtonText = confirmButton.textContent;
+    confirmButton.textContent = "Saving reservation...";
     try {
         const booking = await bookTrip(
             pendingBooking.busId,
@@ -2127,7 +2115,8 @@ document.getElementById("confirmBooking").addEventListener("click", async functi
             passengerPhoneInput.value.trim(),
             paymentMethod.value,
             pendingBooking.from,
-            pendingBooking.to
+            pendingBooking.to,
+            pendingBooking.idempotencyKey
         );
         if (booking) {
             const bookingStatus = window.WaylineBookingStatus.describe(booking);
@@ -2156,7 +2145,7 @@ document.getElementById("confirmBooking").addEventListener("click", async functi
                     ? bookingStatus.nextStep + " " + booking.refreshWarning
                     : bookingStatus.nextStep;
             document.getElementById("bookingConfirmationReference").textContent =
-                formatBookingReference(booking.id);
+                formatBookingReference(booking);
             document.getElementById("copyBookingReferenceMessage").textContent = "";
             document.getElementById("bookingConfirmationDialog").showModal();
         } else {
@@ -2167,6 +2156,7 @@ document.getElementById("confirmBooking").addEventListener("click", async functi
         document.getElementById("searchMessage").textContent = error.message || "Could not save the booking. Please try again.";
     } finally {
         confirmButton.disabled = false;
+        confirmButton.textContent = originalButtonText;
     }
 });
 
@@ -2246,7 +2236,7 @@ function downloadPassengerManifest(bus) {
             routeUtils.formatRoute(booking.from, booking.to),
             booking.date,
             booking.departureTime,
-            formatBookingReference(booking.id),
+            formatBookingReference(booking),
             (booking.names || [booking.name]).join("; "),
             booking.phone,
             booking.seats,
@@ -2296,7 +2286,7 @@ function renderBookings() {
             booking.busName,
             booking.from,
             booking.to,
-            formatBookingReference(booking.id)
+            formatBookingReference(booking)
         ].join(" ").toLocaleLowerCase();
         return (!searchTerm || searchable.includes(searchTerm)) &&
             (requestedStatus === "all" || requestedStatus === status);
@@ -2336,7 +2326,7 @@ function renderBookings() {
             const reference = makeElement(
                 "p",
                 "ticket-reference",
-                "BOOKING REF  " + formatBookingReference(booking.id)
+                "BOOKING REF  " + formatBookingReference(booking)
             );
             const bookingStatus = window.WaylineBookingStatus.describe(booking);
             const details = makeElement(
@@ -2649,6 +2639,25 @@ async function removeSchedule(busId) {
 
 searchForm.addEventListener("submit", function(event) {
     event.preventDefault();
+    const count = Number(document.getElementById("seatCount").value);
+    const names = collectBookingPassengerNames();
+    if (!validatePassengerNames(names, count)) {
+        const firstInvalid = Array.from(bookingPassengerNames.querySelectorAll("input")).find(function(input) {
+            return !input.value.trim();
+        });
+        if (firstInvalid) {
+            firstInvalid.setCustomValidity("Enter this passenger's full name.");
+            firstInvalid.reportValidity();
+            firstInvalid.focus();
+        }
+        return;
+    }
+    passengerNames = names;
+    try {
+        sessionStorage.setItem("wayline-passenger-names", JSON.stringify(passengerNames));
+    } catch (error) {
+        console.error("Could not save passenger names for refresh.", error);
+    }
     searchMessage.textContent = "";
     document.getElementById("noResultsActions").hidden = true;
     performSearch();
@@ -2719,88 +2728,77 @@ function setBookingProgress(step) {
     });
 }
 
-heroSearchForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-    const count = Number(document.getElementById("heroPassengers").value);
-    const names = Array.from(document.querySelectorAll("#heroPassengerNames input")).map(function(input) {
-        return input.value.trim();
-    });
-    if (!validatePassengerNames(names, count)) {
-        const firstInvalid = Array.from(document.querySelectorAll("#heroPassengerNames input")).find(function(input) {
-            return !input.value.trim();
-        });
-        if (firstInvalid) {
-            firstInvalid.setCustomValidity("Enter this passenger's full name.");
-            firstInvalid.reportValidity();
-            firstInvalid.focus();
-        }
+const bookingSeatCount = document.getElementById("seatCount");
+const bookingPassengerNamesWrap = document.getElementById("bookingPassengerNamesWrap");
+const bookingPassengerNames = document.getElementById("bookingPassengerNames");
+let bookingNameDrafts = passengerNames.slice();
+
+function syncBookingPassengerFields() {
+    if (!bookingSeatCount || !bookingPassengerNamesWrap || !bookingPassengerNames) return;
+    const count = Number(bookingSeatCount.value);
+    if (!Number.isInteger(count) || count < 1) {
+        bookingPassengerNamesWrap.hidden = true;
         return;
     }
-    passengerNames = names;
-    try {
-        sessionStorage.setItem("wayline-passenger-names", JSON.stringify(passengerNames));
-    } catch (error) {
-        console.error("Could not save passenger names for refresh.", error);
-    }
-    document.getElementById("from").value = document.getElementById("heroFrom").value.trim();
-    document.getElementById("to").value = document.getElementById("heroTo").value.trim();
-    document.getElementById("date").value = document.getElementById("heroDate").value;
-    document.getElementById("seatCount").value = document.getElementById("heroPassengers").value;
-    companyFilter.value = "";
-    navigateToPage("booking");
-    window.requestAnimationFrame(function() {
-        searchForm.requestSubmit();
-    });
-});
-
-const heroPassengers = document.getElementById("heroPassengers");
-const heroPassengerNames = document.getElementById("heroPassengerNames");
-let heroNameDrafts = passengerNames.slice();
-
-function syncHeroPassengerFields() {
-    const count = Number(heroPassengers.value);
-    if (!Number.isInteger(count) || count < 1) return;
     const safeCount = Math.min(count, 20);
-    Array.from(heroPassengerNames.querySelectorAll("input")).forEach(function(input, index) {
-        heroNameDrafts[index] = input.value;
+    Array.from(bookingPassengerNames.querySelectorAll("input")).forEach(function(input, index) {
+        bookingNameDrafts[index] = input.value;
     });
-    heroPassengerNames.replaceChildren();
+    bookingPassengerNames.replaceChildren();
     for (let index = 1; index <= safeCount; index++) {
         const field = document.createElement("div");
-        field.className = "field hero-passenger-field";
+        field.className = "field booking-passenger-field";
         const label = document.createElement("label");
-        label.htmlFor = "heroPassengerName" + index;
+        label.htmlFor = "bookingPassengerName" + index;
         label.textContent = "Passenger " + index + " full name";
         const input = document.createElement("input");
         input.type = "text";
-        input.id = "heroPassengerName" + index;
-        input.name = "heroPassengerName" + index;
+        input.id = "bookingPassengerName" + index;
+        input.name = "bookingPassengerName" + index;
         input.autocomplete = "name";
         input.maxLength = 80;
         input.required = true;
         input.placeholder = "Passenger " + index + " full name";
-        input.value = heroNameDrafts[index - 1] || (passengerNames[index - 1] || "");
+        input.value = bookingNameDrafts[index - 1] || "";
         input.addEventListener("input", function() {
-            heroNameDrafts[index - 1] = input.value;
+            bookingNameDrafts[index - 1] = input.value;
             input.setCustomValidity("");
         });
         field.append(label, input);
-        heroPassengerNames.appendChild(field);
+        bookingPassengerNames.appendChild(field);
     }
+    bookingPassengerNamesWrap.hidden = false;
 }
 
-heroPassengers.addEventListener("change", syncHeroPassengerFields);
-heroPassengers.addEventListener("input", syncHeroPassengerFields);
-syncHeroPassengerFields();
+function collectBookingPassengerNames() {
+    if (!bookingPassengerNames) return [];
+    return Array.from(bookingPassengerNames.querySelectorAll("input")).map(function(input) {
+        return input.value.trim();
+    });
+}
+
+if (bookingSeatCount) {
+    bookingSeatCount.addEventListener("change", syncBookingPassengerFields);
+    bookingSeatCount.addEventListener("input", syncBookingPassengerFields);
+}
+syncBookingPassengerFields();
 
 document.getElementById("homeRouteHighlights").addEventListener("click", function(event) {
-    const route = event.target.closest(".home-route-card");
-    if (!route) return;
-    document.getElementById("heroFrom").value = route.dataset.from;
-    document.getElementById("heroTo").value = route.dataset.to;
-    document.getElementById("heroDate").value = route.dataset.date;
-    document.getElementById("heroPassengers").value = "1";
-    heroSearchForm.requestSubmit();
+    const action = event.target.closest(".available-trip-action");
+    if (!action) return;
+    const bus = buses.find(function(item) { return item.id === action.dataset.busId; });
+    if (!bus) return;
+
+    document.getElementById("from").value = bus.from;
+    document.getElementById("to").value = bus.to;
+    document.getElementById("date").value = bus.date;
+    document.getElementById("seatCount").value = "1";
+    companyFilter.value = bus.company;
+    syncBookingPassengerFields();
+    navigateToPage("booking");
+    window.requestAnimationFrame(function() {
+        searchForm.requestSubmit();
+    });
 });
 
 busForm.addEventListener("submit", async function(event) {

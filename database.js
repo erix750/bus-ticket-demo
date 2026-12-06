@@ -99,6 +99,7 @@
             : [];
         return {
             id: record.id,
+            bookingReference: record.booking_reference || "",
             busId: record.bus_id,
             companyId: record.company_id || "",
             name: record.passenger_name,
@@ -637,7 +638,7 @@
         if (!throwIfError(result)) throw new Error("The schedule was not found or you do not have permission to remove it.");
     }
 
-    async function createBooking(bus, passengerNames, passengerPhone, seatCount, paymentMethod, origin, destination) {
+    async function createBooking(bus, passengerNames, passengerPhone, seatCount, paymentMethod, origin, destination, idempotencyKey) {
         const names = Array.isArray(passengerNames)
             ? passengerNames.map(function(name) { return String(name).trim(); })
             : [];
@@ -645,6 +646,9 @@
             return name.length < 1 || name.length > 80;
         })) {
             throw new Error("Enter one passenger name for each seat.");
+        }
+        if (typeof idempotencyKey !== "string" || idempotencyKey.trim().length < 32 || idempotencyKey.trim().length > 160) {
+            throw new Error("A secure booking request key is required. Reload the page and try again.");
         }
         const isFullRoute = !origin || !destination || (
             window.WaylineRouteUtils.normalizeCity(origin) === window.WaylineRouteUtils.normalizeCity(bus.from) &&
@@ -657,7 +661,8 @@
                 p_passenger_names: names,
                 p_passenger_phone: passengerPhone,
                 p_seat_count: seatCount,
-                p_payment_method: paymentMethod
+                p_payment_method: paymentMethod,
+                p_idempotency_key: idempotencyKey.trim()
             })
             : await supabase.rpc("book_bus_segment", {
                 p_bus_id: bus.id,
@@ -667,7 +672,8 @@
                 p_passenger_names: names,
                 p_passenger_phone: passengerPhone,
                 p_seat_count: seatCount,
-                p_payment_method: paymentMethod
+                p_payment_method: paymentMethod,
+                p_idempotency_key: idempotencyKey.trim()
             });
         const booking = throwIfError(result);
         return Object.assign(mapBooking(booking, false), {
@@ -703,6 +709,18 @@
     async function clearPassengerBookingSession() {
         const result = await passengerAuth.auth.signOut({ scope: "local" });
         throwIfError(result);
+    }
+
+    async function cancelPassengerBooking(reference) {
+        const cleanReference = String(reference || "").trim().toUpperCase();
+        if (!/^WL-[A-Z0-9]{12}$/.test(cleanReference) && !/^[A-F0-9]{8,32}$/.test(cleanReference)) {
+            throw new Error("Enter a valid booking reference.");
+        }
+        const result = await passengerAuth.rpc("cancel_booking_by_verified_passenger", {
+            p_reference: cleanReference,
+            p_idempotency_key: null
+        });
+        return throwIfError(result);
     }
 
     async function signIn(email, password) {
@@ -787,6 +805,7 @@
         verifyPassengerBookingOtp: verifyPassengerBookingOtp,
         findPassengerBooking: findPassengerBooking,
         clearPassengerBookingSession: clearPassengerBookingSession,
+        cancelPassengerBooking: cancelPassengerBooking,
         isValidEmail: isValidEmail,
         getPasswordValidationError: getPasswordValidationError,
         signIn: signIn,

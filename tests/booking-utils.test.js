@@ -4,7 +4,9 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
     normalizeRwandaPhoneNumber,
-    validatePassengerNames
+    validatePassengerNames,
+    formatBookingReference,
+    createBookingIdempotencyKey
 } = require("../booking-utils");
 
 test("normalizes valid Rwanda mobile numbers to international format", function() {
@@ -34,4 +36,14 @@ test("rejects missing, blank, overlong, or mismatched passenger names", function
     assert.equal(validatePassengerNames(["Amina"], 2), false);
     assert.equal(validatePassengerNames([null], 1), false);
     assert.equal(validatePassengerNames("Amina", 1), false);
+});
+
+test("formats dedicated and legacy booking references consistently", function() {
+    assert.equal(formatBookingReference({ bookingReference: "WL-ABC123DEF456" }), "WL-ABC123DEF456");
+    assert.equal(formatBookingReference("123e4567-e89b-12d3-a456-426614174000"), "WL-123E4567E89B");
+});
+
+test("creates a non-empty browser booking idempotency key", function() {
+    assert.equal(typeof createBookingIdempotencyKey(), "string");
+    assert.ok(createBookingIdempotencyKey().length >= 32);
 });

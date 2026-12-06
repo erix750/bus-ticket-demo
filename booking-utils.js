@@ -24,8 +24,34 @@
             });
     }
 
+    function formatBookingReference(bookingOrId) {
+        if (bookingOrId && typeof bookingOrId === "object") {
+            if (typeof bookingOrId.bookingReference === "string" && bookingOrId.bookingReference.trim()) {
+                return bookingOrId.bookingReference.trim().toUpperCase();
+            }
+            bookingOrId = bookingOrId.id;
+        }
+        const uuidPart = String(bookingOrId || "").replace(/[^a-fA-F0-9]/g, "").toUpperCase();
+        return uuidPart ? "WL-" + uuidPart.slice(0, 12) : "";
+    }
+
+    function createBookingIdempotencyKey() {
+        if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+            return crypto.randomUUID();
+        }
+        if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+            const bytes = crypto.getRandomValues(new Uint8Array(16));
+            return Array.from(bytes, function(byte) {
+                return byte.toString(16).padStart(2, "0");
+            }).join("");
+        }
+        throw new Error("This browser cannot generate a secure booking request key.");
+    }
+
     return Object.freeze({
         normalizeRwandaPhoneNumber: normalizeRwandaPhoneNumber,
-        validatePassengerNames: validatePassengerNames
+        validatePassengerNames: validatePassengerNames,
+        formatBookingReference: formatBookingReference,
+        createBookingIdempotencyKey: createBookingIdempotencyKey
     });
 });

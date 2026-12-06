@@ -60,8 +60,8 @@
         });
     }
 
-    function formatBookingReference(bookingId) {
-        return String(bookingId).replace(/-/g, "").slice(0, 12).toUpperCase();
+    function formatBookingReference(bookingOrId) {
+        return window.WaylineBookingUtils.formatBookingReference(bookingOrId);
     }
 
     function formatFare(amount) {
@@ -90,7 +90,7 @@
             const reference = makeElement(
                 "p",
                 "ticket-reference",
-                "BOOKING REF  " + formatBookingReference(booking.id)
+                "BOOKING REF  " + formatBookingReference(booking)
             );
             const details = makeElement(
                 "p",
@@ -117,7 +117,7 @@
             const copyButton = makeElement("button", "button button-secondary", "Copy reference");
             copyButton.type = "button";
             copyButton.addEventListener("click", async function() {
-                const bookingReference = formatBookingReference(booking.id);
+                const bookingReference = formatBookingReference(booking);
                 try {
                     if (navigator.clipboard && window.isSecureContext) {
                         await navigator.clipboard.writeText(bookingReference);
@@ -159,6 +159,27 @@
             card.append(top, reference, details);
 
             if (!booking.cancelled) {
+                const cancelButton = makeElement("button", "button button-secondary", "Cancel this booking");
+                cancelButton.type = "button";
+                cancelButton.addEventListener("click", async function() {
+                    if (!window.confirm("Cancel this booking and release its seats? This cannot be undone.")) return;
+                    const originalText = cancelButton.textContent;
+                    cancelButton.disabled = true;
+                    cancelButton.textContent = "Cancelling...";
+                    try {
+                        await window.WaylineDatabase.cancelPassengerBooking(formatBookingReference(booking));
+                        message.textContent = "The booking was cancelled and the seats were released.";
+                        const refreshed = await window.WaylineDatabase.findPassengerBooking(formatBookingReference(booking));
+                        showBookings(refreshed);
+                    } catch (error) {
+                        message.textContent = error.message || "Could not cancel this booking.";
+                    } finally {
+                        cancelButton.disabled = false;
+                        cancelButton.textContent = originalText;
+                    }
+                });
+                actions.appendChild(cancelButton);
+
                 const printButton = makeElement("button", "button button-print", "Print booking details");
                 printButton.type = "button";
                 printButton.addEventListener("click", function() {
@@ -231,14 +252,21 @@
         phoneInput.setCustomValidity(phone
             ? ""
             : "Enter a valid Rwanda mobile number, such as 078 123 4567.");
-        const reference = referenceInput.value.replace(/[^A-Fa-f0-9]/g, "").toUpperCase();
-        referenceInput.setCustomValidity(/^[A-F0-9]{8,32}$/.test(reference)
-            ? ""
-            : "Enter the booking reference shown in your confirmation.");
+        const typedReference = referenceInput.value.trim().toUpperCase();
+        const reference = /^WL-[A-Z0-9]{12}$/.test(typedReference)
+            ? typedReference
+            : typedReference.replace(/[^A-F0-9]/g, "");
+        referenceInput.setCustomValidity(
+            /^WL-[A-Z0-9]{12}$/.test(reference) || /^[A-F0-9]{8,32}$/.test(reference)
+                ? ""
+                : "Enter the booking reference shown in your confirmation."
+        );
         if (!startForm.reportValidity()) return;
 
         const button = document.getElementById("sendBookingOtp");
+        const originalText = button.textContent;
         button.disabled = true;
+        button.textContent = "Sending code...";
         try {
             await window.WaylineDatabase.sendPassengerBookingOtp(phone);
             pendingLookup = { reference: reference, phone: phone };
@@ -253,6 +281,7 @@
             message.textContent = error.message || "Could not send a verification code. Check the phone number and try again.";
         } finally {
             button.disabled = false;
+            button.textContent = originalText;
         }
     });
 
@@ -292,7 +321,9 @@
         if (!pendingLookup || !verifyForm.reportValidity()) return;
 
         const button = document.getElementById("verifyBookingOtp");
+        const originalText = button.textContent;
         button.disabled = true;
+        button.textContent = "Verifying...";
         let bookings = [];
         let lookupError = null;
         let phoneVerified = false;
@@ -319,6 +350,7 @@
             }
         }
         button.disabled = false;
+        button.textContent = originalText;
 
         if (lookupError) {
             message.textContent = lookupError.message ||

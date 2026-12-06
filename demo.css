@@ -1,0 +1,301 @@
+:root {
+    color-scheme: light;
+    --demo-navy: #10233f;
+    --demo-blue: #173f70;
+    --demo-orange: #e87924;
+    --demo-ink: #1d2c3e;
+    --demo-muted: #586779;
+    --demo-surface: #fff;
+    --demo-border: #dce4ec;
+}
+
+.wayline-demo-page {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--demo-ink);
+    background: #f4f6f9;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.wayline-demo-header {
+    display: flex;
+    min-height: 68px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 10px max(22px, calc((100% - 1240px) / 2));
+    background: var(--demo-navy);
+}
+
+.wayline-demo-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+}
+
+.wayline-demo-brand img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+}
+
+.wayline-demo-home-link {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration-color: var(--demo-orange);
+    text-underline-offset: 5px;
+}
+
+.wayline-demo-hero {
+    display: flex;
+    min-height: 400px;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(10, 26, 48, 0.94), rgba(10, 26, 48, 0.72) 53%, rgba(10, 26, 48, 0.2)),
+        url("assets/wayline-coach-rwanda-hills.png") center 48% / cover no-repeat;
+}
+
+.wayline-demo-hero-copy {
+    width: min(100% - 44px, 1240px);
+    margin: 0 auto;
+    color: #fff;
+}
+
+.wayline-demo-label {
+    margin: 0 0 12px;
+    color: var(--demo-orange);
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+}
+
+.wayline-demo-hero h1 {
+    max-width: 13ch;
+    margin: 0;
+    font-size: clamp(2.8rem, 6vw, 5.3rem);
+    line-height: 1;
+}
+
+.wayline-demo-hero-copy > p:last-child {
+    max-width: 58ch;
+    margin: 18px 0 0;
+    color: #f0f3f7;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.wayline-demo-trips {
+    width: min(100% - 44px, 1240px);
+    margin: 38px auto 72px;
+}
+
+.wayline-demo-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 20px;
+}
+
+.wayline-demo-heading h2 {
+    margin: 0;
+    color: var(--demo-navy);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.wayline-demo-heading > p {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--demo-muted);
+    line-height: 1.55;
+}
+
+.wayline-demo-card {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.75fr) minmax(0, 1.25fr);
+    overflow: hidden;
+    border: 1px solid var(--demo-border);
+    border-radius: 18px;
+    background: var(--demo-surface);
+    box-shadow: 0 12px 30px rgba(17, 35, 57, 0.08);
+}
+
+.wayline-demo-bus-placeholder {
+    display: grid;
+    min-height: 300px;
+    place-items: center;
+    background: linear-gradient(145deg, #e6ebf0, #cdd6df);
+}
+
+.wayline-demo-bus-placeholder span {
+    display: grid;
+    width: 90px;
+    height: 50px;
+    place-items: center;
+    border: 3px solid #728093;
+    border-radius: 13px 13px 8px 8px;
+    color: #526174;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+}
+
+.wayline-demo-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(20px, 4vw, 34px);
+}
+
+.wayline-demo-operator {
+    margin: 0;
+    color: var(--demo-orange);
+    font-size: 0.82rem;
+    font-weight: 900;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.wayline-demo-card h3 {
+    margin: 0;
+    color: var(--demo-navy);
+    font-size: clamp(1.5rem, 3.2vw, 2rem);
+}
+
+.wayline-demo-stops {
+    margin: 0;
+    color: var(--demo-muted);
+    line-height: 1.5;
+}
+
+.wayline-demo-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--demo-border);
+    border-bottom: 1px solid var(--demo-border);
+}
+
+.wayline-demo-facts p {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+}
+
+.wayline-demo-facts strong {
+    color: var(--demo-navy);
+}
+
+.wayline-demo-facts span {
+    color: var(--demo-muted);
+}
+
+.wayline-demo-button {
+    min-height: 46px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--demo-navy);
+    color: #fff;
+    font: inherit;
+    font-weight: 800;
+}
+
+.wayline-demo-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.72;
+}
+
+.wayline-demo-notice {
+    margin: 15px 0 0;
+    color: var(--demo-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+    .wayline-demo-header {
+        min-height: 60px;
+        padding-inline: 16px;
+    }
+
+    .wayline-demo-hero {
+        min-height: 360px;
+        background:
+            linear-gradient(180deg, rgba(10, 26, 48, 0.8), rgba(10, 26, 48, 0.6) 45%, rgba(10, 26, 48, 0.86)),
+            url("assets/wayline-coach-rwanda-hills.png") 58% center / cover no-repeat;
+    }
+
+    .wayline-demo-hero-copy,
+    .wayline-demo-trips {
+        width: calc(100% - 32px);
+    }
+
+    .wayline-demo-hero h1 {
+        max-width: 12ch;
+        font-size: clamp(2.4rem, 11vw, 3.7rem);
+        line-height: 1.03;
+    }
+
+    .wayline-demo-hero-copy > p:last-child {
+        font-size: 0.98rem;
+    }
+
+    .wayline-demo-trips {
+        margin-top: 28px;
+        margin-bottom: 44px;
+    }
+
+    .wayline-demo-heading {
+        display: block;
+    }
+
+    .wayline-demo-heading > p {
+        margin-top: 10px;
+    }
+
+    .wayline-demo-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wayline-demo-bus-placeholder {
+        min-height: 170px;
+    }
+
+    .wayline-demo-facts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wayline-demo-facts p {
+        grid-template-columns: minmax(90px, 0.65fr) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 360px) {
+    .wayline-demo-header {
+        gap: 10px;
+    }
+
+    .wayline-demo-brand {
+        gap: 6px;
+        font-size: 0.95rem;
+    }
+
+    .wayline-demo-brand img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .wayline-demo-home-link {
+        font-size: 0.82rem;
+    }
+}

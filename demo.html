@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10233f">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Wayline Demo Preview</title>
+    <link rel="icon" href="icons/wayline-192.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="demo.css">
+</head>
+<body class="wayline-demo-page">
+    <header class="wayline-demo-header">
+        <a class="wayline-demo-brand" href="index.html" aria-label="Wayline homepage">
+            <img src="icons/wayline-192.png" alt="">
+            <span>WAYLINE</span>
+        </a>
+        <a class="wayline-demo-home-link" href="index.html">Return to live trips</a>
+    </header>
+
+    <main>
+        <section class="wayline-demo-hero" aria-labelledby="demoTitle">
+            <div class="wayline-demo-hero-copy">
+                <p class="wayline-demo-label">DEMO PREVIEW · NOT LIVE DATA</p>
+                <h1 id="demoTitle">All Your Bus Travel Options, In One Place.</h1>
+                <p>This separate preview shows how a company trip could appear. It is not a real operator or available journey.</p>
+            </div>
+        </section>
+
+        <section class="wayline-demo-trips" aria-labelledby="demoTripsTitle">
+            <div class="wayline-demo-heading">
+                <div>
+                    <p class="wayline-demo-label">SAMPLE CONTENT ONLY</p>
+                    <h2 id="demoTripsTitle">Available Bus Trips</h2>
+                </div>
+                <p>Example card for presentation. Live listings on the homepage come only from company-published Supabase schedules.</p>
+            </div>
+
+            <article class="wayline-demo-card">
+                <div class="wayline-demo-bus-placeholder" role="img" aria-label="Neutral bus photo placeholder">
+                    <span aria-hidden="true">BUS</span>
+                </div>
+                <div class="wayline-demo-card-content">
+                    <p class="wayline-demo-operator">Fictional Demo Operator</p>
+                    <h3>Kigali <span aria-hidden="true">→</span> Musanze</h3>
+                    <p class="wayline-demo-stops"><strong>Stops:</strong> Rulindo → Gakenke</p>
+                    <div class="wayline-demo-facts">
+                        <p><strong>Departure</strong><span>Sample date · 08:00</span></p>
+                        <p><strong>Fare</strong><span>Sample fare · RWF</span></p>
+                        <p><strong>Seats</strong><span>Example availability only</span></p>
+                    </div>
+                    <button class="wayline-demo-button" type="button" disabled>Demo only — booking disabled</button>
+                </div>
+            </article>
+            <p class="wayline-demo-notice">This fictional preview is isolated from the booking system. It cannot reserve seats and does not create or represent a real company.</p>
+        </section>
+    </main>
+</body>
+</html>

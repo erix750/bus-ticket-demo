@@ -267,7 +267,7 @@
                 <div class="hero-copy">
                     <p class="eyebrow hero-eyebrow">Rwanda’s bus booking</p>
                     <h1 id="page-title">All Your Bus Travel Options, In One Place.</h1>
-                    <p>Browse real trips published by transport companies and book directly, with no passenger account required.</p>
+                    <p>Discover available bus trips, compare routes, and choose the company that suits your journey.</p>
                 </div>
                 <div class="hero-trip-action">
                     <a class="button button-primary" href="#availableBusTrips">View available trips <span aria-hidden="true">↓</span></a>
@@ -1159,6 +1159,31 @@
             </div>
         </div>
     </footer>
+
+    <dialog class="trip-detail-dialog" id="tripDetailDialog" aria-labelledby="tripDetailTitle">
+        <div class="trip-detail-layout">
+            <button class="dialog-close" id="closeTripDetail" type="button" aria-label="Close trip details">&times;</button>
+            <header class="trip-detail-header">
+                <div class="trip-detail-brand"><div id="tripDetailLogo" class="trip-detail-logo"></div><div>
+                    <p class="eyebrow">SELECTED TRIP</p><h2 id="tripDetailTitle">Trip details</h2><p id="tripDetailCompany"></p>
+                </div></div>
+            </header>
+            <div class="trip-detail-body">
+                <section class="trip-route-panel" aria-label="Trip route">
+                    <div class="trip-route-endpoint"><span class="trip-route-dot"></span><div><small>Departure</small><strong id="tripDetailFrom"></strong></div></div>
+                    <div class="trip-route-line" aria-hidden="true"></div>
+                    <div class="trip-route-endpoint trip-route-endpoint-end"><span class="trip-route-dot"></span><div><small>Destination</small><strong id="tripDetailTo"></strong></div></div>
+                    <div class="trip-route-stops" id="tripDetailStops"></div>
+                </section>
+                <dl class="trip-detail-facts">
+                    <div><dt>Date</dt><dd id="tripDetailDate"></dd></div><div><dt>Departure</dt><dd id="tripDetailDeparture"></dd></div>
+                    <div><dt>Arrival</dt><dd id="tripDetailArrival"></dd></div><div><dt>Fare</dt><dd id="tripDetailFare"></dd></div>
+                    <div><dt>Available seats</dt><dd id="tripDetailSeats"></dd></div><div><dt>Bus</dt><dd id="tripDetailBus"></dd></div>
+                </dl>
+            </div>
+            <footer class="trip-detail-actions"><button class="button button-text" id="closeTripDetailBack" type="button">Back</button><button class="button button-primary" id="continueTripBooking" type="button">Continue to booking</button></footer>
+        </div>
+    </dialog>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0" integrity="sha384-gnyZit14c5lnGcarmA166QQjjJXpucw25ogZXuwH3HxxY904zHkBqmxVpelsPorb" crossorigin="anonymous"></script>
     <script src="config.js?v=password-recovery-redirect-20261029-1"></script>

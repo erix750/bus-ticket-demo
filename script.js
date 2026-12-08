@@ -2096,10 +2096,7 @@ function renderHomeTrustCues() {
       if (companyImage) {
         companyImage.alt = bus.company + " bus or company photo";
         companyImage.onerror = function () {
-          imageWrap.classList.add("available-trip-image-placeholder");
-          imageWrap.replaceChildren(
-            makeElement("span",
-          );
+          showAvailableTripPlaceholder(imageWrap);
         };
         imageWrap.appendChild(companyImage);
       } else {

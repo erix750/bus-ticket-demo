@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://fkmpiuoveqqkboolzyid.supabase.co wss://fkmpiuoveqqkboolzyid.supabase.co https://photon.komoot.io https://router.project-osrm.org; worker-src 'self' blob:; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://fkmpiuoveqqkboolzyid.supabase.co wss://fkmpiuoveqqkboolzyid.supabase.co https://photon.komoot.io https://router.project-osrm.org; worker-src 'self' blob:; manifest-src 'self'">
     <meta name="description" content="Find Rwanda bus trips, check RURA-based fares in RWF, and manage your tickets with Wayline.">
     <meta name="theme-color" content="#173f70">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -23,22 +23,9 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Wayline | Rwanda Bus Tickets and Schedules">
     <meta name="twitter:description" content="Find Rwanda bus trips, check RURA-based fares in RWF, and manage your tickets with Wayline.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=wayline-home-search-20261119">
-    <link rel="stylesheet" href="wayline-theme.css?v=wayline-redesign-20261208">
 </head>
 <body>
-    <div class="brand-reveal" id="brandReveal" aria-live="polite">
-        <button class="skip-intro" id="skipIntro" type="button">Skip <span aria-hidden="true">▸</span></button>
-        <p class="brand-reveal-credit">Created by Me Empire</p>
-        <div class="brand-reveal-art" aria-hidden="true">
-            <div class="brand-reveal-wordmark">
-                <div class="logo-main" data-text="WAYLINE"><span>WAY</span><span class="gold">LINE</span></div>
-            </div>
-        </div>
-    </div>
     <header class="site-header">
         <div class="header-inner">
             <a class="brand" href="#home" data-page-link="home" aria-label="Wayline home">
@@ -46,36 +33,18 @@
                 <span>WAYLINE</span>
             </a>
             <nav class="header-page-nav desktop-header-nav" aria-label="Main navigation">
-                <a class="nav-link is-active" href="#home" data-page-link="home" aria-current="page">
-                    <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home
-                </a>
-                <details class="nav-dropdown">
-                    <summary>Book a Bus <svg class="nav-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-                    <div class="nav-dropdown-menu">
-                        <a href="#booking" data-page-link="booking">Search buses</a>
-                        <a href="#routes" data-page-link="routes">Browse routes</a>
-                    </div>
-                </details>
-                <a class="nav-link" href="#routes" data-page-link="routes">Routes</a>
-                <a class="nav-link" href="#about" data-page-link="about">About Us</a>
-                <a class="nav-link" href="#contact" data-page-link="contact">Contact</a>
+                <a class="nav-link is-active" href="#home" data-page-link="home" aria-current="page">Trips</a>
+                <a class="nav-link" href="#contact" data-page-link="contact">Help</a>
+                <a class="nav-link" href="#company" data-page-link="company">Company Sign In</a>
             </nav>
-            <a class="sign-in-link" id="headerSignIn" href="#company" data-page-link="company" aria-label="Sign in to the Wayline company portal">
-                <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span id="headerAuthName">Sign In</span>
-            </a>
-            <button class="sign-in-link" id="headerSignOut" type="button" hidden>Logout</button>
             <button class="header-button header-menu-toggle" id="siteMenuToggle" type="button" aria-label="Menu" title="Menu" aria-controls="siteMenuPanel" aria-expanded="false">
                     <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
             </button>
             <div class="header-menu-panel" id="siteMenuPanel" hidden>
                 <nav class="header-page-nav" aria-label="Main navigation">
-                    <a class="nav-link is-active" href="#home" data-page-link="home">
-                        <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>Home
-                    </a>
-                    <a class="nav-link" href="#booking" data-page-link="booking">Book a Bus</a>
-                    <a class="nav-link" href="#routes" data-page-link="routes">Routes</a>
-                    <a class="nav-link" href="#about" data-page-link="about">About Us</a>
-                    <a class="nav-link" href="#contact" data-page-link="contact">Contact</a>
+                    <a class="nav-link is-active" href="#home" data-page-link="home" aria-current="page">Trips</a>
+                    <a class="nav-link" href="#contact" data-page-link="contact">Help</a>
+                    <a class="nav-link" href="#company" data-page-link="company">Company Sign In</a>
                 </nav>
                 <div class="site-controls" role="group" aria-label="Website settings">
                     <button class="header-button icon-button" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
@@ -287,50 +256,45 @@
     <main id="top" class="welcome-main">
         <section class="page-view is-active" id="homePage" data-page-view="home" aria-labelledby="page-title">
             <section class="intro hero-landing" aria-labelledby="page-title">
-                <div class="hero-visual" aria-hidden="true"></div>
-                <div class="hero-left">
-                    <div class="hero-copy">
-                        <p class="eyebrow hero-eyebrow">Rwanda’s bus booking</p>
-                        <h1 id="page-title">All Your Bus Travel Options, <span class="hero-highlight">In One Place.</span></h1>
-                        <p>Explore destinations, compare buses, and book your journey with confidence.</p>
-                    </div>
-                    <div class="hero-trip-action">
-                        <a class="button button-primary" href="#booking" data-page-link="booking">Explore Available Buses
-                            <svg class="button-arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-                        </a>
-                    </div>
-                    <section class="company-staff-management" id="companyStaffManagement" hidden aria-labelledby="companyStaffTitle">
-                        <h4 id="companyStaffTitle">Company staff access</h4>
-                        <p class="field-hint">Only the owner can assign roles. Staff must have a confirmed Wayline account and two-step verification.</p>
-                        <form id="companyStaffForm" class="form-grid">
-                            <div class="field">
-                                <label for="companyStaffEmail">Staff account email</label>
-                                <input id="companyStaffEmail" type="email" autocomplete="email" required>
-                            </div>
-                            <div class="field">
-                                <label for="companyStaffRole">Staff role</label>
-                                <select id="companyStaffRole" required>
-                                    <option value="manager">Manager</option>
-                                    <option value="cashier">Cashier</option>
-                                </select>
-                            </div>
-                            <div class="field-wide">
-                                <button class="button button-secondary" id="assignCompanyStaff" type="submit">Assign staff role</button>
-                                <p class="form-message" id="companyStaffMessage" role="status" aria-live="polite"></p>
-                            </div>
-                        </form>
-                    </section>
+                <div class="hero-copy">
+                    <p class="eyebrow hero-eyebrow">Rwanda’s bus booking</p>
+                    <h1 id="page-title">All Your Bus Travel Options, <span class="hero-highlight">In One Place.</span></h1>
+                    <p>Discover available bus trips, compare routes, and choose the company that suits your journey.</p>
                 </div>
+                <div class="hero-trip-action">
+                    <a class="button button-primary" href="#availableBusTrips">View available trips <span aria-hidden="true">↓</span></a>
+                </div>
+                <section class="company-staff-management" id="companyStaffManagement" hidden aria-labelledby="companyStaffTitle">
+                    <h4 id="companyStaffTitle">Company staff access</h4>
+                    <p class="field-hint">Only the owner can assign roles. Staff must have a confirmed Wayline account and two-step verification.</p>
+                    <form id="companyStaffForm" class="form-grid">
+                        <div class="field">
+                            <label for="companyStaffEmail">Staff account email</label>
+                            <input id="companyStaffEmail" type="email" autocomplete="email" required>
+                        </div>
+                        <div class="field">
+                            <label for="companyStaffRole">Staff role</label>
+                            <select id="companyStaffRole" required>
+                                <option value="manager">Manager</option>
+                                <option value="cashier">Cashier</option>
+                            </select>
+                        </div>
+                        <div class="field-wide">
+                            <button class="button button-secondary" id="assignCompanyStaff" type="submit">Assign staff role</button>
+                            <p class="form-message" id="companyStaffMessage" role="status" aria-live="polite"></p>
+                        </div>
+                    </form>
+                </section>
             </section>
             <section class="home-trust" id="availableBusTrips" aria-labelledby="homeTrustTitle">
                 <div class="home-trust-heading">
                     <div>
-                        <p class="eyebrow">YOUR NEXT JOURNEY STARTS HERE</p>
-                        <h2 id="homeTrustTitle">Available Buses</h2>
+                        <p class="eyebrow">PUBLISHED BY TRANSPORT COMPANIES</p>
+                        <h2 id="homeTrustTitle">Available Bus Trips</h2>
                     </div>
-                    <a class="view-all-buses" href="#booking" data-page-link="booking">View All Buses <span aria-hidden="true">→</span></a>
+                    <p>Choose a company and trip, then select your boarding point and destination.</p>
                 </div>
-                <p class="home-demo-notice" id="homeDemoNotice" hidden>Sample schedules for display only. Live booking requires a published operator schedule.</p>
+                <p class="home-demo-notice" id="homeDemoNotice" hidden>DEMO — Sample companies and trips; not available for real booking.</p>
                 <div class="home-route-grid" id="homeRouteHighlights" aria-live="polite">
                     <p class="home-route-empty">Loading available bus trips...</p>
                 </div>
@@ -466,18 +430,6 @@
                 </article>
             </div>
         </section>
-        </section>
-
-        <section class="page-view routes-page" id="routesPage" data-page-view="routes" aria-labelledby="routesTitle" hidden>
-            <p class="eyebrow">EXPLORE RWANDA</p>
-            <h1 id="routesTitle" class="section-title">Popular Routes</h1>
-            <p class="routes-intro">Choose a route to see currently published buses and fares. Schedules shown in search come directly from bus operators.</p>
-            <div class="routes-grid">
-                <article class="route-option"><div><h2>Kigali → Musanze</h2><p>Northern Province</p></div><a class="button button-primary" href="#booking" data-page-link="booking" data-route-from="Kigali" data-route-to="Musanze">View buses</a></article>
-                <article class="route-option"><div><h2>Kigali → Rubavu</h2><p>Western Province</p></div><a class="button button-primary" href="#booking" data-page-link="booking" data-route-from="Kigali" data-route-to="Rubavu">View buses</a></article>
-                <article class="route-option"><div><h2>Kigali → Huye</h2><p>Southern Province</p></div><a class="button button-primary" href="#booking" data-page-link="booking" data-route-from="Kigali" data-route-to="Huye">View buses</a></article>
-                <article class="route-option"><div><h2>Kigali → Nyagatare</h2><p>Eastern Province</p></div><a class="button button-primary" href="#booking" data-page-link="booking" data-route-from="Kigali" data-route-to="Nyagatare">View buses</a></article>
-            </div>
         </section>
 
         <section class="page-view" id="bookingPage" data-page-view="booking" aria-label="Passenger booking" hidden>
@@ -1240,7 +1192,6 @@
     <script src="route-utils.js?v=wayline-rwanda-corridors-20261110"></script>
     <script src="booking-utils.js?v=wayline-unit-test-utils-20261121"></script>
     <script src="company-application-utils.js?v=wayline-licensing-20261126"></script>
-    <script src="wayline-components.js?v=wayline-redesign-20261208"></script>
     <script src="script.js?v=wayline-home-search-20261119"></script>
     <script src="site-menu.js?v=wayline-menu-theme-20261126"></script>
     <script src="pwa.js?v=wayline-home-search-20261119"></script>

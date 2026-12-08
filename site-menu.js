@@ -49,7 +49,7 @@
             ? "company"
             : path.endsWith("/booking.html")
                 ? "booking"
-                : ["home", "booking", "routes", "company", "about", "contact"].includes(fragment)
+                : ["home", "booking", "company", "about", "contact"].includes(fragment)
                     ? fragment
                     : homePage ? "home" : "";
         document.querySelectorAll(".header-page-nav [data-site-page], .header-page-nav [data-page-link]").forEach(function(link) {

@@ -86,13 +86,6 @@ const companyApplicationPanel = document.getElementById(
 );
 const siteFooter = document.getElementById("siteFooter");
 const pageViews = Array.from(document.querySelectorAll("[data-page-view]"));
-window.WaylineUI.NavBar(document.querySelector(".site-header"));
-const homeBusHeading = document.getElementById("homeTrustTitle");
-if (homeBusHeading) {
-    const sectionTitle = window.WaylineUI.SectionTitle(homeBusHeading.textContent);
-    sectionTitle.id = homeBusHeading.id;
-    homeBusHeading.replaceWith(sectionTitle);
-}
 const loginMessage = document.getElementById("loginMessage");
 const passwordRecoveryForm = document.getElementById("passwordRecoveryForm");
 let activePage = "home";
@@ -333,35 +326,22 @@ function navigateToPage(page, updateHistory) {
   }
 }
 
-document.querySelectorAll("[data-page-link]").forEach(function(link) {
-    link.addEventListener("click", function(event) {
-        event.preventDefault();
-        if (link.dataset.routeFrom && link.dataset.routeTo) {
-            document.getElementById("from").value = link.dataset.routeFrom;
-            document.getElementById("to").value = link.dataset.routeTo;
-            document.getElementById("date").value = getRwandaDateTime().date;
-            companyFilter.value = "";
-            syncBookingPassengerFields();
-        }
-        navigateToPage(link.dataset.pageLink);
-    });
+document.querySelectorAll("[data-page-link]").forEach(function (link) {
+  link.addEventListener("click", function (event) {
+    event.preventDefault();
+    navigateToPage(link.dataset.pageLink);
+  });
 });
 
-document.getElementById("headerSignIn").addEventListener("click", function() {
-    window.requestAnimationFrame(function() {
-        openCompanySignIn(false);
-    });
-});
-
-document.getElementById("headerSignOut").addEventListener("click", function() {
-    signOutCompany(this);
-});
-
-window.addEventListener("hashchange", function() {
-    const page = window.location.hash.slice(1);
-    if (pageViews.some(function(view) { return view.dataset.pageView === page; })) {
-        navigateToPage(page, false);
-    }
+window.addEventListener("hashchange", function () {
+  const page = window.location.hash.slice(1);
+  if (
+    pageViews.some(function (view) {
+      return view.dataset.pageView === page;
+    })
+  ) {
+    navigateToPage(page, false);
+  }
 });
 
 const initialPage = window.location.hash.slice(1);
@@ -388,43 +368,35 @@ function showPartnerLoginForm() {
 }
 
 function setPartnerPreview(active) {
-    const signedIn = active && Boolean(currentUser);
-    const headerSignIn = document.getElementById("headerSignIn");
-    const headerSignOut = document.getElementById("headerSignOut");
-    headerSignIn.hidden = signedIn;
-    headerSignOut.hidden = !signedIn;
-    if (signedIn) {
-        const name = currentUser.user_metadata && currentUser.user_metadata.full_name ||
-            currentUser.email || "Wayline account";
-        headerSignOut.textContent = name + " · Logout";
-        headerSignOut.title = "Sign out";
-        headerSignOut.setAttribute("aria-label", "Sign out " + name);
-    }
-    const isApproved = signedIn && companyPortalStatus &&
-        companyPortalStatus.approval_status === "approved";
-    const needsLicenceAttention = isApproved && (
-        !companyPortalStatus.wayline_verified ||
-        Number(companyPortalStatus.license_days_remaining) <= 30
-    );
-    managementPanel.hidden = !isApproved;
-    const canRenewLicence = companyPortalStatus &&
-        ["owner", "manager"].includes(companyPortalStatus.company_role);
-    companyApplicationPanel.hidden = !signedIn ||
-        (isApproved && (!needsLicenceAttention || !canRenewLicence));
-    companyPortalEntry.hidden = signedIn;
-    document.getElementById("partnerLogout").hidden = !isApproved;
-    document.getElementById("applicationLogout").hidden = !signedIn || isApproved;
-    const companyName = isApproved
-        ? companyPortalStatus.company_name || currentUser.email
-        : "Company application";
-    document.getElementById("dashboardCompanyName").textContent = companyName;
-    document.getElementById("dashboardWelcome").textContent = isApproved
-        ? "Welcome back, " + companyName
-        : "Welcome back";
-    if (signedIn) {
-        navigateToPage("company");
-        if (partnerLoginScreen.open) partnerLoginScreen.close();
-    }
+  const signedIn = active && Boolean(currentUser);
+  const isApproved =
+    signedIn &&
+    companyPortalStatus &&
+    companyPortalStatus.approval_status === "approved";
+  const needsLicenceAttention =
+    isApproved &&
+    (!companyPortalStatus.wayline_verified ||
+      Number(companyPortalStatus.license_days_remaining) <= 30);
+  managementPanel.hidden = !isApproved;
+  const canRenewLicence =
+    companyPortalStatus &&
+    ["owner", "manager"].includes(companyPortalStatus.company_role);
+  companyApplicationPanel.hidden =
+    !signedIn || (isApproved && (!needsLicenceAttention || !canRenewLicence));
+  companyPortalEntry.hidden = signedIn;
+  document.getElementById("partnerLogout").hidden = !isApproved;
+  document.getElementById("applicationLogout").hidden = !signedIn || isApproved;
+  const companyName = isApproved
+    ? companyPortalStatus.company_name || currentUser.email
+    : "Company application";
+  document.getElementById("dashboardCompanyName").textContent = companyName;
+  document.getElementById("dashboardWelcome").textContent = isApproved
+    ? "Welcome back, " + companyName
+    : "Welcome back";
+  if (signedIn) {
+    navigateToPage("company");
+    if (partnerLoginScreen.open) partnerLoginScreen.close();
+  }
 }
 
 function renderCompanyPortalStatus(status) {
@@ -2111,23 +2083,73 @@ function renderHomeTrustCues() {
         first.company.localeCompare(second.company)
       );
     })
-    .slice(0, 3)
     .forEach(function (bus) {
-      routeHighlights.appendChild(
-        window.WaylineUI.createBusCard({
-          id: bus.id,
-          name: bus.name,
-          company: bus.company,
-          from: bus.from,
-          to: bus.to,
-          date: formatDate(bus.date),
-          departureTime: bus.departureTime,
-          fareLabel: formatFare(bus.fare),
-          logo: bus.logo,
-          bookable: true,
-          actionClass: "available-trip-action",
-        }),
+      const stops = routeUtils.parseStops(bus.intermediateStops);
+      const card = makeElement(
+        "article",
+        "home-route-card available-trip-card",
       );
+      card.dataset.busId = bus.id;
+
+      const imageWrap = makeElement("div", "available-trip-image");
+      const companyImage = makeCompanyLogo(bus, "available-trip-photo");
+      if (companyImage) {
+        companyImage.alt = bus.company + " bus or company photo";
+        companyImage.onerror = function () {
+          showAvailableTripPlaceholder(imageWrap);
+        };
+        imageWrap.appendChild(companyImage);
+      } else {
+        showAvailableTripPlaceholder(imageWrap);
+      }
+
+      const company = makeElement("p", "available-trip-company", bus.company);
+      const route = makeElement(
+        "h3",
+        "home-route-name",
+        routeUtils.formatRoute(bus.from, bus.to),
+      );
+
+      const stopsText = makeElement(
+        "p",
+        "available-trip-stops",
+        "Stops: " + (stops.length ? stops.join(" → ") : "Direct trip"),
+      );
+      const timing = makeElement(
+        "p",
+        "available-trip-timing",
+        formatDate(bus.date) + " · " + bus.departureTime,
+      );
+      const seats = makeElement(
+        "p",
+        "available-trip-seats",
+        bus.availableSeats +
+          (bus.availableSeats === 1 ? " seat available" : " seats available"),
+      );
+      const fare = makeElement("p", "home-route-fare");
+      fare.append(
+        makeElement("span", "home-route-fare-label", "Starting fare"),
+        makeElement("strong", "", formatFare(bus.fare)),
+      );
+      const action = makeElement(
+        "button",
+        "button button-primary home-route-action available-trip-action",
+        "View Trip",
+      );
+      action.type = "button";
+      action.dataset.busId = bus.id;
+
+      card.append(
+        imageWrap,
+        company,
+        route,
+        stopsText,
+        timing,
+        seats,
+        fare,
+        action,
+      );
+      routeHighlights.appendChild(card);
     });
 }
 

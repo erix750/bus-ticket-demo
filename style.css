@@ -555,3 +555,51 @@ main {
     grid-template-columns: 1fr !important;
   }
 }
+
+.intro.hero-landing {
+  min-height: 620px !important;
+  grid-template-columns: minmax(0, 600px) !important;
+  align-items: center !important;
+  background-image: linear-gradient(90deg, #0B1B5C 0%, #0B1B5C 35%, rgba(11, 27, 92, 0.55) 60%, rgba(11, 27, 92, 0.05) 100%), url("assets/wayline-feature-bus.jpg") !important;
+  background-size: cover !important;
+  background-position: right center !important;
+  background-repeat: no-repeat !important;
+}
+
+.hero-landing .hero-copy {
+  max-width: 600px;
+}
+
+.hero-landing h1 {
+  max-width: 600px;
+  font-size: clamp(2.2rem, 4.2vw, 3.6rem) !important;
+}
+
+.hero-landing .hero-highlight {
+  color: #FFC20E !important;
+}
+
+.home-trust {
+  color: #fff;
+  background-color: #0B1B5C !important;
+}
+
+.home-trust-heading h2 {
+  color: #fff !important;
+}
+
+.home-trust-heading > p {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+@media (max-width: 767px) {
+  .intro.hero-landing {
+    min-height: min(680px, 86svh) !important;
+    background-image: linear-gradient(90deg, rgba(11, 27, 92, 0.75) 0%, rgba(11, 27, 92, 0.75) 100%), url("assets/wayline-feature-bus.jpg") !important;
+    background-position: 70% center !important;
+  }
+
+  .hero-trip-action .button {
+    width: auto !important;
+  }
+}

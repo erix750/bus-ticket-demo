@@ -1164,6 +1164,14 @@
                                 </details>
                                 <details class="faq-item">
                                     <summary>Where can I find my booking reference?</summary>
+                                    <p>Your booking reference is shown after your booking is saved. Keep it available to find your booking or
+                                </details>
+                                <details class="faq-item">
+                                    <summary>How do I cancel a booking?</summary>
+                                    <p>Contact the bus company listed on your booking with its reference to request a cancellation. The company may also cancel a trip and its reservations. See our <a href="cancellation-policy.html">Cancellation Policy</a> for details.</p>
+                                </details>
+                                <details class="faq-item">
+                                    <summary>Where can I find my booking reference?</summary>
                                     <p>Your booking reference is shown after your booking is saved. Keep it available to find your booking or when contacting the bus company.</p>
                                 </details>
                                 <details class="faq-item">
@@ -1199,6 +1207,31 @@
             </div>
         </div>
     </footer>
+
+    <dialog class="trip-detail-dialog" id="tripDetailDialog" aria-labelledby="tripDetailTitle">
+        <div class="trip-detail-layout">
+            <button class="dialog-close" id="closeTripDetail" type="button" aria-label="Close trip details">&times;</button>
+            <header class="trip-detail-header">
+                <div class="trip-detail-brand"><div id="tripDetailLogo" class="trip-detail-logo"></div><div>
+                    <p class="eyebrow">SELECTED TRIP</p><h2 id="tripDetailTitle">Trip details</h2><p id="tripDetailCompany"></p>
+                </div></div>
+            </header>
+            <div class="trip-detail-body">
+                <section class="trip-route-panel" aria-label="Trip route">
+                    <div class="trip-route-endpoint"><span class="trip-route-dot"></span><div><small>Departure</small><strong id="tripDetailFrom"></strong></div></div>
+                    <div class="trip-route-line" aria-hidden="true"></div>
+                    <div class="trip-route-endpoint trip-route-endpoint-end"><span class="trip-route-dot"></span><div><small>Destination</small><strong id="tripDetailTo"></strong></div></div>
+                    <div class="trip-route-stops" id="tripDetailStops"></div>
+                </section>
+                <dl class="trip-detail-facts">
+                    <div><dt>Date</dt><dd id="tripDetailDate"></dd></div><div><dt>Departure</dt><dd id="tripDetailDeparture"></dd></div>
+                    <div><dt>Arrival</dt><dd id="tripDetailArrival"></dd></div><div><dt>Fare</dt><dd id="tripDetailFare"></dd></div>
+                    <div><dt>Available seats</dt><dd id="tripDetailSeats"></dd></div><div><dt>Bus</dt><dd id="tripDetailBus"></dd></div>
+                </dl>
+            </div>
+            <footer class="trip-detail-actions"><button class="button button-text" id="closeTripDetailBack" type="button">Back</button><button class="button button-primary" id="continueTripBooking" type="button">Continue to booking</button></footer>
+        </div>
+    </dialog>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0" integrity="sha384-gnyZit14c5lnGcarmA166QQjjJXpucw25ogZXuwH3HxxY904zHkBqmxVpelsPorb" crossorigin="anonymous"></script>
     <script src="config.js?v=password-recovery-redirect-20261029-1"></script>

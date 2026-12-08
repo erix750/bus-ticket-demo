@@ -81,6 +81,13 @@ const companyPortalEntry = document.getElementById("companyPortalEntry");
 const companyApplicationPanel = document.getElementById("companyApplicationPanel");
 const siteFooter = document.getElementById("siteFooter");
 const pageViews = Array.from(document.querySelectorAll("[data-page-view]"));
+window.WaylineUI.NavBar(document.querySelector(".site-header"));
+const homeBusHeading = document.getElementById("homeTrustTitle");
+if (homeBusHeading) {
+    const sectionTitle = window.WaylineUI.SectionTitle(homeBusHeading.textContent);
+    sectionTitle.id = homeBusHeading.id;
+    homeBusHeading.replaceWith(sectionTitle);
+}
 const loginMessage = document.getElementById("loginMessage");
 const passwordRecoveryForm = document.getElementById("passwordRecoveryForm");
 let activePage = "home";
@@ -247,10 +254,6 @@ function formatPassengerNames(names) {
 }
 
 function navigateToPage(page, updateHistory) {
-    if (page === "booking" && !passengerNames.length) {
-        window.location.href = "index.html?passengerNamesRequired=1#home";
-        return;
-    }
     const targetPage = pageViews.find(function(view) {
         return view.dataset.pageView === page;
     });
@@ -282,8 +285,25 @@ function navigateToPage(page, updateHistory) {
 document.querySelectorAll("[data-page-link]").forEach(function(link) {
     link.addEventListener("click", function(event) {
         event.preventDefault();
+        if (link.dataset.routeFrom && link.dataset.routeTo) {
+            document.getElementById("from").value = link.dataset.routeFrom;
+            document.getElementById("to").value = link.dataset.routeTo;
+            document.getElementById("date").value = getRwandaDateTime().date;
+            companyFilter.value = "";
+            syncBookingPassengerFields();
+        }
         navigateToPage(link.dataset.pageLink);
     });
+});
+
+document.getElementById("headerSignIn").addEventListener("click", function() {
+    window.requestAnimationFrame(function() {
+        openCompanySignIn(false);
+    });
+});
+
+document.getElementById("headerSignOut").addEventListener("click", function() {
+    signOutCompany(this);
 });
 
 window.addEventListener("hashchange", function() {
@@ -315,6 +335,17 @@ function showPartnerLoginForm() {
 
 function setPartnerPreview(active) {
     const signedIn = active && Boolean(currentUser);
+    const headerSignIn = document.getElementById("headerSignIn");
+    const headerSignOut = document.getElementById("headerSignOut");
+    headerSignIn.hidden = signedIn;
+    headerSignOut.hidden = !signedIn;
+    if (signedIn) {
+        const name = currentUser.user_metadata && currentUser.user_metadata.full_name ||
+            currentUser.email || "Wayline account";
+        headerSignOut.textContent = name + " · Logout";
+        headerSignOut.title = "Sign out";
+        headerSignOut.setAttribute("aria-label", "Sign out " + name);
+    }
     const isApproved = signedIn && companyPortalStatus &&
         companyPortalStatus.approval_status === "approved";
     const needsLicenceAttention = isApproved && (
@@ -1619,53 +1650,48 @@ function renderHomeTrustCues() {
         return first.date.localeCompare(second.date) ||
             first.departureTime.localeCompare(second.departureTime) ||
             first.company.localeCompare(second.company);
-    }).forEach(function(bus) {
-        const stops = routeUtils.parseStops(bus.intermediateStops);
-        const card = makeElement("article", "home-route-card available-trip-card");
-        card.dataset.busId = bus.id;
+    }).slice(0, 3).forEach(function(bus) {
+        routeHighlights.appendChild(window.WaylineUI.createBusCard({
+            id: bus.id,
+            name: bus.name,
+            company: bus.company,
+            from: bus.from,
+            to: bus.to,
+            date: formatDate(bus.date),
+            departureTime: bus.departureTime,
+            fareLabel: formatFare(bus.fare),
+            logo: bus.logo,
+            bookable: true,
+            actionClass: "available-trip-action"
+        }, function() {
+            openBusSearch(bus);
+        }));
+    });
+}
 
-        const imageWrap = makeElement("div", "available-trip-image");
-        const companyImage = makeCompanyLogo(bus, "available-trip-photo");
-        if (companyImage) {
-            companyImage.alt = bus.company + " bus or company photo";
-            companyImage.onerror = function() {
-                imageWrap.classList.add("available-trip-image-placeholder");
-                imageWrap.replaceChildren(makeElement("span", "available-trip-placeholder-icon", "BUS"));
-            };
-            imageWrap.appendChild(companyImage);
-        } else {
-            showAvailableTripPlaceholder(imageWrap);
-        }
+function openRouteSearch(from, to) {
+    document.getElementById("from").value = from;
+    document.getElementById("to").value = to;
+    document.getElementById("date").value = getRwandaDateTime().date;
+    companyFilter.value = "";
+    syncBookingPassengerFields();
+    navigateToPage("booking");
+    window.requestAnimationFrame(function() {
+        document.getElementById("from").focus({ preventScroll: true });
+        document.getElementById("searchPanel").scrollIntoView({ block: "start", behavior: "smooth" });
+    });
+}
 
-        const company = makeElement("p", "available-trip-company", bus.company);
-        const route = makeElement("h3", "home-route-name", routeUtils.formatRoute(bus.from, bus.to));
-
-        const stopsText = makeElement(
-            "p",
-            "available-trip-stops",
-            "Stops: " + (stops.length ? stops.join(" → ") : "Direct trip")
-        );
-        const timing = makeElement(
-            "p",
-            "available-trip-timing",
-            formatDate(bus.date) + " · " + bus.departureTime
-        );
-        const seats = makeElement(
-            "p",
-            "available-trip-seats",
-            bus.availableSeats + (bus.availableSeats === 1 ? " seat available" : " seats available")
-        );
-        const fare = makeElement("p", "home-route-fare");
-        fare.append(
-            makeElement("span", "home-route-fare-label", "Starting fare"),
-            makeElement("strong", "", formatFare(bus.fare))
-        );
-        const action = makeElement("button", "button button-primary home-route-action available-trip-action", "View Trip");
-        action.type = "button";
-        action.dataset.busId = bus.id;
-
-        card.append(imageWrap, company, route, stopsText, timing, seats, fare, action);
-        routeHighlights.appendChild(card);
+function openBusSearch(bus) {
+    document.getElementById("from").value = bus.from;
+    document.getElementById("to").value = bus.to;
+    document.getElementById("date").value = bus.date;
+    document.getElementById("seatCount").value = "1";
+    companyFilter.value = bus.company;
+    syncBookingPassengerFields();
+    navigateToPage("booking");
+    window.requestAnimationFrame(function() {
+        searchForm.requestSubmit();
     });
 }
 
@@ -1677,52 +1703,45 @@ function showAvailableTripPlaceholder(imageWrap) {
 function renderDemoTripCards(container) {
     const sampleTrips = [
         {
-            company: "Fictional Demo Operator",
+            name: "Express",
+            company: "Sample schedule",
             from: "Kigali",
             to: "Musanze",
-            stops: ["Rulindo", "Gakenke"],
-            departureTime: "08:00",
-            fare: 3000,
-            seats: 32
+            departureTime: "08:00 PM",
+            fare: 7000
         },
         {
-            company: "Fictional Transport Company",
+            name: "Premium",
+            company: "Sample schedule",
             from: "Kigali",
             to: "Rubavu",
-            stops: ["Muhanga", "Karongi"],
-            departureTime: "09:00",
-            fare: 4500,
-            seats: 40
+            departureTime: "09:30 PM",
+            fare: 9000
         },
         {
-            company: "Fictional City Express",
+            name: "Comfort",
+            company: "Sample schedule",
             from: "Kigali",
-            to: "Nyagatare",
-            stops: ["Rwamagana", "Kayonza"],
-            departureTime: "10:00",
-            fare: 5000,
-            seats: 45
+            to: "Huye",
+            departureTime: "10:00 PM",
+            fare: 8000
         }
     ];
 
     sampleTrips.forEach(function(trip) {
-        const card = makeElement("article", "home-route-card available-trip-card demo-trip-card");
-        const imageWrap = makeElement("div", "available-trip-image");
-        showAvailableTripPlaceholder(imageWrap);
-        const company = makeElement("p", "available-trip-company", trip.company);
-        const route = makeElement("h3", "home-route-name", routeUtils.formatRoute(trip.from, trip.to));
-        const stops = makeElement("p", "available-trip-stops", "Stops: " + trip.stops.join(" → "));
-        const timing = makeElement("p", "available-trip-timing", "Sample departure · " + trip.departureTime);
-        const seats = makeElement("p", "available-trip-seats", "Sample availability · " + trip.seats + " seats");
-        const fare = makeElement("p", "home-route-fare");
-        fare.append(
-            makeElement("span", "home-route-fare-label", "Sample fare"),
-            makeElement("strong", "", formatFare(trip.fare))
-        );
-        const action = makeElement("a", "button button-primary home-route-action demo-trip-action", "View Trip");
-        action.href = "demo.html";
-        card.append(imageWrap, company, route, stops, timing, seats, fare, action);
-        container.appendChild(card);
+        container.appendChild(window.WaylineUI.createBusCard({
+            name: trip.name,
+            company: trip.company,
+            from: trip.from,
+            to: trip.to,
+            departureTime: trip.departureTime,
+            fare: trip.fare,
+            fareLabel: formatFare(trip.fare),
+            bookable: true,
+            actionClass: "available-trip-action"
+        }, function() {
+            openRouteSearch(trip.from, trip.to);
+        }));
     });
 }
 
@@ -2846,24 +2865,6 @@ if (bookingSeatCount) {
     bookingSeatCount.addEventListener("input", syncBookingPassengerFields);
 }
 syncBookingPassengerFields();
-
-document.getElementById("homeRouteHighlights").addEventListener("click", function(event) {
-    const action = event.target.closest(".available-trip-action");
-    if (!action) return;
-    const bus = buses.find(function(item) { return item.id === action.dataset.busId; });
-    if (!bus) return;
-
-    document.getElementById("from").value = bus.from;
-    document.getElementById("to").value = bus.to;
-    document.getElementById("date").value = bus.date;
-    document.getElementById("seatCount").value = "1";
-    companyFilter.value = bus.company;
-    syncBookingPassengerFields();
-    navigateToPage("booking");
-    window.requestAnimationFrame(function() {
-        searchForm.requestSubmit();
-    });
-});
 
 busForm.addEventListener("submit", async function(event) {
     event.preventDefault();

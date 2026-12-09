@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Book a Bus — Wayline</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="book">
+    <div data-site-header></div>
+    <main class="inner-page">
+      <div class="page-shell">
+        <h1 class="page-title">Book a Bus</h1>
+        <p class="page-lead">
+          Choose your journey and reserve seats in minutes.
+        </p>
+        <div class="about-grid">
+          <section class="glass-panel contact-form">
+            <form id="standaloneBookingForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="busSelect">Bus</label
+                  ><select id="busSelect">
+                    <option value="express">Wayline Express</option>
+                    <option value="premium">Wayline Premium</option>
+                    <option value="comfort">Wayline Comfort</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="standaloneSeats">Number of seats</label
+                  ><input
+                    id="standaloneSeats"
+                    type="number"
+                    min="1"
+                    max="10"
+                    value="1"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="standaloneName">Full name</label
+                  ><input id="standaloneName" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="standalonePhone">Phone number</label
+                  ><input
+                    id="standalonePhone"
+                    type="tel"
+                    autocomplete="tel"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="standaloneDate">Travel date</label
+                  ><input id="standaloneDate" type="date" required />
+                </div>
+              </div>
+              <div class="booking-summary">
+                <div>
+                  <span>Bus</span><strong id="standaloneSummaryBus"></strong>
+                </div>
+                <div>
+                  <span>Route</span
+                  ><strong id="standaloneSummaryRoute"></strong>
+                </div>
+                <div>
+                  <span>Departure</span
+                  ><strong id="standaloneSummaryTime"></strong>
+                </div>
+              </div>
+              <div class="total-box">
+                <span>Live total price</span
+                ><strong id="standaloneTotal"></strong>
+              </div>
+              <p class="form-message" id="standaloneMessage" role="status"></p>
+              <button
+                class="primary-button"
+                type="submit"
+                style="margin-top: 12px"
+              >
+                Confirm Booking
+              </button>
+            </form>
+          </section>
+          <section class="glass-panel contact-info">
+            <h2>Available services</h2>
+            <p>
+              Wayline Express — Kigali to Musanze<br /><strong
+                >RWF 7,000</strong
+              >
+            </p>
+            <p>
+              Wayline Premium — Kigali to Rubavu<br /><strong>RWF 9,000</strong>
+            </p>
+            <p>
+              Wayline Comfort — Kigali to Huye<br /><strong>RWF 8,000</strong>
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <div data-site-footer></div>
+    <script src="app.js"></script>
+  </body>
+</html>

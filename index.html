@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'none'; upgrade-insecure-requests; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://fkmpiuoveqqkboolzyid.supabase.co wss://fkmpiuoveqqkboolzyid.supabase.co https://photon.komoot.io https://router.project-osrm.org; worker-src 'self' blob:; manifest-src 'self'">
     <meta name="description" content="Find Rwanda bus trips, check RURA-based fares in RWF, and manage your tickets with Wayline.">
     <meta name="theme-color" content="#173f70">
@@ -24,6 +27,8 @@
     <meta name="twitter:title" content="Wayline | Rwanda Bus Tickets and Schedules">
     <meta name="twitter:description" content="Find Rwanda bus trips, check RURA-based fares in RWF, and manage your tickets with Wayline.">
     <link rel="stylesheet" href="style.css?v=wayline-home-search-20261119">
+    <link rel="stylesheet" href="dashboard-restyle.css?v=20261209">
+    <link rel="stylesheet" href="styles.css?v=wayline-home-20261209">
 </head>
 <body>
     <header class="site-header">
@@ -779,26 +784,28 @@
             <aside class="dashboard-sidebar">
                 <a class="dashboard-brand" href="#dashboardOverview">
                     <img src="icons/wayline-192.png" alt="" aria-hidden="true">
-                    <span>WAYLINE <small>COMPANY</small></span>
+                    <span>WAYLINE <small>COMPANY PORTAL</small></span>
                 </a>
                 <nav class="dashboard-nav" aria-label="Company dashboard">
-                    <a class="is-active" href="#dashboardOverview">Dashboard</a>
-                    <a href="#dashboardSchedules">Schedule management</a>
-                    <a href="#dashboardBookings">Bookings</a>
+                    <a class="is-active" href="#dashboardOverview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+                    <a href="#dashboardSchedules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M7 18v2M17 18v2M6 10h12"/></svg>Manage Buses</a>
+                    <a href="#dashboardSchedules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 6h7a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7"/></svg>Manage Routes</a>
+                    <a href="#dashboardBookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Bookings</a>
+                    <a href="#dashboardProfile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Company Profile</a>
+                    <a href="#dashboardOverview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</a>
+                    <a href="#dashboardProfile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3A1.7 1.7 0 0 0 15 20v.2h-3V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1A1.7 1.7 0 0 0 7.6 15 1.7 1.7 0 0 0 6 14H5.8v-3H6a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L7.2 8l1.8-1.8.1.1A1.7 1.7 0 0 0 11 6 1.7 1.7 0 0 0 12 4.5V4h3v.5A1.7 1.7 0 0 0 16 6a1.7 1.7 0 0 0 1.9.3l.1-.1L19.8 8l-.1.1A1.7 1.7 0 0 0 19.4 10a1.7 1.7 0 0 0 1.6 1h.2v3H21a1.7 1.7 0 0 0-1.6 1z"/></svg>Settings</a>
                     <a id="companyEbmNavItem" href="#dashboardEbm" hidden>RRA / EBM</a>
                 </nav>
-                <div class="dashboard-sidebar-account">
-                    <span class="eyebrow">SIGNED IN AS</span>
-                    <strong id="dashboardCompanyName"></strong>
-                </div>
+                <button class="header-button" id="partnerLogout" type="button" hidden>Logout</button>
             </aside>
             <div class="dashboard-main">
                 <header class="dashboard-topbar">
-                    <div>
-                        <p class="eyebrow">WAYLINE PARTNERS</p>
-                        <h2>Company dashboard</h2>
+                    <button class="dashboard-menu-button" id="dashboardMenuToggle" type="button" aria-label="Toggle sidebar" aria-expanded="false">☰</button>
+                    <label class="dashboard-search" aria-label="Search bookings, buses or routes"><input type="search" placeholder="Search bookings, buses or routes..."></label>
+                    <div class="dashboard-top-actions">
+                        <button class="dashboard-bell" type="button" aria-label="Notifications"></button>
+                        <button class="dashboard-profile" type="button" aria-label="Company profile menu"><span class="dashboard-profile-avatar">WC</span><strong>Wayline Company</strong><span aria-hidden="true">⌄</span></button>
                     </div>
-                    <button class="header-button" id="partnerLogout" type="button" hidden>Sign out</button>
                 </header>
                 <section class="dashboard-overview" id="dashboardOverview" aria-labelledby="dashboardWelcome">
                     <p class="license-expiry-warning" id="licenseExpiryWarning" role="status" hidden></p>
@@ -808,36 +815,43 @@
                     </div>
                     <div class="dashboard-stat-grid">
                         <article class="dashboard-stat-card">
-                            <span>Total schedules</span>
-                            <strong id="dashboardScheduleCount">0</strong>
-                            <small>Upcoming bus schedules</small>
+                            <span>Total Buses</span>
+                            <strong id="dashboardScheduleCount">24</strong>
+                            <small>Fleet vehicles</small>
                         </article>
                         <article class="dashboard-stat-card">
-                            <span>Active schedules</span>
-                            <strong id="dashboardActiveCount">0</strong>
-                            <small>Visible to passengers</small>
+                            <span>Total Bookings</span>
+                            <strong id="dashboardBookingCount">1,250</strong>
+                            <small>+12% this month</small>
                         </article>
                         <article class="dashboard-stat-card">
-                            <span>Bookings</span>
-                            <strong id="dashboardBookingCount">0</strong>
-                            <small>Saved booking records</small>
+                            <span>On-Time Rate</span>
+                            <strong id="dashboardActiveCount">98%</strong>
+                            <small>Green check</small>
                         </article>
                         <article class="dashboard-stat-card">
-                            <span>Seats available</span>
-                            <strong id="dashboardSeatCount">0</strong>
-                            <small>Across active schedules</small>
+                            <span>Total Revenue</span>
+                            <strong id="dashboardSeatCount">RWF 12.5M</strong>
+                            <small>+12% this month</small>
                         </article>
                     </div>
                     <div class="dashboard-quick-actions">
-                        <h3>Quick actions</h3>
+                        <h3>Overview cards</h3>
                         <div>
-                            <a href="#busForm">Add a schedule</a>
-                            <a href="#dashboardSchedules">Manage schedules</a>
-                            <a href="#dashboardBookings">View bookings</a>
+                            <a href="#dashboardSchedules" class="dashboard-fleet-card"><strong>Fleet Overview</strong><span class="fleet-donut"><b>24<br><small>Buses</small></b></span><span class="fleet-legend"><small><i class="active"></i>Active <b>18</b></small><small><i class="maintenance"></i>Maintenance <b>4</b></small><small><i class="inactive"></i>Inactive <b>2</b></small></span></a>
+                            <a href="#dashboardSchedules" class="dashboard-routes-card"><strong>Popular Routes</strong><span class="popular-route"><b>Kigali → Musanze</b><i><em style="width:35%"></em></i><small>35%</small></span><span class="popular-route"><b>Huye</b><i><em style="width:28%"></em></i><small>28%</small></span><span class="popular-route"><b>Rubavu</b><i><em style="width:22%"></em></i><small>22%</small></span><span class="popular-route"><b>Rusizi</b><i><em style="width:15%"></em></i><small>15%</small></span></a>
+                            <a href="mailto:muvunyieric25@gmail.com" class="dashboard-help-card"><strong>Need Help?</strong><p>Our support team is here to help you 24/7.</p><span>Contact Support →</span></a>
                         </div>
                     </div>
+                    <aside class="dashboard-recent-bookings" aria-labelledby="recentBookingsTitle">
+                        <div class="dashboard-recent-heading"><h3 id="recentBookingsTitle"><span class="calendar-icon" aria-hidden="true"></span>Recent Bookings</h3><a href="#dashboardBookings">View All →</a></div>
+                        <div class="dashboard-recent-row"><span class="booking-bus-icon" aria-hidden="true">▣</span><span><strong>WBK-20261208-001</strong><small>Kigali → Musanze</small></span><span><small>Dec 8, 2026 · 8:00 PM</small><em class="status-confirmed">Confirmed</em></span></div>
+                        <div class="dashboard-recent-row"><span class="booking-bus-icon" aria-hidden="true">▣</span><span><strong>WBK-20261208-002</strong><small>Kigali → Rubavu</small></span><span><small>Dec 8, 2026 · 9:30 PM</small><em class="status-pending">Pending</em></span></div>
+                        <div class="dashboard-recent-row"><span class="booking-bus-icon" aria-hidden="true">▣</span><span><strong>WBK-20261208-003</strong><small>Kigali → Huye</small></span><span><small>Dec 8, 2026 · 10:00 PM</small><em class="status-confirmed">Confirmed</em></span></div>
+                        <div class="dashboard-recent-row"><span class="booking-bus-icon" aria-hidden="true">▣</span><span><strong>WBK-20261208-004</strong><small>Kigali → Rusizi</small></span><span><small>Dec 8, 2026 · 10:30 PM</small><em class="status-pending">Pending</em></span></div>
+                    </aside>
                 </section>
-                <section class="dashboard-panel company-profile-panel" aria-labelledby="companyProfileTitle">
+                <section class="dashboard-panel company-profile-panel" id="dashboardProfile" aria-labelledby="companyProfileTitle">
                     <div class="dashboard-section-heading">
                         <div>
                             <p class="eyebrow">COMPANY PROFILE</p>
@@ -1116,14 +1130,6 @@
                                 </details>
                                 <details class="faq-item">
                                     <summary>Where can I find my booking reference?</summary>
-                                    <p>Your booking reference is shown after your booking is saved. Keep it available to find your booking or
-                                </details>
-                                <details class="faq-item">
-                                    <summary>How do I cancel a booking?</summary>
-                                    <p>Contact the bus company listed on your booking with its reference to request a cancellation. The company may also cancel a trip and its reservations. See our <a href="cancellation-policy.html">Cancellation Policy</a> for details.</p>
-                                </details>
-                                <details class="faq-item">
-                                    <summary>Where can I find my booking reference?</summary>
                                     <p>Your booking reference is shown after your booking is saved. Keep it available to find your booking or when contacting the bus company.</p>
                                 </details>
                                 <details class="faq-item">
@@ -1192,7 +1198,7 @@
     <script src="route-utils.js?v=wayline-rwanda-corridors-20261110"></script>
     <script src="booking-utils.js?v=wayline-unit-test-utils-20261121"></script>
     <script src="company-application-utils.js?v=wayline-licensing-20261126"></script>
-    <script src="script.js?v=wayline-home-search-20261119"></script>
+    <script src="app.js?v=wayline-home-20261209"></script>
     <script src="site-menu.js?v=wayline-menu-theme-20261126"></script>
     <script src="pwa.js?v=wayline-home-search-20261119"></script>
     <script src="footer.js?v=wayline-home-search-20261119"></script>

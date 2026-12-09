@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Contact — Wayline</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="contact">
+    <div data-site-header></div>
+    <main class="inner-page">
+      <div class="page-shell">
+        <h1 class="page-title">Contact Us</h1>
+        <p class="page-lead">
+          Our team is ready to help with routes, reservations and support.
+        </p>
+        <div class="contact-grid">
+          <form class="glass-panel contact-form" data-contact-form>
+            <div class="form-grid">
+              <div class="field">
+                <label for="contactName">Name</label
+                ><input id="contactName" required />
+              </div>
+              <div class="field">
+                <label for="contactEmail">Email</label
+                ><input id="contactEmail" type="email" required />
+              </div>
+            </div>
+            <div class="field" style="margin-top: 16px">
+              <label for="contactMessage">Message</label
+              ><textarea id="contactMessage" required></textarea>
+            </div>
+            <p class="form-message" role="status"></p>
+            <button class="primary-button" type="submit">Send Message</button>
+          </form>
+          <aside class="glass-panel contact-info">
+            <h2>Wayline Support</h2>
+            <p>
+              Phone: +250 788 000 000<br />Email: support@wayline.rw<br />Hours:
+              24/7
+            </p>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <div data-site-footer></div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sign In — Wayline</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="signin">
+    <div data-site-header></div>
+    <main class="signin-wrap">
+      <section class="glass-panel signin-card">
+        <h1 style="margin-top: 0">Sign In</h1>
+        <p style="color: rgba(255, 255, 255, 0.78)">Welcome back to Wayline.</p>
+        <form id="signinForm">
+          <div class="field">
+            <label for="signinEmail">Email address</label
+            ><input
+              id="signinEmail"
+              type="email"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <div class="field" style="margin-top: 14px">
+            <label for="signinPassword">Password</label
+            ><input
+              id="signinPassword"
+              type="password"
+              autocomplete="current-password"
+              minlength="6"
+              required
+            />
+          </div>
+          <p class="form-message" id="signinMessage" role="status"></p>
+          <button
+            class="primary-button"
+            type="submit"
+            style="width: 100%; margin-top: 8px"
+          >
+            Sign In
+          </button>
+        </form>
+      </section>
+    </main>
+    <div data-site-footer></div>
+    <script src="app.js"></script>
+  </body>
+</html>

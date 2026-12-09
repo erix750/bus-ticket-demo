@@ -40,13 +40,13 @@ function navMarkup(active) {
         <a class="nav-link${activeClass("contact")}" href="contact.html">Contact</a>
       </nav>
       <div class="header-actions"><a class="secondary-button signin-button" href="signin.html"><span class="user-icon" aria-hidden="true"></span><span>Sign In</span></a></div>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>`;
 }
 
 function footerMarkup() {
-  return `<footer class="site-footer">© 2026 Wayline. All rights reserved.</footer>`;
+  return `<footer class="site-footer">Wayline Rwanda · 2026</footer>`;
 }
 
 function installWaylineHomepage() {
@@ -68,25 +68,38 @@ function installWaylineHomepage() {
   document.body.insertBefore(mount, document.body.firstChild);
 
   const main = document.createElement("main");
-  main.className = "home_page";
+  main.className = "home-page";
   main.setAttribute("data-wayline-main", "");
   main.innerHTML = `
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-content"><h1 id="hero-title">All Your Bus Travel Options, <span>In One Place.</span></h1><p>Explore destinations, compare buses, and book your journey with confidence.</p><button class="primary-button" type="button" data-scroll-buses>Explore Available Buses <span aria-hidden="true">→</span></button></div>
+      <div class="hero-content"><h1 id="hero-title">All Your Bus Travel<br>Options, <span>In One Place.</span></h1><p>Explore destinations, compare buses, and book your journey with confidence.</p><button class="primary-button" type="button" data-scroll-buses>Explore Available Buses <span aria-hidden="true">&rarr;</span></button></div>
     </section>
-    <section class="available-section" id="available-buses" aria-labelledby="available-title"><div class="section-heading"><h2 id="available-title">Available Buses</h2><a class="secondary-button" href="book.html">View All Buses <span aria-hidden="true">→</span></a></div>
+    <section class="available-section" id="available-buses" aria-labelledby="available-title"><div class="section-heading"><h2 id="available-title">Available Buses</h2><a class="secondary-button" href="book.html">View All Buses <span aria-hidden="true">&rarr;</span></a></div>
       <div class="bus-grid">
-        <article class="bus-card"><div class="bus-thumb"><img src="images/wayline-bus-thumbnail.png" alt="Wayline Express bus"></div><span class="price-badge">RWF 7,000</span><div class="bus-info"><h3>Wayline Express</h3><div class="route-line"><span class="pin-dot"></span><span>Kigali → Musanze</span></div><div class="time-line"><span class="clock"></span><span>Dep: 08:00 PM</span></div><button class="dark-button" type="button" data-booking="express">Book Now</button></div></article>
-        <article class="bus-card"><div class="bus-thumb"><img src="images/wayline-bus-thumbnail.png" alt="Wayline Premium bus"></div><span class="price-badge">RWF 9,000</span><div class="bus-info"><h3>Wayline Premium</h3><div class="route-line"><span class="pin-dot"></span><span>Kigali → Rubavu</span></div><div class="time-line"><span class="clock"></span><span>Dep: 09:30 PM</span></div><button class="dark-button" type="button" data-booking="premium">Book Now</button></div></article>
-        <article class="bus-card"><div class="bus-thumb"><img src="images/wayline-bus-thumbnail.png" alt="Wayline Comfort bus"></div><span class="price-badge">RWF 8,000</span><div class="bus-info"><h3>Wayline Comfort</h3><div class="route-line"><span class="pin-dot"></span><span>Kigali → Huye</span></div><div class="time-line"><span class="clock"></span><span>Dep: 10:00 PM</span></div><button class="dark-button" type="button" data-booking="comfort">Book Now</button></div></article>
+        ${busCard("express")}
+        ${busCard("premium")}
+        ${busCard("comfort")}
       </div>
-    </section>
-    <section class="trust-strip" aria-label="Wayline benefits"><div class="trust-item"><span class="trust-icon">◆</span><span>Safe &amp; Reliable</span></div><div class="trust-item"><span class="trust-icon">◷</span><span>On-Time Departures</span></div><div class="trust-item"><span class="trust-icon">◉</span><span>24/7 Support</span></div><div class="trust-item"><span class="trust-icon">●</span><span>Wide Coverage</span></div></section>`;
+    </section>`;
   document.body.appendChild(main);
 
   const foot = document.createElement("div");
   foot.setAttribute("data-site-footer", "");
   document.body.appendChild(foot);
+}
+
+function busCard(key) {
+  const bus = buses[key];
+  return `<article class="bus-card">
+    <div class="bus-thumb"><img src="images/wayline-bus-thumbnail.png" alt="${bus.name} bus"></div>
+    <span class="price-badge">RWF ${bus.price.toLocaleString("en-US")}</span>
+    <div class="bus-info">
+      <h3>${bus.name}</h3>
+      <div class="route-line"><span class="pin-dot"></span><span>${bus.route}</span></div>
+      <div class="time-line"><span class="clock"></span><span>Dep: ${bus.time}</span></div>
+      <button class="dark-button" type="button" data-booking="${key}">Book Now</button>
+    </div>
+  </article>`;
 }
 
 function setupSharedUI() {
@@ -125,8 +138,8 @@ function openBookingModal(busKey) {
     modal.className = "modal";
     modal.innerHTML = `
       <div class="modal-card">
-        <button class="modal-close" type="button" aria-label="Close">×</button>
-        <h2>Complete your booking</h2>
+        <button class="modal-close" type="button" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h2>Reserve your seats</h2>
         <div class="booking-summary">
           <div><span>Bus</span><strong id="modalBus"></strong></div>
           <div><span>Route</span><strong id="modalRoute"></strong></div>
@@ -135,8 +148,8 @@ function openBookingModal(busKey) {
         </div>
         <form id="bookingForm">
           <div class="form-grid">
-            <div class="field"><label for="bookingName">Full name</label><input id="bookingName" name="name" autocomplete="name" required placeholder="Your name"></div>
-            <div class="field"><label for="bookingPhone">Phone number</label><input id="bookingPhone" name="phone" type="tel" autocomplete="tel" required placeholder="+250 7xx xxx xxx"></div>
+            <div class="field"><label for="bookingName">Full name</label><input id="bookingName" name="name" autocomplete="name" required placeholder="e.g. Aline Uwimana"></div>
+            <div class="field"><label for="bookingPhone">Phone number</label><input id="bookingPhone" name="phone" type="tel" autocomplete="tel" required placeholder="+250 788 123 456"></div>
             <div class="field"><label for="bookingDate">Travel date</label><input id="bookingDate" name="date" type="date" required></div>
             <div class="field"><label for="bookingSeats">Number of seats</label><input id="bookingSeats" name="seats" type="number" min="1" max="10" value="1" required></div>
           </div>
@@ -171,7 +184,7 @@ function openBookingModal(busKey) {
   modal.querySelector("#cancelBooking").onclick = close;
   modal.querySelector("#bookingForm").onsubmit = (event) => {
     event.preventDefault();
-    message.textContent = `Booking confirmed for ${bus.name}! We have reserved ${seats.value} seat(s).`;
+    message.textContent = `Booking confirmed. Your seat reservation is saved.`;
   };
   modal.showModal();
 }

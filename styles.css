@@ -278,6 +278,14 @@ textarea:focus-visible {
   background: transparent;
   color: white;
 }
+.menu-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin: 2px auto;
+  border-radius: 2px;
+  background: #fff;
+}
 
 .home-page {
   min-height: calc(100vh - 78px);
@@ -681,36 +689,152 @@ textarea:focus-visible {
   margin-top: 18px;
 }
 
+/* Wayline final homepage layout */
+body,
 .wayline-custom {
-  background: url("images/wayline-bus-bg.png") center / cover no-repeat fixed !important;
+  min-height: 100vh;
+  background: url("images/wayline-bus-bg.png") center right / cover no-repeat
+    fixed;
 }
+body::before,
 .wayline-custom::before {
-  background:
-    linear-gradient(
-      90deg,
-      rgba(5, 15, 50, 0.74),
-      rgba(5, 15, 50, 0.52) 58%,
-      rgba(5, 15, 50, 0.78)
-    ),
-    linear-gradient(180deg, rgba(5, 15, 50, 0.3), rgba(5, 15, 50, 0.82)) !important;
-}
-.wayline-custom .site-header {
-  height: 78px;
   background: linear-gradient(
     90deg,
-    rgba(20, 48, 133, 0.96),
-    rgba(30, 60, 158, 0.94)
-  ) !important;
+    rgba(5, 15, 50, 0.92) 0%,
+    rgba(5, 15, 50, 0.6) 45%,
+    rgba(5, 15, 50, 0.15) 100%
+  );
+}
+.wayline-custom .site-header,
+body:not(.wayline-custom) .site-header {
+  height: 78px;
+  background: rgba(13, 35, 104, 0.82);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+.wayline-custom .header-inner,
+body:not(.wayline-custom) .header-inner {
+  max-width: none;
+  padding: 0 24px;
+}
+.wayline-custom .main-nav,
+body:not(.wayline-custom) .main-nav {
+  margin-left: 96px;
+}
+.wayline-custom .brand,
+body:not(.wayline-custom) .brand {
+  font-size: 20px;
 }
 
-.wayline-custom .home-page,
-.wayline-custom [data-site-header],
-.wayline-custom [data-site-footer] {
-  position: relative;
-  z-index: 50;
+.wayline-custom .home-page {
+  min-height: calc(100vh - 78px);
+  display: grid;
+  grid-template-rows: minmax(360px, 1fr) auto;
 }
-.wayline-custom > [hidden] {
-  display: none !important;
+.wayline-custom .hero {
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+  align-items: center;
+  padding: 24px 24px 16px;
+}
+.wayline-custom .hero-content {
+  width: 45%;
+  max-width: 560px;
+  margin: 0;
+  padding-top: 8px;
+}
+.wayline-custom .hero h1 {
+  max-width: 560px;
+  margin: 0 0 12px;
+  font-size: 44px;
+  line-height: 1.15;
+  letter-spacing: 0;
+  font-weight: 800;
+}
+.wayline-custom .hero h1 span {
+  color: #ffc20e;
+}
+.wayline-custom .hero p {
+  max-width: 420px;
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.wayline-custom .hero .primary-button {
+  min-height: 48px;
+  padding: 10px 20px;
+}
+.wayline-custom .available-section {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 8px 24px 24px;
+}
+.wayline-custom .section-heading {
+  margin-bottom: 12px;
+}
+.wayline-custom .section-heading h2 {
+  color: #fff;
+  font-size: 20px;
+}
+.wayline-custom .section-heading h2::before {
+  top: -8px;
+  width: 64px;
+  height: 3px;
+}
+.wayline-custom .section-heading .secondary-button {
+  min-height: 38px;
+}
+.wayline-custom .bus-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.wayline-custom .bus-card {
+  min-height: 112px;
+  grid-template-columns: 120px minmax(0, 1fr);
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(10, 20, 64, 0.75);
+  box-shadow: 0 8px 20px rgba(2, 8, 32, 0.18);
+  backdrop-filter: blur(6px);
+}
+.wayline-custom .bus-thumb {
+  width: 120px;
+  height: 90px;
+  border-radius: 8px;
+}
+.wayline-custom .bus-thumb img {
+  object-fit: cover;
+  object-position: center;
+}
+.wayline-custom .bus-info {
+  padding: 4px 4px 4px 12px;
+}
+.wayline-custom .bus-info h3 {
+  margin: 0 0 6px;
+  padding-right: 76px;
+  font-size: 14px;
+}
+.wayline-custom .route-line,
+.wayline-custom .time-line {
+  font-size: 11px;
+}
+.wayline-custom .price-badge {
+  right: 12px;
+  top: 8px;
+}
+.wayline-custom .bus-info .dark-button {
+  right: 12px;
+  bottom: 8px;
+}
+.wayline-custom .trust-strip {
+  display: none;
+}
+.wayline-custom .bus-card:last-child {
+  display: grid;
 }
 
 @media (max-width: 1050px) {

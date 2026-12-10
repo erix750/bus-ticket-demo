@@ -21,7 +21,7 @@ body {
   min-height: 100vh;
   font-family: Poppins, Inter, "Segoe UI", Arial, sans-serif;
   color: var(--white);
-  background: url("images/wayline-bus-bg.png") center / cover no-repeat fixed;
+  background: url("./wayline-bus-night.jpg") center right / cover no-repeat;
 }
 body::before {
   content: "";

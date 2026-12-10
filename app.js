@@ -21,32 +21,42 @@ const buses = {
 
 function navMarkup(active) {
   const activeClass = (page) => (active === page ? " active" : "");
-  return `
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="Wayline home"><span class="brand-mark" aria-hidden="true"></span><span>WAYLINE</span></a>
-      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a class="nav-link${activeClass("home")}" href="index.html">Home</a>
-        <div class="nav-dropdown" id="navDropdown">
-          <button class="nav-dropdown-button${activeClass("book")}" type="button" id="bookDropdown" aria-expanded="false">Book a Bus <span class="chevron"></span></button>
-          <div class="dropdown-menu">
-            <a href="book.html?bus=express">Wayline Express</a>
-            <a href="book.html?bus=premium">Wayline Premium</a>
-            <a href="book.html?bus=comfort">Wayline Comfort</a>
-          </div>
-        </div>
-        <a class="nav-link${activeClass("routes")}" href="routes.html">Routes</a>
-        <a class="nav-link${activeClass("about")}" href="about.html">About Us</a>
-        <a class="nav-link${activeClass("contact")}" href="contact.html">Contact</a>
-      </nav>
-      <div class="header-actions"><a class="secondary-button signin-button" href="signin.html"><span class="user-icon" aria-hidden="true"></span><span>Sign In</span></a></div>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    </div>
-  </header>`;
+  return `<header class="site-header"><div class="header-inner"><a class="brand" href="./index.html" aria-label="Wayline home"><span class="brand-mark" aria-hidden="true"></span><span>WAYLINE</span></a><nav class="main-nav" id="mainNav" aria-label="Main navigation"><a class="nav-link${activeClass("home")}" href="./index.html">Home</a><div class="nav-dropdown" id="navDropdown"><button class="nav-dropdown-button" type="button" id="bookDropdown" aria-expanded="false">Book a Bus <span class="chevron"></span></button><div class="dropdown-menu"><a href="./book.html?bus=express">Wayline Express</a><a href="./book.html?bus=premium">Wayline Premium</a><a href="./book.html?bus=comfort">Wayline Comfort</a></div></div><a class="nav-link" href="./routes.html">Routes</a><a class="nav-link" href="./about.html">About Us</a><a class="nav-link" href="./contact.html">Contact</a></nav><div class="header-actions"><a class="secondary-button signin-button" href="./signin.html"><span class="user-icon" aria-hidden="true"></span><span>Sign In</span></a></div><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div></header>`;
 }
 
 function footerMarkup() {
-  return `<footer class="site-footer">Wayline Rwanda · 2026</footer>`;
+  return `
+  <footer class="wl-footer">
+    <div class="footer-grid">
+      <a class="footer-brand" href="./index.html" aria-label="Wayline home">
+        <strong>WAYLINE</strong>
+        <p>Connecting Rwanda through safe, comfortable and reliable bus travel.</p>
+      </a>
+      <section class="footer-column">
+        <h3>Explore</h3>
+        <a href="./index.html">Home</a>
+        <a href="./book.html">Book a Bus</a>
+        <a href="./routes.html">Routes</a>
+        <a href="./about.html">About Us</a>
+      </section>
+      <section class="footer-column">
+        <h3>Support</h3>
+        <a href="./contact.html">Contact</a>
+        <a href="mailto:muvunyieric25@gmail.com">muvunyieric25@gmail.com</a>
+        <a href="tel:+250798230630">+250 798 230 630</a>
+      </section>
+      <section class="footer-column">
+        <h3>Legal</h3>
+        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="./terms-and-conditions.html">Terms of Service</a>
+        <a href="./cancellation-policy.html">Cancellation Policy</a>
+      </section>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-marquee" aria-label="Created by ME Empire"><div class="footer-marquee-track">Created by ME Empire ✦ Created by ME Empire ✦ Created by ME Empire ✦ Created by ME Empire ✦ &nbsp;</div></div>
+      <p class="copyright">© 2026 Wayline. All rights reserved. | Travel smarter. Grow together.</p>
+    </div>
+  </footer>`;
 }
 
 function installWaylineHomepage() {
@@ -68,7 +78,7 @@ function installWaylineHomepage() {
   document.body.insertBefore(mount, document.body.firstChild);
 
   const main = document.createElement("main");
-  main.className = "home-page";
+  main.className = "home_page";
   main.setAttribute("data-wayline-main", "");
   main.innerHTML = `
     <section class="hero" aria-labelledby="hero-title">
@@ -91,7 +101,7 @@ function installWaylineHomepage() {
 function busCard(key) {
   const bus = buses[key];
   return `<article class="bus-card">
-    <div class="bus-thumb"><img src="images/wayline-bus-thumbnail.png" alt="${bus.name} bus"></div>
+    <div class="bus-thumb"><img src="./wayline-bus-night.jpg" alt="${bus.name} bus"></div>
     <span class="price-badge">RWF ${bus.price.toLocaleString("en-US")}</span>
     <div class="bus-info">
       <h3>${bus.name}</h3>
@@ -198,7 +208,12 @@ function setupBookings() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  installWaylineHomepage();
+  const isHomepage =
+    window.location.pathname.endsWith("/") ||
+    /(^|\/)(index\.html)?$/.test(window.location.pathname);
+  if (isHomepage) {
+    installWaylineHomepage();
+  }
   setupSharedUI();
   setupBookings();
 
@@ -259,4 +274,32 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     message.textContent = "Sign-in successful. Welcome back to Wayline!";
   });
+
+  const splash = document.createElement("div");
+  splash.id = "wlSplash";
+  splash.className = "wl-splash";
+  splash.setAttribute("role", "status");
+  splash.innerHTML = `<div class="wl-splash-inner"><div class="wl-splash-logo"><span class="wl-brand-swoosh" aria-hidden="true"></span><span>WAYLINE</span></div><div class="wl-loading-bar" aria-hidden="true"></div></div>`;
+  let seen = false;
+  try {
+    seen = sessionStorage.getItem("waylineSplashSeen") === "1";
+  } catch (error) {}
+  if (!seen) {
+    try {
+      sessionStorage.setItem("waylineSplashSeen", "1");
+    } catch (error) {}
+    document.body.prepend(splash);
+    window.setTimeout(() => splash.classList.add("is-hidden"), 2500);
+    window.setTimeout(() => splash.remove(), 3100);
+  }
+
+  document.querySelectorAll(".bus-thumb img").forEach((img) => {
+    img.src = "./wayline-bus-night.jpg";
+  });
 });
+
+const waylineHomeStyles = document.head.appendChild(
+  document.createElement("link"),
+);
+waylineHomeStyles.rel = "stylesheet";
+waylineHomeStyles.href = "./wayline-home.css?v=20261210";

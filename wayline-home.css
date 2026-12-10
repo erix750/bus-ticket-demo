@@ -1,0 +1,858 @@
+:root {
+  --wl-navy: #07172f;
+  --wl-navy-2: #0d2452;
+  --wl-yellow: #ffd21f;
+  --wl-white: #fff;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  font-family: Poppins, "Segoe UI", Arial, sans-serif;
+  color: #fff;
+  background: url("./wayline-bus-night.jpg") center/cover no-repeat fixed;
+}
+body::before {
+  display: none !important;
+}
+.hero-section {
+  position: relative;
+  min-height: 100svh;
+  background: url("./wayline-bus-night.jpg") center/cover no-repeat;
+}
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 18, 43, 0.92) 0%,
+      rgba(5, 25, 58, 0.68) 48%,
+      rgba(5, 20, 48, 0.38) 100%
+    ),
+    linear-gradient(180deg, rgba(3, 12, 31, 0.2), rgba(3, 12, 31, 0.78));
+  z-index: 0;
+}
+.wl-navbar {
+  position: absolute;
+  z-index: 20;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1180px, calc(100% - 48px));
+  height: 72px;
+  padding: 0 14px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: rgba(7, 24, 57, 0.94);
+  box-shadow: 0 16px 38px rgba(2, 9, 26, 0.28);
+  backdrop-filter: blur(12px);
+}
+.wl-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.5px;
+}
+.wl-brand-swoosh {
+  position: relative;
+  width: 42px;
+  height: 28px;
+  display: inline-block;
+}
+.wl-brand-swoosh::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 12px;
+  width: 38px;
+  height: 12px;
+  border-top: 5px solid #fff;
+  border-radius: 50%;
+  transform: rotate(-12deg);
+}
+.wl-brand-swoosh::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  bottom: 2px;
+  width: 34px;
+  height: 10px;
+  border-bottom: 5px solid var(--wl-yellow);
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+.wl-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.wl-nav > a,
+.wl-dropdown > button {
+  min-height: 42px;
+  padding: 10px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #eef4ff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.wl-nav > a.active {
+  background: var(--wl-yellow);
+  color: #09182f;
+}
+.wl-nav > a:hover,
+.wl-dropdown > button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.wl-dropdown {
+  position: relative;
+}
+.wl-arrow {
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+}
+.wl-dropdown-menu {
+  position: absolute;
+  top: 52px;
+  left: 0;
+  min-width: 190px;
+  display: grid;
+  gap: 3px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: #07172f;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: 0.18s;
+}
+.wl-dropdown.open .wl-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.wl-dropdown-menu a {
+  padding: 11px;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+}
+.wl-dropdown-menu a:hover {
+  background: rgba(255, 210, 31, 0.12);
+  color: var(--wl-yellow);
+}
+.wl-signin {
+  min-height: 42px;
+  margin-left: 6px;
+  padding: 9px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 800;
+}
+.wl-user {
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  position: relative;
+}
+.wl-user::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  bottom: -8px;
+  width: 18px;
+  height: 9px;
+  border: 2px solid currentColor;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+}
+.wl-menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+}
+.wl-menu-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin: 4px auto;
+  background: #fff;
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, calc(100% - 48px));
+  min-height: 100svh;
+  margin: auto;
+  padding: 150px 0 310px;
+  display: flex;
+  align-items: center;
+}
+.hero-copy {
+  max-width: 690px;
+}
+.hero-copy h1 {
+  margin: 0 0 18px;
+  font-size: clamp(48px, 5.6vw, 78px);
+  line-height: 1.03;
+  letter-spacing: -3px;
+  font-weight: 900;
+}
+.hero-copy h1 span {
+  display: block;
+  color: var(--wl-yellow);
+}
+.hero-copy p {
+  max-width: 590px;
+  margin: 0 0 28px;
+  font-size: 18px;
+  line-height: 1.55;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+.hero-explore {
+  min-height: 54px;
+  padding: 14px 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  background: var(--wl-yellow);
+  color: #09182f;
+  text-decoration: none;
+  font-weight: 900;
+  box-shadow: 0 14px 34px rgba(255, 210, 31, 0.22);
+}
+.available-buses {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  width: min(1180px, calc(100% - 48px));
+}
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.section-heading h2 {
+  position: relative;
+  margin: 0;
+  font-size: 25px;
+}
+.section-heading h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -10px;
+  width: 64px;
+  height: 4px;
+  background: var(--wl-yellow);
+}
+.view-all {
+  min-height: 40px;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+}
+.bus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.bus-card {
+  position: relative;
+  min-height: 132px;
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: center;
+  padding: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 15px;
+  background: rgba(8, 28, 67, 0.82);
+  box-shadow: 0 12px 30px rgba(2, 9, 26, 0.28);
+  backdrop-filter: blur(10px);
+}
+.bus-thumb {
+  width: 132px;
+  height: 114px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.bus-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bus-info {
+  min-width: 0;
+  padding: 7px 8px 38px 12px;
+}
+.bus-info h3 {
+  margin: 0 0 8px;
+  padding-right: 78px;
+  font-size: 15px;
+}
+.route-line,
+.time-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 5px 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.92);
+}
+.pin-dot {
+  width: 9px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+.clock {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  position: relative;
+}
+.clock::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  left: 4px;
+  top: 3px;
+  border-left: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
+}
+.price-badge {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: var(--wl-yellow);
+  color: #09182f;
+  font-size: 11px;
+  font-weight: 900;
+}
+.book-now {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  min-height: 34px;
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: #0b1c3b;
+  color: #fff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 900;
+}
+.wl-footer {
+  background: #07172f;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.footer-grid {
+  width: min(1180px, calc(100% - 48px));
+  margin: auto;
+  padding: 38px 0 24px;
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 42px;
+}
+.footer-brand {
+  color: #fff;
+  text-decoration: none;
+}
+.footer-brand strong {
+  display: block;
+  font-size: 20px;
+  font-style: italic;
+}
+.footer-brand p {
+  max-width: 240px;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.7;
+  font-size: 13px;
+}
+.footer-column h3 {
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+.footer-column a,
+.footer-column p {
+  display: block;
+  margin: 0 0 10px;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.footer-column a:hover {
+  color: var(--wl-yellow);
+}
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.footer-marquee {
+  overflow: hidden;
+  width: 100%;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-weight: 800;
+  color: var(--wl-yellow);
+  white-space: nowrap;
+}
+.footer-marquee-track {
+  display: inline-block;
+  min-width: max-content;
+  animation: marquee 18s linear infinite;
+}
+.footer-marquee:hover .footer-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.copyright {
+  margin: 0;
+  padding: 14px 12px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 12px;
+}
+.wl-splash {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #07172f;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s ease;
+}
+.wl-splash.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+.wl-splash-inner {
+  text-align: center;
+}
+.wl-splash-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 34px;
+  font-weight: 900;
+  font-style: italic;
+  animation: splashScale 1.8s ease both;
+}
+.wl-splash-logo .wl-brand-swoosh {
+  transform: scale(1.25);
+}
+.wl-loading-bar {
+  width: 180px;
+  height: 4px;
+  margin: 24px auto 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.wl-loading-bar::after {
+  content: "";
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--wl-yellow);
+  animation: loading 1.4s ease-in-out infinite;
+}
+@keyframes splashScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  35%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes loading {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+@keyframes splashFallback {
+  0%,
+  80% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+.wl-splash {
+  animation: splashFallback 5s forwards;
+}
+@media (max-width: 980px) {
+  .wl-navbar {
+    width: calc(100% - 32px);
+  }
+  .wl-nav {
+    display: none;
+  }
+  .wl-menu-toggle {
+    display: block;
+  }
+  .wl-signin {
+    margin-left: auto;
+  }
+  .wl-nav.mobile-open {
+    position: absolute;
+    display: grid;
+    top: 82px;
+    left: 0;
+    right: 0;
+    padding: 10px;
+    border-radius: 14px;
+    background: #07172f;
+  }
+  .wl-nav.mobile-open > a,
+  .wl-nav.mobile-open .wl-dropdown > button {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .wl-dropdown-menu {
+    position: static;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .wl-dropdown.open .wl-dropdown-menu {
+    display: grid;
+  }
+  .bus-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bus-card:nth-child(3) {
+    grid-column: 1/-1;
+  }
+  .hero-inner {
+    padding-bottom: 360px;
+  }
+  .available-buses {
+    bottom: 20px;
+  }
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .wl-navbar {
+    top: 12px;
+    width: calc(100% - 24px);
+    height: 64px;
+    border-radius: 14px;
+  }
+  .wl-brand {
+    font-size: 17px;
+  }
+  .wl-brand-swoosh {
+    width: 34px;
+  }
+  .wl-signin {
+    width: 42px;
+    min-width: 42px;
+    padding: 9px;
+    justify-content: center;
+  }
+  .wl-signin span:last-child {
+    display: none;
+  }
+  .hero-inner {
+    width: calc(100% - 32px);
+    padding: 110px 0 520px;
+    align-items: flex-start;
+  }
+  .hero-copy h1 {
+    font-size: 44px;
+    letter-spacing: -2px;
+  }
+  .hero-copy p {
+    font-size: 15px;
+  }
+  .available-buses {
+    width: calc(100% - 32px);
+    bottom: 18px;
+  }
+  .bus-grid {
+    grid-template-columns: 1fr;
+  }
+  .bus-card:nth-child(3) {
+    grid-column: auto;
+  }
+  .bus-card {
+    min-height: 128px;
+  }
+  .footer-grid {
+    width: calc(100% - 32px);
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .footer-brand {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 420px) {
+  .hero-copy h1 {
+    font-size: 38px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-brand {
+    grid-column: auto;
+  }
+  .bus-card {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+  .bus-thumb {
+    width: 112px;
+  }
+  .copyright {
+    line-height: 1.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .footer-marquee-track {
+    animation-duration: 30s;
+  }
+  .wl-splash-logo {
+    animation: none;
+  }
+  .wl-loading-bar::after {
+    animation: none;
+  }
+}
+body.wayline-custom {
+  background: url("./wayline-bus-night.jpg") center/cover no-repeat fixed;
+}
+.wayline-custom .site-header {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  height: 72px;
+  transform: translateX(-50%);
+  width: min(1180px, calc(100% - 48px));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: rgba(7, 24, 57, 0.94) !important;
+  box-shadow: 0 16px 38px rgba(2, 9, 26, 0.28);
+}
+.wayline-custom .header-inner {
+  width: 100%;
+  max-width: none;
+  height: 72px;
+  padding: 0 18px;
+}
+.wayline-custom .hero {
+  min-height: 100svh;
+  width: 100%;
+  max-width: none;
+  padding: 150px max(24px, calc((100% - 1180px) / 2)) 290px;
+  align-items: center;
+  background: url("./wayline-bus-night.jpg") center/cover no-repeat;
+}
+.wayline-custom .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(4, 18, 43, 0.92),
+    rgba(5, 25, 58, 0.55) 55%,
+    rgba(5, 20, 48, 0.35)
+  );
+  z-index: -1;
+}
+.wayline-custom .hero-content {
+  width: min(690px, 55%);
+  max-width: 690px;
+}
+.wayline-custom .hero h1 {
+  font-size: clamp(48px, 5.6vw, 78px);
+  line-height: 1.03;
+  letter-spacing: -3px;
+}
+.wayline-custom .available-section {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  width: min(1180px, calc(100% - 48px));
+  max-width: none;
+  padding: 0;
+}
+.wayline-custom .home_page {
+  position: relative;
+}
+.wayline-custom .home_page .hero {
+  min-height: 100svh;
+}
+.wayline-custom .home_page .available-section {
+  position: absolute;
+}
+.wayline-custom .home-page {
+  position: relative;
+}
+.wayline-custom .bus-card {
+  grid-template-columns: 132px minmax(0, 1fr);
+  min-height: 132px;
+}
+.wayline-custom .bus-thumb {
+  width: 132px;
+  height: 114px;
+}
+.wayline-custom .site-footer {
+  display: none !important;
+}
+@media (max-width: 980px) {
+  .wayline-custom .site-header {
+    width: calc(100% - 32px);
+  }
+  .wayline-custom .hero-content {
+    width: 70%;
+  }
+  .wayline-custom .bus-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wayline-custom .bus-card:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 700px) {
+  .wayline-custom .site-header {
+    top: 12px;
+    width: calc(100% - 24px);
+    height: 64px;
+    border-radius: 14px;
+  }
+  .wayline-custom .header-inner {
+    height: 64px;
+  }
+  .wayline-custom .main-nav.open {
+    top: 64px;
+  }
+  .wayline-custom .hero {
+    min-height: 100svh;
+    padding: 110px 16px 520px;
+  }
+  .wayline-custom .hero-content {
+    width: 100%;
+  }
+  .wayline-custom .hero h1 {
+    font-size: 44px;
+    letter-spacing: -2px;
+  }
+  .wayline-custom .available-section {
+    width: calc(100% - 32px);
+    bottom: 18px;
+  }
+  .wayline-custom .bus-grid {
+    grid-template-columns: 1fr;
+  }
+  .wayline-custom .bus-card:last-child {
+    grid-column: auto;
+  }
+  .wayline-custom .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-brand {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 420px) {
+  .wayline-custom .hero h1 {
+    font-size: 38px;
+  }
+  .wayline-custom .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-brand {
+    grid-column: auto;
+  }
+  .bus-card {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+  .bus-thumb {
+    width: 112px;
+  }
+  .copyright {
+    line-height: 1.6;
+  }
+}

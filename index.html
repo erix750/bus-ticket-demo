@@ -38,18 +38,31 @@
                 <span>WAYLINE</span>
             </a>
             <nav class="header-page-nav desktop-header-nav" aria-label="Main navigation">
-                <a class="nav-link is-active" href="#home" data-page-link="home" aria-current="page">Trips</a>
-                <a class="nav-link" href="#contact" data-page-link="contact">Help</a>
-                <a class="nav-link" href="#company" data-page-link="company">Company Sign In</a>
+                <a class="nav-link is-active" href="./index.html#home" data-page-link="home" aria-current="page">Home</a>
+                <div class="nav-dropdown">
+                    <button class="nav-dropdown-button" type="button" aria-expanded="false">Book a Bus <span class="chevron" aria-hidden="true"></span></button>
+                    <div class="dropdown-menu">
+                        <a href="./book.html?bus=express">Wayline Express</a>
+                        <a href="./book.html?bus=premium">Wayline Premium</a>
+                        <a href="./book.html?bus=comfort">Wayline Comfort</a>
+                    </div>
+                </div>
+                <a class="nav-link" href="./routes.html">Routes</a>
+                <a class="nav-link" href="./about.html">About Us</a>
+                <a class="nav-link" href="./contact.html">Contact</a>
             </nav>
+            <a class="signin-button" href="./signin.html">Sign In</a>
             <button class="header-button header-menu-toggle" id="siteMenuToggle" type="button" aria-label="Menu" title="Menu" aria-controls="siteMenuPanel" aria-expanded="false">
                     <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
             </button>
             <div class="header-menu-panel" id="siteMenuPanel" hidden>
                 <nav class="header-page-nav" aria-label="Main navigation">
-                    <a class="nav-link is-active" href="#home" data-page-link="home" aria-current="page">Trips</a>
-                    <a class="nav-link" href="#contact" data-page-link="contact">Help</a>
-                    <a class="nav-link" href="#company" data-page-link="company">Company Sign In</a>
+                    <a class="nav-link is-active" href="./index.html#home" data-page-link="home" aria-current="page">Home</a>
+                    <a class="nav-link" href="./book.html">Book a Bus</a>
+                    <a class="nav-link" href="./routes.html">Routes</a>
+                    <a class="nav-link" href="./about.html">About Us</a>
+                    <a class="nav-link" href="./contact.html">Contact</a>
+                    <a class="nav-link signin-button-mobile" href="./signin.html">Sign In</a>
                 </nav>
                 <div class="site-controls" role="group" aria-label="Website settings">
                     <button class="header-button icon-button" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
@@ -262,12 +275,12 @@
         <section class="page-view is-active" id="homePage" data-page-view="home" aria-labelledby="page-title">
             <section class="intro hero-landing" aria-labelledby="page-title">
                 <div class="hero-copy">
-                    <p class="eyebrow hero-eyebrow">Rwanda’s bus booking</p>
+                    <p class="eyebrow hero-eyebrow" hidden>Rwanda’s bus booking</p>
                     <h1 id="page-title">All Your Bus Travel Options, <span class="hero-highlight">In One Place.</span></h1>
-                    <p>Discover available bus trips, compare routes, and choose the company that suits your journey.</p>
+                    <p>Explore destinations, compare buses, and book your journey with confidence.</p>
                 </div>
                 <div class="hero-trip-action">
-                    <a class="button button-primary" href="#availableBusTrips">View available trips <span aria-hidden="true">↓</span></a>
+                    <a class="button button-primary" href="#availableBusTrips">Explore Available Buses <span aria-hidden="true">→</span></a>
                 </div>
                 <section class="company-staff-management" id="companyStaffManagement" hidden aria-labelledby="companyStaffTitle">
                     <h4 id="companyStaffTitle">Company staff access</h4>
@@ -295,13 +308,27 @@
                 <div class="home-trust-heading">
                     <div>
                         <p class="eyebrow">PUBLISHED BY TRANSPORT COMPANIES</p>
-                        <h2 id="homeTrustTitle">Available Bus Trips</h2>
+                        <h2 id="homeTrustTitle">Available Buses</h2>
                     </div>
-                    <p>Choose a company and trip, then select your boarding point and destination.</p>
+                    <a class="secondary-button" href="./book.html">View All Buses <span aria-hidden="true">→</span></a>
                 </div>
                 <p class="home-demo-notice" id="homeDemoNotice" hidden>DEMO — Sample companies and trips; not available for real booking.</p>
                 <div class="home-route-grid" id="homeRouteHighlights" aria-live="polite">
-                    <p class="home-route-empty">Loading available bus trips...</p>
+                    <article class="bus-card">
+                        <div class="bus-thumb"><img src="./wayline-bus-night.jpg" alt="Wayline Express bus"></div>
+                        <span class="price-badge">RWF 7,000</span>
+                        <div class="bus-info"><h3>Wayline Express</h3><div class="route-line"><span class="pin-dot"></span><span>Kigali → Musanze</span></div><div class="time-line"><span class="clock"></span><span>Dep: 08:00 PM</span></div><a class="dark-button" href="./book.html?bus=express">Book Now</a></div>
+                    </article>
+                    <article class="bus-card">
+                        <div class="bus-thumb"><img src="./wayline-bus-night.jpg" alt="Wayline Premium bus"></div>
+                        <span class="price-badge">RWF 9,000</span>
+                        <div class="bus-info"><h3>Wayline Premium</h3><div class="route-line"><span class="pin-dot"></span><span>Kigali → Rubavu</span></div><div class="time-line"><span class="clock"></span><span>Dep: 09:30 PM</span></div><a class="dark-button" href="./book.html?bus=premium">Book Now</a></div>
+                    </article>
+                    <article class="bus-card">
+                        <div class="bus-thumb"><img src="./wayline-bus-night.jpg" alt="Wayline Comfort bus"></div>
+                        <span class="price-badge">RWF 8,000</span>
+                        <div class="bus-info"><h3>Wayline Comfort</h3><div class="route-line"><span class="pin-dot"></span><span>Kigali → Huye</span></div><div class="time-line"><span class="clock"></span><span>Dep: 10:00 PM</span></div><a class="dark-button" href="./book.html?bus=comfort">Book Now</a></div>
+                    </article>
                 </div>
                 <div class="home-trust-points">
                     <article class="home-trust-card home-company-proof">

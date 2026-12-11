@@ -1,3 +1,4 @@
+// Local homepage bus data; the available-bus cards do not use an API.
 const buses = {
   express: {
     name: "Wayline Express",
@@ -53,9 +54,14 @@ function footerMarkup() {
       </section>
     </div>
     <div class="footer-bottom">
-      <div class="footer-marquee" aria-label="Created by ME Empire"><div class="footer-marquee-track">Created by ME Empire ✦ Created by ME Empire ✦ Created by ME Empire ✦ Created by ME Empire ✦ &nbsp;</div></div>
-      <p class="copyright">© 2026 Wayline. All rights reserved. | Travel smarter. Grow together.</p>
-    </div>
+        <div class="footer-marquee" aria-label="Created by ME Empire">
+          <div class="footer-marquee-track">
+            <span>Created by ME Empire ✦ Created by ME Empire ✦ Created by ME Empire ✦ </span>
+            <span aria-hidden="true">Created by ME Empire ✦ Created by ME Empire ✦ Created by ME Empire ✦ </span>
+          </div>
+        </div>
+        <p class="copyright">© 2026 Wayline. All rights reserved. | Travel smarter. Grow together.</p>
+      </div>
   </footer>`;
 }
 

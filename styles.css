@@ -689,6 +689,109 @@ textarea:focus-visible {
   margin-top: 18px;
 }
 
+/* Site-wide responsive and overflow safeguards */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+button,
+a,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+.inner-page,
+.page-shell,
+.routes-grid,
+.about-grid,
+.contact-grid,
+.glass-panel,
+.form-grid {
+  min-width: 0;
+}
+.inner-page {
+  width: 100%;
+  min-height: calc(100svh - 78px);
+  padding: 64px 24px;
+  background:
+    linear-gradient(90deg, rgba(5, 20, 52, 0.94), rgba(5, 20, 52, 0.68)),
+    url("./wayline-bus-night.jpg") center / cover no-repeat fixed;
+}
+.page-shell {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+.page-title {
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.page-lead {
+  color: rgba(255, 255, 255, 0.82);
+}
+.routes-grid,
+.about-grid,
+.contact-grid {
+  width: 100%;
+}
+.glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(10, 20, 64, 0.78);
+  backdrop-filter: blur(8px);
+}
+.route-card,
+.about-card,
+.contact-form,
+.contact-info {
+  color: #fff;
+}
+@media (max-width: 899px) {
+  .inner-page {
+    min-height: calc(100svh - 68px);
+    padding: 48px 20px;
+  }
+  .routes-grid,
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .page-shell {
+    width: 100%;
+  }
+}
+@media (max-width: 520px) {
+  .inner-page {
+    padding: 36px 16px;
+  }
+  .page-title {
+    font-size: 32px;
+  }
+  .route-card,
+  .about-card,
+  .contact-form,
+  .contact-info {
+    padding: 20px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .modal-card {
+    padding: 20px;
+  }
+  .booking-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Wayline final homepage layout */
 body,
 .wayline-custom {
@@ -837,6 +940,183 @@ body:not(.wayline-custom) .brand {
   display: grid;
 }
 
+/* Homepage hero: full-viewport image, floating navbar */
+body:not(.wayline-custom) .site-header {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: min(1180px, calc(100% - 48px));
+  height: 72px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: rgba(7, 23, 47, 0.94) !important;
+  box-shadow: 0 16px 38px rgba(2, 9, 26, 0.28);
+  backdrop-filter: blur(12px);
+}
+body:not(.wayline-custom) .header-inner {
+  width: 100%;
+  max-width: none;
+  min-height: 70px;
+  padding: 0 16px 0 18px;
+  gap: 18px;
+}
+body:not(.wayline-custom) .brand {
+  font-size: 20px;
+}
+body:not(.wayline-custom) .desktop-header-nav {
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+body:not(.wayline-custom) .desktop-header-nav .nav-link,
+body:not(.wayline-custom) .nav-dropdown-button {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff !important;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+body:not(.wayline-custom) .desktop-header-nav .nav-link.is-active {
+  color: #10213e !important;
+  background: #ffc20e;
+}
+body:not(.wayline-custom) .nav-dropdown {
+  position: relative;
+}
+body:not(.wayline-custom) .nav-dropdown .dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 190px;
+  display: grid;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(7, 23, 47, 0.98);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: 0.18s ease;
+}
+body:not(.wayline-custom) .nav-dropdown:hover .dropdown-menu,
+body:not(.wayline-custom) .nav-dropdown:focus-within .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+body:not(.wayline-custom) .dropdown-menu a {
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 13px;
+  text-decoration: none;
+}
+body:not(.wayline-custom) .dropdown-menu a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+body:not(.wayline-custom) .signin-button {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+body:not(.wayline-custom) .signin-button:hover {
+  border-color: #ffc20e;
+  color: #ffc20e;
+}
+body:not(.wayline-custom) .welcome-main {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body:not(.wayline-custom) #homePage {
+  width: 100%;
+}
+body:not(.wayline-custom) .intro.hero-landing {
+  width: 100vw;
+  min-height: 100svh !important;
+  height: 100svh;
+  margin: 0 0 30px 0 !important;
+  margin-left: calc(50% - 50vw) !important;
+  padding: 120px max(24px, calc((100vw - 1180px) / 2)) 70px !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(5, 20, 52, 0.96) 0%,
+      rgba(5, 20, 52, 0.78) 48%,
+      rgba(5, 20, 52, 0.42) 100%
+    ),
+    linear-gradient(180deg, rgba(5, 20, 52, 0.18), rgba(5, 20, 52, 0.72)),
+    url("./wayline-bus-night.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  box-shadow: none !important;
+}
+body:not(.wayline-custom) .intro.hero-landing .hero-copy {
+  max-width: 650px;
+}
+body:not(.wayline-custom) .intro.hero-landing h1 {
+  max-width: 650px;
+  margin: 0 0 18px;
+  color: #fff !important;
+  font-size: clamp(48px, 6vw, 78px) !important;
+  line-height: 1.03 !important;
+  letter-spacing: -0.045em !important;
+}
+body:not(.wayline-custom) .hero-highlight {
+  color: #ffc20e !important;
+}
+body:not(.wayline-custom) .hero-copy > p:not(.eyebrow) {
+  max-width: 610px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88) !important;
+  font-size: clamp(16px, 1.5vw, 20px) !important;
+  line-height: 1.7;
+}
+body:not(.wayline-custom) .hero-trip-action {
+  align-self: flex-start;
+  margin-top: 30px;
+}
+body:not(.wayline-custom) .hero-trip-action .button-primary {
+  min-height: 54px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 22px;
+  border: 0 !important;
+  border-radius: 999px;
+  color: #10213e !important;
+  background: #ffc20e !important;
+  font-size: 15px;
+  box-shadow: 0 12px 28px rgba(255, 194, 14, 0.18);
+}
+
 @media (max-width: 1050px) {
   .main-nav {
     margin-left: 20px;
@@ -845,10 +1125,35 @@ body:not(.wayline-custom) .brand {
     min-height: 420px;
   }
   .bus-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .bus-card:last-child {
-    display: none;
+    display: grid;
+  }
+}
+@media (max-width: 899px) {
+  body:not(.wayline-custom) .site-header {
+    top: 12px;
+    width: calc(100% - 24px);
+  }
+  body:not(.wayline-custom) .header-inner {
+    width: 100% !important;
+  }
+  body:not(.wayline-custom) .desktop-header-nav,
+  body:not(.wayline-custom) .signin-button {
+    display: none !important;
+  }
+  body:not(.wayline-custom) .intro.hero-landing {
+    min-height: 100svh !important;
+    height: auto;
+    padding: 128px 24px 54px !important;
+    background-position: 62% center !important;
+  }
+  body:not(.wayline-custom) .intro.hero-landing h1 {
+    font-size: clamp(42px, 12vw, 62px) !important;
+  }
+  body:not(.wayline-custom) .hero-trip-action .button-primary {
+    width: auto !important;
   }
 }
 @media (max-width: 760px) {
@@ -1006,4 +1311,280 @@ body:not(.wayline-custom) .brand {
     border-right: 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
+}
+
+/* Available bus cards */
+.wayline-custom .available-section,
+body:not(.wayline-custom) .home-trust {
+  background: transparent;
+}
+.wayline-custom .section-heading,
+body:not(.wayline-custom) .home-trust-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+body:not(.wayline-custom) .home-route-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+body:not(.wayline-custom) .home-route-grid .bus-card,
+.wayline-custom .bus-card {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(10, 20, 64, 0.78);
+  box-shadow: 0 12px 28px rgba(2, 8, 32, 0.22);
+  backdrop-filter: blur(8px);
+}
+body:not(.wayline-custom) .home-route-grid .bus-card {
+  position: relative;
+  min-height: 112px;
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  padding: 8px;
+}
+body:not(.wayline-custom) .home-route-grid .bus-thumb {
+  width: 120px;
+  height: 96px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+body:not(.wayline-custom) .home-route-grid .bus-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+body:not(.wayline-custom) .home-route-grid .price-badge {
+  background: #ffc20e;
+  color: #10213e;
+}
+body:not(.wayline-custom) .home-route-grid .dark-button {
+  color: #fff;
+  background: #173f70;
+}
+@media (max-width: 760px) {
+  body:not(.wayline-custom) .home-route-grid {
+    grid-template-columns: 1fr;
+  }
+  body:not(.wayline-custom) .home-trust-heading,
+  .wayline-custom .section-heading {
+    align-items: flex-start;
+  }
+  body:not(.wayline-custom) .home-route-grid .bus-card,
+  .wayline-custom .bus-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Wayline dark footer */
+.site-footer,
+.wl-footer {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  color: #dce6ef;
+  background: #07172f;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.site-footer a,
+.wl-footer a,
+.site-footer a:visited,
+.wl-footer a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+.site-footer a:hover,
+.wl-footer a:hover {
+  color: #ffc20e;
+}
+.site-footer .footer-inner {
+  width: 100%;
+  max-width: none;
+  display: grid;
+  grid-template-columns: 1.35fr 2.65fr;
+  gap: 42px;
+  padding: 54px max(24px, calc((100% - 1180px) / 2)) 0;
+}
+.site-footer .footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 280px;
+  color: #fff;
+  text-decoration: none;
+}
+.site-footer .footer-brand strong {
+  color: #fff;
+  font-size: 21px;
+  letter-spacing: 0.12em;
+}
+.site-footer .footer-brand span {
+  color: rgba(220, 230, 239, 0.76);
+  line-height: 1.7;
+}
+.site-footer .footer-navigation {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.site-footer .footer-navigation .footer-link-group:last-child {
+  display: none;
+}
+.site-footer .footer-link-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.site-footer .footer-link-group h2,
+.wl-footer .footer-column h3 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 15px;
+}
+.site-footer .footer-nav-link,
+.wl-footer .footer-column a {
+  color: rgba(220, 230, 239, 0.78);
+  line-height: 1.6;
+}
+.site-footer .footer-help,
+.site-footer .footer-support-note {
+  display: none;
+}
+.site-footer .footer-bottom,
+.wl-footer .footer-bottom {
+  grid-column: 1/-1;
+  margin: 40px calc(-1 * max(24px, calc((100% - 1180px) / 2))) 0;
+  padding: 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+.site-footer .footer-bottom > p:not(.copyright) {
+  display: none;
+}
+.footer-marquee,
+.wl-footer .footer-marquee {
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  white-space: nowrap;
+}
+.footer-marquee-track,
+.wl-footer .footer-marquee-track {
+  width: max-content;
+  display: flex;
+  padding: 10px 0;
+  color: #ffc20e;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  animation: wayline-footer-marquee 18s linear infinite;
+}
+.footer-marquee-track span,
+.wl-footer .footer-marquee-track span {
+  flex: none;
+  padding-right: 24px;
+}
+.footer-marquee:hover .footer-marquee-track,
+.wl-footer .footer-marquee:hover .footer-marquee-track {
+  animation-play-state: paused;
+}
+.footer-bottom .copyright,
+.wl-footer .copyright {
+  margin: 14px 16px 18px;
+  color: rgba(220, 230, 239, 0.68);
+  font-size: 12px;
+  text-align: center;
+}
+.wl-footer .footer-grid {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 54px 0 40px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.75fr 1.15fr 0.9fr;
+  gap: 42px;
+}
+.wl-footer .footer-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.wl-footer .footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 280px;
+}
+.wl-footer .footer-brand strong {
+  color: #fff;
+  font-size: 21px;
+  letter-spacing: 0.12em;
+}
+.wl-footer .footer-brand p {
+  margin: 0;
+  color: rgba(220, 230, 239, 0.76);
+  line-height: 1.7;
+}
+@keyframes wayline-footer-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 899px) {
+  .site-footer .footer-inner {
+    grid-template-columns: 1fr;
+  }
+  .site-footer .footer-navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wl-footer .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .site-footer .footer-inner {
+    padding: 40px 16px 0;
+    gap: 28px;
+  }
+  .site-footer .footer-navigation,
+  .wl-footer .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .site-footer .footer-bottom {
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+}
+
+.site-footer .footer-bottom::before {
+  content: "Created by ME Empire ✦ Created by ME Empire ✦ Created by ME Empire ✦ Created by ME Empire ✦";
+  display: block;
+  width: max-content;
+  min-width: 200%;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #ffc20e;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: wayline-footer-marquee 18s linear infinite;
+}
+.site-footer .footer-bottom:hover::before {
+  animation-play-state: paused;
+}
+.site-footer .footer-bottom::after {
+  content: "© 2026 Wayline. All rights reserved. | Travel smarter. Grow together.";
+  display: block;
+  margin: 14px 16px 18px;
+  color: rgba(220, 230, 239, 0.68);
+  font-size: 12px;
+  text-align: center;
 }

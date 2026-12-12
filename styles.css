@@ -1,0 +1,2566 @@
+:root {
+  --page-header-height: clamp(56px, 7vh, 76px);
+  --page-header-height: clamp(64px, 7vh, 76px);
+  --page-footer-height: 44px;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: #0A1440 !important;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.site-header {
+  position: relative;
+  inset: auto;
+  z-index: 20;
+  flex: 0 0 var(--page-header-height);
+  width: 100%;
+  height: var(--page-header-height);
+}
+
+.header-inner {
+  box-sizing: border-box;
+  width: min(100% - 40px, 1280px);
+  height: 100%;
+  min-height: 0;
+  margin-inline: auto;
+}
+
+.desktop-header-nav {
+  display: flex !important;
+  gap: clamp(2px, 0.4vw, 8px);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.desktop-header-nav .nav-link {
+  padding-inline: clamp(7px, 0.8vw, 15px);
+  font-size: clamp(11px, 0.8vw, 14px);
+  white-space: nowrap;
+}
+
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.nav-dropdown > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  left: 0;
+  display: grid;
+  min-width: 150px;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  background: #0A1440;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+.nav-dropdown-menu a {
+  padding: 9px 11px;
+  border-radius: 6px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav-dropdown-menu a:hover {
+  color: #FFC20E;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.header-menu-toggle {
+  display: none !important;
+}
+
+.header-menu-panel:not([hidden]) {
+  top: 100%;
+  right: 12px;
+  max-height: calc(100vh - var(--page-header-height) - var(--page-footer-height));
+  overflow-y: auto;
+}
+
+.welcome-main {
+  box-sizing: border-box;
+  display: flex !important;
+  flex: 1 1 auto;
+  width: 100% !important;
+  height: 0;
+  min-height: 0;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.page-view {
+  box-sizing: border-box;
+  display: none !important;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.page-view.is-active:not([hidden]) {
+  display: flex !important;
+  flex-direction: column;
+}
+
+#homePage {
+  min-height: 0;
+}
+
+.intro.hero-landing {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 100%;
+  height: calc(100% + var(--page-header-height));
+  min-height: 0 !important;
+  margin: calc(-1 * var(--page-header-height)) 0 0 !important;
+  padding:
+    calc(var(--page-header-height) + clamp(18px, 4.5vh, 54px))
+    max(24px, calc((100vw - 1200px) / 2))
+    clamp(14px, 2.5vh, 28px) !important;
+  overflow: hidden;
+}
+
+.hero-landing .hero-copy {
+  margin-bottom: clamp(8px, 1.6vh, 16px);
+}
+
+.hero-landing h1 {
+  font-size: clamp(30px, 3.6vw, 48px) !important;
+  line-height: 1.12 !important;
+}
+
+.hero-copy > p:not(.eyebrow) {
+  font-size: clamp(14px, 1.2vw, 16px) !important;
+}
+
+.hero-trip-action {
+  margin-bottom: clamp(8px, 2vh, 20px);
+}
+
+.home-trust {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+
+.home-trust-heading {
+  margin-bottom: clamp(7px, 1.3vh, 14px);
+}
+
+.home-route-grid {
+  min-width: 0;
+}
+
+.home-route-card.available-trip-card {
+  min-height: clamp(130px, 19vh, 170px);
+  padding: clamp(8px, 1vw, 12px) !important;
+}
+
+.available-trip-card .available-trip-image {
+  min-height: 0;
+}
+
+.page-content {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: min(100% - 48px, 1200px);
+  min-width: 0;
+  min-height: 0;
+  margin: 0 auto;
+  padding: clamp(12px, 2.3vh, 24px) 0;
+  overflow: hidden;
+}
+
+.page-heading {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(10px, 1.8vh, 20px);
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 36px);
+}
+
+.page-heading .eyebrow {
+  margin: 0 0 4px;
+}
+
+.buses-page-content {
+  gap: clamp(8px, 1.5vh, 16px);
+}
+
+.buses-route-grid {
+  flex: 1 1 auto;
+  align-content: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 18px);
+}
+
+.buses-route-grid .available-trip-card {
+  min-height: clamp(150px, 23vh, 220px);
+}
+
+.bus-pagination {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.bus-pagination .button {
+  min-height: 36px;
+}
+
+.routes-page-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.routes-page-list .planned-route-groups {
+  display: grid;
+  height: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 16px);
+}
+
+.routes-page-list .planned-route-groups section {
+  min-width: 0;
+  padding: clamp(10px, 1.4vw, 20px);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.routes-page-list ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: clamp(11px, 0.9vw, 14px);
+  line-height: 1.4;
+}
+
+#aboutPage {
+  gap: 8px;
+  padding: clamp(28px, 4vh, 44px) max(24px, calc((100vw - 1200px) / 2)) clamp(12px, 2vh, 20px);
+}
+
+#aboutPage .landing-features {
+  display: grid;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 8px;
+  padding: 0;
+  overflow: hidden;
+}
+
+#aboutPage .feature-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#aboutPage .feature-item {
+  min-width: 0;
+  padding: clamp(6px, 0.8vw, 12px);
+}
+
+#aboutPage .why-choose-block {
+  padding-block: clamp(5px, 1vh, 10px);
+}
+
+#aboutPage .why-choose-block h2 {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 30px);
+}
+
+#aboutPage .feature-grid {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#aboutPage .feature-card {
+  min-width: 0;
+  padding: 7px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+#aboutPage .feature-card-image {
+  width: 100%;
+  height: clamp(72px, 12vh, 112px);
+  object-fit: cover;
+}
+
+#aboutPage .feature-card h3 {
+  margin: 5px 0 0;
+  font-size: clamp(11px, 0.9vw, 14px);
+}
+
+#aboutPage .passenger-flow {
+  display: flex;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 100%;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+#aboutPage .passenger-flow-heading {
+  flex: 0 0 auto;
+  margin-bottom: 6px;
+}
+
+#aboutPage .passenger-flow-heading h2 {
+  margin: 0;
+  font-size: clamp(18px, 1.8vw, 26px);
+}
+
+#aboutPage .passenger-flow-steps {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 5px 10px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+#aboutPage .passenger-flow-steps li {
+  min-width: 0;
+  padding: 5px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+#aboutPage .passenger-flow-steps li > div {
+  min-width: 0;
+}
+
+#aboutPage .passenger-step-number {
+  flex: 0 0 auto;
+  font-size: clamp(14px, 1.2vw, 18px);
+  line-height: 1;
+}
+
+#aboutPage .passenger-flow-steps p,
+#aboutPage .booking-method-card > p {
+  margin-block: 3px;
+  font-size: clamp(10px, 0.75vw, 12px);
+  line-height: 1.3;
+}
+
+#aboutPage .booking-methods {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#aboutPage .booking-method-card {
+  min-width: 0;
+  padding: 8px;
+}
+
+#aboutPage .booking-method-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.about-pagination {
+  display: flex;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.about-pagination .button {
+  min-height: 34px;
+}
+
+#bookingPage {
+  min-height: 0;
+}
+
+#bookingPage .booking-progress {
+  flex: 0 0 auto;
+  margin-top: clamp(28px, 4vh, 40px);
+  padding-block: 4px;
+}
+
+#bookingPage .booking-progress ol {
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#bookingPage .booking-progress li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#bookingPage .original-search-panel {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: min(100% - 48px, 1200px);
+  min-height: 0;
+  margin: 0 auto;
+  padding: clamp(10px, 1.6vh, 18px);
+  overflow: hidden;
+}
+
+#bookingPage .section-heading {
+  flex: 0 0 auto;
+  margin-bottom: 6px;
+}
+
+#bookingPage .section-heading .eyebrow {
+  margin: 0 0 4px;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+#bookingPage .section-heading h2 {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 28px);
+}
+
+#bookingPage .section-heading .field-hint {
+  margin-block: 2px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+#bookingPage .selected-bus-summary {
+  flex: 0 0 auto;
+  margin-block: 2px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+#bookingPage .availability-status,
+#bookingPage .planned-route-list,
+#bookingPage #passengerDetailsHint {
+  margin-block: 2px;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+#bookingPage .form-grid {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#bookingPage .form-grid .field,
+.partner-dialog .field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--wayline-spacing-1);
+  min-width: 0;
+  margin: 0;
+}
+
+#bookingPage .field label,
+.partner-dialog .field label {
+  color: var(--wayline-white);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+#bookingPage .form-grid .field-wide,
+#bookingPage .form-grid .form-action {
+  grid-column: 1 / -1;
+}
+
+#bookingPage .field label {
+  font-size: clamp(11px, 0.8vw, 13px);
+}
+
+#bookingPage .form-grid input,
+#bookingPage .form-grid select {
+  min-height: 34px;
+  padding-block: 5px;
+}
+
+#bookingPage .form-action {
+  padding: 0;
+}
+
+#bookingPage .no-results-actions,
+#bookingPage #passengerDetailsHint {
+  flex: 0 0 auto;
+  margin-block: 4px;
+}
+
+#bookingPage .results-list {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  overflow: hidden;
+}
+
+#bookingPage .results-list > * {
+  min-width: 0;
+}
+
+.results-pagination {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-top: 6px;
+}
+
+.results-pagination .button {
+  min-height: 34px;
+}
+
+.contact-page {
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-card {
+  width: min(100% - 48px, 720px);
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.company-page {
+  min-height: 0;
+}
+
+.company-page .company-portal-entry {
+  width: min(100% - 48px, 700px);
+  margin: auto;
+}
+
+.company-page .company-application-panel {
+  box-sizing: border-box;
+  width: min(100% - 48px, 1200px);
+  max-height: 100%;
+  margin: auto;
+  overflow: hidden;
+}
+
+.help-page-content,
+.legal-page-content {
+  gap: 12px;
+}
+
+.help-page-body {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.help-page-body #help {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.help-page-body .footer-help-content {
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.help-page-body #footerFaqList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 12px;
+}
+
+.help-page-body #footerFaqList .faq-item {
+  min-width: 0;
+}
+
+.help-page-body > a {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  align-self: end;
+}
+
+.legal-page-links {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(10px, 2vw, 28px);
+}
+
+.legal-page-links .button {
+  min-height: clamp(74px, 16vh, 150px);
+  white-space: normal;
+}
+
+.has-legal-document .page-heading {
+  margin-bottom: 4px;
+}
+
+.has-legal-document .legal-page-links {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  gap: 8px;
+}
+
+.has-legal-document .legal-page-links .button {
+  min-height: 34px;
+  padding: 6px 12px;
+}
+
+.legal-document-view {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.legal-document-back {
+  align-self: flex-start;
+  flex: 0 0 auto;
+  min-height: 28px;
+}
+
+.legal-document-status {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.legal-document-content {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 6px 12px;
+  overflow: hidden;
+}
+
+.legal-document-content h1 {
+  margin: 0 0 3px;
+  font-size: clamp(20px, 1.8vw, 26px);
+}
+
+.legal-document-content h2 {
+  margin: 7px 0 2px;
+  font-size: clamp(12px, 1vw, 14px);
+}
+
+.legal-document-content p,
+.legal-document-content li {
+  font-size: clamp(10px, 0.8vw, 11px);
+  line-height: 1.25;
+}
+
+.legal-document-content p {
+  margin: 3px 0;
+}
+
+.legal-document-content ul,
+.legal-document-content ol {
+  margin: 3px 0;
+  padding-left: 18px;
+}
+
+.legal-document-content li + li {
+  margin-top: 2px;
+}
+
+.site-footer {
+  position: relative;
+  z-index: 10;
+  flex: 0 0 var(--page-footer-height);
+  width: 100%;
+  height: var(--page-footer-height);
+  min-height: 0;
+  padding: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
+  background: rgba(5, 15, 50, 0.82) !important;
+}
+
+.site-footer .footer-inner {
+  display: none !important;
+}
+
+.slim-footer-bar {
+  box-sizing: border-box;
+  display: grid;
+  width: min(100% - 40px, 1280px);
+  height: 100%;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 0 auto;
+  font-size: 13px;
+}
+
+.slim-footer-bar a,
+.slim-footer-bar p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.slim-footer-bar a:hover {
+  color: #FFC20E;
+}
+
+.slim-footer-credit {
+  text-align: center;
+}
+
+.slim-footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(8px, 1.2vw, 18px);
+}
+
+@media (max-width: 899px) {
+  .desktop-header-nav {
+    display: none !important;
+  }
+
+  .header-menu-toggle {
+    display: inline-flex !important;
+  }
+
+  .header-menu-panel:not([hidden]) {
+    display: grid !important;
+    position: absolute;
+    top: 100%;
+    right: 12px;
+    width: min(320px, calc(100vw - 24px));
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .header-menu-panel .header-page-nav {
+    display: grid;
+    gap: 4px;
+  }
+
+  .header-menu-panel .nav-dropdown-menu {
+    position: static;
+    margin: 4px 0;
+  }
+
+  .buses-route-grid,
+  #bookingPage .results-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .routes-page-list .planned-route-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  :root {
+    --page-footer-height: 56px;
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .welcome-main {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .page-view {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .page-view.is-active:not([hidden]) {
+    min-height: 100%;
+  }
+
+  .intro.hero-landing {
+    height: auto;
+    min-height: 100%;
+    margin: 0 !important;
+    padding: 20px 20px 24px !important;
+    overflow: visible;
+  }
+
+  .home-trust {
+    margin-top: 28px;
+  }
+
+  .home-route-grid,
+  .buses-route-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .page-content {
+    width: calc(100% - 32px);
+    overflow: visible;
+  }
+
+  .routes-page-list,
+  .help-page-content,
+  .legal-page-content,
+  .legal-document-view,
+  .legal-document-content,
+  #aboutPage .landing-features,
+  #aboutPage .passenger-flow {
+    overflow: visible;
+  }
+
+  .routes-page-list .planned-route-groups,
+  #aboutPage .feature-row,
+  #aboutPage .feature-grid,
+  #aboutPage .passenger-flow-steps,
+  #aboutPage .booking-methods,
+  #bookingPage .form-grid,
+  #bookingPage .results-list,
+  .help-page-body,
+  .help-page-body #footerFaqList,
+  .legal-page-links {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  #aboutPage .landing-features,
+  #aboutPage .passenger-flow {
+    flex-basis: auto;
+  }
+
+  #aboutPage .feature-card-image {
+    height: 140px;
+  }
+
+  #bookingPage .original-search-panel,
+  .company-page .company-application-panel {
+    width: calc(100% - 24px);
+    overflow: visible;
+  }
+
+  #bookingPage .results-list {
+    overflow: visible;
+  }
+
+  .slim-footer-bar {
+    width: calc(100% - 24px);
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 1fr 1fr;
+    gap: 0 8px;
+    font-size: 11px;
+  }
+
+  .slim-footer-bar > a {
+    grid-column: 1;
+  }
+
+  .slim-footer-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    gap: 14px;
+    overflow-x: auto;
+  }
+
+  .slim-footer-bar a {
+    font-size: 11px;
+  }
+}
+
+:root {
+  --wayline-royal: #1B2FBF;
+  --wayline-navy: #0A1440;
+  --wayline-yellow: #FFC20E;
+  --wayline-white: #FFFFFF;
+  --wayline-glass: rgba(10, 20, 64, 0.75);
+  --wayline-glass-soft: rgba(10, 20, 64, 0.58);
+  --wayline-border: rgba(255, 255, 255, 0.18);
+  --wayline-spacing-1: 4px;
+  --wayline-spacing-2: 8px;
+  --wayline-spacing-3: 12px;
+  --wayline-spacing-4: 16px;
+  --wayline-spacing-5: 24px;
+  --wayline-spacing-6: 32px;
+  --wayline-radius: 16px;
+  --page-footer-height: 44px;
+}
+
+html,
+body {
+  font-family: Poppins, "Segoe UI", Arial, sans-serif !important;
+}
+
+body {
+  color: var(--wayline-white) !important;
+  background-color: var(--wayline-navy) !important;
+  background-image:
+    linear-gradient(90deg, rgba(5, 15, 50, 0.9) 0%, rgba(5, 15, 50, 0.55) 40%, rgba(5, 15, 50, 0.1) 100%),
+    url("/images/wayline-bus-bg.png"),
+    url("assets/hero-bus.png") !important;
+  background-size: cover !important;
+  background-position: right center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+  min-height: 100vh;
+}
+
+.header-inner,
+.page-content,
+.slim-footer-bar {
+  width: min(calc(100% - 48px), 1200px) !important;
+}
+
+.site-header {
+  box-sizing: border-box;
+  background: transparent !important;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand,
+.desktop-header-nav .nav-link,
+.header-menu-panel .nav-link {
+  color: var(--wayline-white) !important;
+  font-family: inherit !important;
+}
+
+.brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  width: auto;
+}
+
+.desktop-header-nav {
+  flex: 0 0 auto;
+  width: auto;
+  margin-left: auto;
+  gap: 8px !important;
+}
+
+.desktop-header-nav .nav-link,
+.header-menu-panel .nav-link {
+  box-sizing: border-box;
+  min-height: 0 !important;
+  padding: 8px 16px !important;
+  border-color: transparent !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.desktop-header-nav [data-route="signin"]:not(.is-active),
+.header-menu-panel [data-route="signin"]:not(.is-active) {
+  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+}
+
+.desktop-header-nav .nav-link.is-active,
+.header-menu-panel .nav-link.is-active,
+.nav-dropdown.is-active > summary {
+  padding: 8px 18px !important;
+}
+
+.desktop-header-nav .nav-link:hover,
+.header-menu-panel .nav-link:hover,
+.nav-dropdown-menu a:hover {
+  color: var(--wayline-yellow) !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.desktop-header-nav .nav-link.is-active,
+.header-menu-panel .nav-link.is-active,
+.nav-dropdown.is-active > summary {
+  border-color: transparent !important;
+  color: var(--wayline-navy) !important;
+  background: var(--wayline-yellow) !important;
+}
+
+.nav-dropdown-menu,
+.header-menu-panel:not([hidden]) {
+  border: 1px solid var(--wayline-border);
+  border-radius: var(--wayline-radius);
+  background: var(--wayline-glass) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(12px);
+}
+
+.nav-dropdown-menu a {
+  color: var(--wayline-white) !important;
+  font-family: inherit !important;
+}
+
+.welcome-main,
+.page-view,
+.page-content,
+#homePage,
+.intro.hero-landing,
+.home-trust {
+  color: var(--wayline-white) !important;
+  background-color: transparent !important;
+}
+
+.intro.hero-landing {
+  background-image: none !important;
+}
+
+.page-content {
+  padding: clamp(28px, 4.2vh, 44px) 0 clamp(12px, 2vh, 20px) !important;
+}
+
+.page-heading {
+  align-items: flex-start;
+  margin-bottom: var(--wayline-spacing-5);
+}
+
+.page-heading h1,
+.contact-card h1,
+.company-portal-entry h1,
+.legal-document-content h1 {
+  color: var(--wayline-white) !important;
+  font-size: clamp(36px, 3.2vw, 44px) !important;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.page-heading .eyebrow,
+.contact-card > .eyebrow,
+.company-portal-entry > .eyebrow,
+.legal-document-content > .eyebrow {
+  color: var(--wayline-yellow) !important;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.page-view p,
+.page-view li,
+.page-view label,
+.page-view summary,
+.page-view span,
+.page-view strong {
+  font-family: inherit;
+}
+
+.page-view .panel,
+.available-trip-card,
+.feature-item,
+.feature-card,
+.passenger-flow-steps li,
+.booking-method-card,
+.routes-page-list .planned-route-groups section,
+.contact-card,
+.contact-actions,
+.company-portal-entry,
+.company-application-panel,
+.application-status-card,
+.help-page-body #help,
+.help-page-body .footer-help-content,
+.help-page-body .faq-item,
+.legal-page-links,
+.legal-document-content {
+  border: 1px solid var(--wayline-border) !important;
+  border-radius: var(--wayline-radius) !important;
+  color: var(--wayline-white) !important;
+  background: var(--wayline-glass) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18) !important;
+  backdrop-filter: blur(10px);
+}
+
+.home-route-card.available-trip-card,
+.buses-route-grid .available-trip-card {
+  border-radius: var(--wayline-radius) !important;
+  background: var(--wayline-glass) !important;
+  backdrop-filter: blur(10px);
+}
+
+.feature-item,
+.feature-card,
+.passenger-flow-steps li,
+.booking-method-card,
+.routes-page-list .planned-route-groups section,
+.application-status-card {
+  padding: var(--wayline-spacing-4) !important;
+}
+
+#aboutPage .passenger-flow-steps li,
+#aboutPage .booking-method-card {
+  padding: var(--wayline-spacing-2) !important;
+}
+
+.page-view h1,
+.page-view h2,
+.page-view h3,
+.page-view h4,
+.page-view legend {
+  color: var(--wayline-white) !important;
+}
+
+.page-view .eyebrow,
+.page-view .feature-item h3,
+.page-view .available-trip-company {
+  color: var(--wayline-yellow) !important;
+}
+
+.page-view .field-hint,
+.page-view .availability-status,
+.page-view .planned-route-list p,
+.routes-page-list ul,
+.contact-card > p:not(.eyebrow) {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.page-view .button,
+.partner-dialog .button,
+.trip-detail-dialog .button {
+  box-sizing: border-box;
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px !important;
+  border-radius: 999px !important;
+  font-family: inherit !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.page-view .button-primary,
+.partner-dialog .button-primary,
+.trip-detail-dialog .button-primary {
+  border: 1px solid var(--wayline-yellow) !important;
+  color: var(--wayline-navy) !important;
+  background: var(--wayline-yellow) !important;
+}
+
+.page-view .button-primary:hover,
+.partner-dialog .button-primary:hover,
+.trip-detail-dialog .button-primary:hover {
+  border-color: #FFD447 !important;
+  color: var(--wayline-navy) !important;
+  background: #FFD447 !important;
+  transform: translateY(-1px);
+}
+
+.page-view .button-secondary,
+.partner-dialog .button-secondary,
+.trip-detail-dialog .button-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+  color: var(--wayline-white) !important;
+  background: transparent !important;
+}
+
+.page-view .button-secondary:hover,
+.partner-dialog .button-secondary:hover,
+.trip-detail-dialog .button-secondary:hover {
+  border-color: var(--wayline-yellow) !important;
+  color: var(--wayline-yellow) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.page-view .button-text,
+.partner-dialog .button-text,
+.trip-detail-dialog .button-text {
+  border: 1px solid transparent !important;
+  color: var(--wayline-white) !important;
+  background: transparent !important;
+}
+
+.page-view .button-text:hover,
+.partner-dialog .button-text:hover,
+.trip-detail-dialog .button-text:hover {
+  color: var(--wayline-yellow) !important;
+}
+
+.page-view .button:focus-visible,
+.partner-dialog .button:focus-visible,
+.trip-detail-dialog .button:focus-visible,
+.site-header a:focus-visible,
+.site-footer a:focus-visible {
+  outline: 3px solid var(--wayline-yellow) !important;
+  outline-offset: 3px;
+}
+
+.available-trip-card .home-route-action,
+.available-trip-card .available-trip-action {
+  border: 1px solid rgba(255, 194, 14, 0.55) !important;
+  border-radius: 10px !important;
+  color: var(--wayline-white) !important;
+  background: var(--wayline-navy) !important;
+}
+
+.available-trip-card .home-route-action:hover,
+.available-trip-card .available-trip-action:hover {
+  border-color: var(--wayline-yellow) !important;
+  color: var(--wayline-yellow) !important;
+}
+
+.buses-page-content {
+  gap: var(--wayline-spacing-4);
+}
+
+.buses-page-content .page-heading {
+  margin-bottom: var(--wayline-spacing-2);
+}
+
+.buses-route-grid {
+  gap: var(--wayline-spacing-4);
+}
+
+.bus-pagination {
+  gap: var(--wayline-spacing-4);
+  color: var(--wayline-white);
+}
+
+.routes-page-content {
+  gap: var(--wayline-spacing-4);
+}
+
+.routes-page-content .page-heading {
+  margin-bottom: var(--wayline-spacing-2);
+}
+
+.routes-page-list .planned-route-groups {
+  height: auto;
+  align-content: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wayline-spacing-4);
+}
+
+.routes-page-list .planned-route-groups section {
+  overflow: hidden;
+}
+
+.routes-page-list .planned-route-groups h3 {
+  margin-top: 0;
+  color: var(--wayline-yellow) !important;
+}
+
+.routes-page-list ul {
+  padding-left: var(--wayline-spacing-5);
+}
+
+#aboutPage .feature-row,
+#aboutPage .feature-grid,
+#aboutPage .passenger-flow-steps,
+#aboutPage .booking-methods {
+  gap: var(--wayline-spacing-3);
+}
+
+#aboutPage .why-choose-block h2,
+#aboutPage .passenger-flow-heading h2 {
+  font-size: clamp(28px, 2.8vw, 38px);
+  line-height: 1.15;
+}
+
+#aboutPage .feature-card-image {
+  border-radius: 10px;
+}
+
+.about-pagination {
+  color: var(--wayline-white);
+}
+
+#bookingPage {
+  gap: var(--wayline-spacing-2);
+}
+
+#bookingPage .booking-progress {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+#bookingPage .booking-progress li {
+  padding: var(--wayline-spacing-2) var(--wayline-spacing-3);
+  border: 1px solid var(--wayline-border);
+  border-radius: 999px;
+  background: var(--wayline-glass-soft);
+}
+
+#bookingPage .booking-progress li.is-current {
+  border-color: var(--wayline-yellow);
+  color: var(--wayline-navy);
+  background: var(--wayline-yellow);
+}
+
+#bookingPage .original-search-panel {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  align-content: start;
+  align-items: start;
+  gap: var(--wayline-spacing-3);
+  border: 1px solid var(--wayline-border) !important;
+  border-radius: var(--wayline-radius) !important;
+  color: var(--wayline-white) !important;
+  background: var(--wayline-glass) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18) !important;
+  backdrop-filter: blur(10px);
+}
+
+#bookingPage .section-heading {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+#bookingPage .section-heading > div:first-child {
+  padding: 0;
+  background: transparent;
+}
+
+#bookingPage .section-heading .eyebrow {
+  color: var(--wayline-yellow) !important;
+}
+
+#bookingPage .section-heading h2 {
+  color: var(--wayline-white) !important;
+  font-size: clamp(28px, 2.8vw, 38px);
+}
+
+#bookingPage .section-heading .field-hint {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+#bookingPage #searchForm {
+  grid-column: 1;
+  grid-row: 2 / span 6;
+  align-content: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--wayline-spacing-3);
+}
+
+#bookingPage .selected-bus-summary {
+  grid-column: 2;
+  border: 1px solid var(--wayline-border);
+  border-radius: var(--wayline-radius);
+  padding: var(--wayline-spacing-5);
+  color: var(--wayline-white);
+  background: var(--wayline-glass-soft);
+  font-size: 15px;
+}
+
+#bookingPage .availability-status,
+#bookingPage .planned-route-list,
+#bookingPage #searchSummary,
+#bookingPage #searchMessage,
+#bookingPage #passengerDetailsHint,
+#bookingPage .no-results-actions {
+  grid-column: 2;
+}
+
+#bookingPage .planned-route-list {
+  border-color: var(--wayline-border);
+  border-radius: 12px;
+  padding: var(--wayline-spacing-3);
+  color: var(--wayline-white);
+  background: var(--wayline-glass-soft);
+}
+
+#bookingPage .planned-route-list summary {
+  color: var(--wayline-white);
+}
+
+#bookingPage .search-summary {
+  border-color: var(--wayline-border);
+  color: var(--wayline-white);
+  background: var(--wayline-glass-soft);
+}
+
+#bookingPage #searchResults,
+#bookingPage .results-pagination {
+  grid-column: 1 / -1;
+}
+
+#bookingPage .results-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.page-view .field input,
+.page-view .field select,
+.page-view .field textarea,
+.page-view input:not([type="checkbox"]):not([type="radio"]),
+.page-view select,
+.page-view textarea,
+.partner-dialog input,
+.partner-dialog select,
+.partner-dialog textarea,
+.trip-detail-dialog input,
+.trip-detail-dialog select,
+.trip-detail-dialog textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: var(--wayline-spacing-2) var(--wayline-spacing-3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.26) !important;
+  border-radius: 12px !important;
+  color: var(--wayline-white) !important;
+  background: rgba(5, 15, 50, 0.72) !important;
+  accent-color: var(--wayline-yellow);
+}
+
+.page-view input::placeholder,
+.page-view textarea::placeholder,
+.partner-dialog input::placeholder,
+.partner-dialog textarea::placeholder {
+  color: rgba(255, 255, 255, 0.58) !important;
+}
+
+.page-view input:focus,
+.page-view select:focus,
+.page-view textarea:focus,
+.partner-dialog input:focus,
+.partner-dialog select:focus,
+.partner-dialog textarea:focus,
+.trip-detail-dialog input:focus,
+.trip-detail-dialog select:focus,
+.trip-detail-dialog textarea:focus {
+  border-color: var(--wayline-yellow) !important;
+  outline: 2px solid rgba(255, 194, 14, 0.24) !important;
+  outline-offset: 1px;
+}
+
+.page-view input[aria-invalid="true"],
+.page-view select[aria-invalid="true"],
+.page-view textarea[aria-invalid="true"] {
+  border-color: #FF5C68;
+  color: #FF7B83 !important;
+}
+
+.page-view .form-message.is-error,
+.page-view .form-message[role="alert"],
+.partner-dialog .form-message.is-error,
+.partner-dialog .form-message[role="alert"] {
+  color: #FF7B83;
+}
+
+.contact-page {
+  box-sizing: border-box;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--wayline-spacing-4);
+  margin: 0;
+  padding: 0 64px;
+}
+
+.contact-card {
+  box-sizing: border-box;
+  display: flex;
+  width: min(100%, 560px);
+  max-height: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--wayline-spacing-3);
+  margin: 0;
+  padding: 24px !important;
+  overflow: auto;
+}
+
+.contact-card > h1 {
+  margin: 0;
+}
+
+.contact-card > p:not(.eyebrow):not(.field-hint) {
+  margin: 0;
+}
+
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--wayline-spacing-3);
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.contact-actions .button {
+  width: 100%;
+  min-height: 48px;
+  text-align: center;
+}
+
+.contact-actions .button-text {
+  border: 1px solid rgba(255, 255, 255, 0.82) !important;
+  color: var(--wayline-white) !important;
+  background: transparent !important;
+}
+
+.contact-card > .field-hint {
+  margin: 0;
+}
+
+.company-page {
+  align-items: center;
+  justify-content: center;
+}
+
+.company-page .company-portal-entry {
+  width: min(calc(100% - 48px), 620px);
+  padding: clamp(24px, 4vw, 40px) !important;
+  text-align: center;
+}
+
+.company-portal-entry h1 {
+  margin-block: var(--wayline-spacing-2);
+}
+
+.company-portal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--wayline-spacing-3);
+  margin-block: var(--wayline-spacing-5);
+}
+
+.company-page .company-application-panel {
+  border: 1px solid var(--wayline-border) !important;
+  border-radius: var(--wayline-radius) !important;
+  background: var(--wayline-glass) !important;
+  backdrop-filter: blur(10px);
+}
+
+.help-page-content,
+.legal-page-content {
+  gap: var(--wayline-spacing-4);
+}
+
+.help-page-body {
+  gap: var(--wayline-spacing-4);
+}
+
+.help-page-body #help {
+  border-radius: var(--wayline-radius);
+  padding: var(--wayline-spacing-4);
+  background: var(--wayline-glass);
+}
+
+.help-page-body .footer-help-content {
+  border: 1px solid var(--wayline-border);
+  border-radius: var(--wayline-radius);
+  background: var(--wayline-glass-soft);
+}
+
+.help-page-body .faq-item {
+  padding: var(--wayline-spacing-2) var(--wayline-spacing-3);
+}
+
+.help-page-body .faq-item summary,
+.help-page-body .footer-help-content label {
+  color: var(--wayline-white);
+  font-weight: 600;
+}
+
+.legal-page-links {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: flex-start;
+  gap: var(--wayline-spacing-2);
+  padding: var(--wayline-spacing-2);
+}
+
+.legal-page-links .button {
+  min-height: 40px;
+  padding: var(--wayline-spacing-2) var(--wayline-spacing-4);
+}
+
+.legal-page-links .button.is-active,
+.legal-page-links .button[aria-current="page"] {
+  border-color: var(--wayline-yellow) !important;
+  color: var(--wayline-navy) !important;
+  background: var(--wayline-yellow) !important;
+}
+
+.legal-document-view {
+  gap: var(--wayline-spacing-2);
+}
+
+.legal-document-content {
+  padding: var(--wayline-spacing-4) var(--wayline-spacing-5);
+  overflow: auto;
+}
+
+.legal-document-content h1 {
+  margin-block: var(--wayline-spacing-2);
+}
+
+.legal-document-content h2 {
+  color: var(--wayline-yellow) !important;
+}
+
+.legal-document-content a,
+.help-page-body a {
+  color: var(--wayline-yellow);
+}
+
+.site-footer {
+  border-top: 1px solid var(--wayline-border) !important;
+  background: rgba(5, 15, 50, 0.82) !important;
+  backdrop-filter: blur(10px);
+}
+
+.slim-footer-bar {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.slim-footer-bar a,
+.slim-footer-bar p {
+  color: rgba(255, 255, 255, 0.82);
+  font-family: inherit;
+}
+
+.slim-footer-bar a:hover {
+  color: var(--wayline-yellow);
+}
+
+.partner-dialog,
+.trip-detail-dialog,
+.checkout-dialog {
+  border: 1px solid var(--wayline-border) !important;
+  border-radius: var(--wayline-radius) !important;
+  color: var(--wayline-white) !important;
+  background: var(--wayline-glass) !important;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.48) !important;
+  backdrop-filter: blur(16px);
+}
+
+.partner-dialog::backdrop,
+.trip-detail-dialog::backdrop,
+.checkout-dialog::backdrop {
+  background: rgba(5, 15, 50, 0.76);
+  backdrop-filter: blur(4px);
+}
+
+.partner-dialog h1,
+.partner-dialog h2,
+.partner-dialog h3,
+.trip-detail-dialog h1,
+.trip-detail-dialog h2,
+.trip-detail-dialog h3,
+.partner-dialog label,
+.trip-detail-dialog label {
+  color: var(--wayline-white) !important;
+}
+
+a,
+a:hover,
+a:focus-visible {
+  text-decoration: none !important;
+}
+
+.button a {
+  color: inherit;
+  text-decoration: none !important;
+}
+
+#aboutPage {
+  align-items: flex-start !important;
+  padding: clamp(28px, 4vh, 44px) 64px clamp(12px, 2vh, 20px) !important;
+}
+
+#aboutPage .landing-features,
+#aboutPage .passenger-flow {
+  box-sizing: border-box;
+  width: min(100%, 560px);
+  max-width: 560px;
+  align-self: flex-start;
+  margin: 0;
+}
+
+#aboutPage .feature-row,
+#aboutPage .feature-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#aboutPage .passenger-flow-steps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+
+#aboutPage .about-pagination {
+  width: min(100%, 560px);
+  justify-content: flex-start;
+}
+
+#routesPage .page-content,
+#helpPage .page-content {
+  width: min(calc(100% - 128px), 560px) !important;
+  max-width: 560px;
+  margin: 0 auto 0 64px !important;
+}
+
+.help-page-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.help-page-body > a {
+  grid-column: 1;
+}
+
+@media (max-width: 899px) {
+  #bookingPage .original-search-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.8fr);
+  }
+
+}
+
+@media (max-width: 700px) {
+  body {
+    background-attachment: scroll !important;
+  }
+
+  .header-inner,
+  .page-content,
+  .slim-footer-bar {
+    width: calc(100% - 48px) !important;
+  }
+
+  .page-heading h1,
+  .contact-card h1,
+  .company-portal-entry h1,
+  .legal-document-content h1 {
+    font-size: clamp(30px, 8vw, 36px) !important;
+  }
+
+  #bookingPage .original-search-panel {
+    display: flex !important;
+    flex-direction: column;
+  }
+
+  #bookingPage #searchForm,
+  #bookingPage .selected-bus-summary,
+  #bookingPage .availability-status,
+  #bookingPage .planned-route-list,
+  #bookingPage #searchSummary,
+  #bookingPage #searchMessage,
+  #bookingPage #passengerDetailsHint,
+  #bookingPage .no-results-actions,
+  #bookingPage #searchResults,
+  #bookingPage .results-pagination {
+    width: 100%;
+  }
+
+  .contact-card {
+    width: 100%;
+  }
+
+  .contact-actions {
+    width: 100%;
+  }
+
+  .contact-page {
+    padding-inline: 24px;
+  }
+
+  #aboutPage {
+    padding-inline: 24px !important;
+  }
+
+  #routesPage .page-content,
+  #helpPage .page-content {
+    width: calc(100% - 48px) !important;
+    margin-inline: auto !important;
+  }
+
+  .legal-page-links {
+    flex-wrap: wrap;
+  }
+
+  .legal-document-content {
+    overflow: visible;
+  }
+
+  .slim-footer-bar {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-header-height: 64px;
+  }
+
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: hidden;
+  }
+
+  body {
+    height: 100dvh;
+    background-image:
+      linear-gradient(180deg, rgba(5, 15, 50, 0.84) 0%, rgba(5, 15, 50, 0.28) 48%, rgba(5, 15, 50, 0.84) 100%),
+      linear-gradient(90deg, rgba(5, 15, 50, 0.82) 0%, rgba(5, 15, 50, 0.18) 100%),
+      url("/images/wayline-bus-bg.png"),
+      url("assets/hero-bus.png") !important;
+    background-size: cover !important;
+    background-position: 75% center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: scroll !important;
+  }
+
+  .site-header {
+    position: relative;
+    z-index: 20;
+    flex: 0 0 var(--page-header-height);
+    height: var(--page-header-height);
+  }
+
+  .header-inner {
+    width: calc(100% - 32px) !important;
+    min-height: 0;
+  }
+
+  .desktop-header-nav {
+    display: none !important;
+  }
+
+  .header-menu-toggle {
+    position: relative;
+    display: inline-flex !important;
+    box-sizing: border-box;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    border-radius: 12px;
+    color: var(--wayline-white);
+    background: rgba(10, 20, 64, 0.45);
+    cursor: pointer;
+  }
+
+  .menu-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    overflow: visible;
+  }
+
+  .menu-icon line {
+    stroke: var(--wayline-white);
+    stroke-width: 2.25;
+    stroke-linecap: round;
+  }
+
+  #siteMenuToggle[aria-expanded="true"] {
+    position: fixed;
+    z-index: 1201;
+    top: 10px;
+    right: 16px;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  #siteMenuToggle[aria-expanded="true"] .menu-icon {
+    opacity: 0;
+  }
+
+  #siteMenuToggle[aria-expanded="true"]::before,
+  #siteMenuToggle[aria-expanded="true"]::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--wayline-white);
+    content: "";
+  }
+
+  #siteMenuToggle[aria-expanded="true"]::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  #siteMenuToggle[aria-expanded="true"]::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  .header-menu-panel:not([hidden]) {
+    box-sizing: border-box;
+    position: fixed;
+    z-index: 1200;
+    inset: 0;
+    display: flex !important;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+    padding: 76px 24px 24px;
+    border: 0;
+    border-radius: 0;
+    background: rgba(10, 20, 64, 0.95) !important;
+    box-shadow: none;
+    backdrop-filter: blur(12px);
+  }
+
+  .header-menu-panel .header-page-nav {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .header-menu-panel .nav-dropdown {
+    width: 100%;
+  }
+
+  .header-menu-panel .nav-link {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    height: 56px;
+    min-height: 56px;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 20px !important;
+    border: 1px solid transparent !important;
+    border-radius: 999px !important;
+    color: var(--wayline-white) !important;
+    font-size: 18px !important;
+    font-weight: 500 !important;
+    line-height: 1.2 !important;
+    text-align: left;
+  }
+
+  #siteMenuPanel .nav-link.is-active,
+  #siteMenuPanel .nav-dropdown.is-active > summary {
+    border-color: var(--wayline-yellow) !important;
+    color: var(--wayline-navy) !important;
+    background: var(--wayline-yellow) !important;
+  }
+
+  .header-menu-panel .nav-dropdown-menu {
+    position: static;
+    display: grid;
+    width: 100%;
+    gap: 4px;
+    margin: 4px 0 0;
+    padding: 4px 0 4px 16px;
+    border: 0;
+    background: transparent !important;
+    box-shadow: none;
+  }
+
+  .header-menu-panel .nav-dropdown-menu a {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    padding: 8px 20px;
+    border-radius: 999px;
+    color: var(--wayline-white) !important;
+    font-size: 16px;
+  }
+
+  .header-menu-panel .site-controls,
+  .header-menu-panel .header-install-button {
+    display: none !important;
+  }
+
+  .welcome-main {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    width: 100% !important;
+    height: auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .page-view,
+  .page-view.is-active:not([hidden]) {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+  }
+
+  .page-content {
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: 100%;
+    min-height: 100%;
+    margin: 0;
+    padding: 24px 16px 16px !important;
+    overflow: visible;
+  }
+
+  .page-heading {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .page-heading h1,
+  .contact-card h1,
+  .company-portal-entry h1,
+  .legal-document-content h1,
+  #bookingPage .section-heading h2 {
+    font-size: clamp(28px, 8vw, 32px) !important;
+    line-height: 1.15;
+  }
+
+  .page-view p:not(.eyebrow),
+  .page-view li,
+  .page-view label,
+  .page-view summary {
+    font-size: 14px !important;
+    line-height: 1.45;
+  }
+
+  .page-view .panel,
+  .available-trip-card,
+  .feature-item,
+  .feature-card,
+  .passenger-flow-steps li,
+  .booking-method-card,
+  .routes-page-list .planned-route-groups section,
+  .contact-card,
+  .company-portal-entry,
+  .company-application-panel,
+  .application-status-card,
+  .help-page-body #help,
+  .help-page-body .footer-help-content,
+  .legal-page-links,
+  .legal-document-content {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  .page-view .button,
+  .partner-dialog .button,
+  .trip-detail-dialog .button {
+    min-height: 48px;
+    padding: 0 16px !important;
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+  }
+
+  .page-view input:not([type="checkbox"]):not([type="radio"]),
+  .page-view select,
+  .partner-dialog input,
+  .partner-dialog select,
+  .trip-detail-dialog input,
+  .trip-detail-dialog select {
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px !important;
+    min-height: 48px !important;
+    padding: 0 12px !important;
+    font-size: 16px !important;
+  }
+
+  .page-view textarea,
+  .partner-dialog textarea,
+  .trip-detail-dialog textarea {
+    min-height: 48px !important;
+    font-size: 16px !important;
+  }
+
+  .intro.hero-landing {
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 24px 16px 12px !important;
+    overflow: visible;
+  }
+
+  .hero-landing h1 {
+    font-size: clamp(28px, 8vw, 32px) !important;
+  }
+
+  .hero-landing .hero-copy > p:not(.eyebrow) {
+    font-size: 14px !important;
+  }
+
+  .hero-trip-action .button,
+  .home-view-all {
+    width: 100%;
+  }
+
+  .home-trust {
+    margin-top: 16px;
+  }
+
+  .home-trust-heading {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .home-route-grid,
+  .buses-route-grid,
+  .routes-page-list .planned-route-groups,
+  #bookingPage .results-list,
+  #aboutPage .feature-row,
+  #aboutPage .feature-grid,
+  #aboutPage .passenger-flow-steps,
+  #aboutPage .booking-methods,
+  #bookingPage .form-grid,
+  .help-page-body,
+  .help-page-body #footerFaqList {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto;
+  }
+
+  .home-route-grid,
+  .buses-route-grid,
+  #bookingPage .results-list {
+    gap: 12px;
+  }
+
+  .page-view img,
+  .page-view video,
+  .page-view canvas {
+    max-width: 100%;
+  }
+
+  #aboutPage {
+    align-items: stretch !important;
+    padding: 24px 16px 16px !important;
+  }
+
+  #aboutPage .landing-features,
+  #aboutPage .passenger-flow,
+  #aboutPage .about-pagination {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #aboutPage .feature-row,
+  #aboutPage .feature-grid,
+  #aboutPage .passenger-flow-steps,
+  #aboutPage .booking-methods {
+    gap: 12px;
+  }
+
+  #aboutPage .feature-card-image {
+    height: 140px;
+  }
+
+  .about-pagination {
+    flex: 0 0 auto;
+    gap: 8px;
+    padding-block: 12px;
+  }
+
+  .contact-page {
+    box-sizing: border-box;
+    width: 100%;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 24px 16px 16px !important;
+  }
+
+  .contact-card {
+    width: 100%;
+    max-height: none;
+    padding: 16px !important;
+    overflow: visible;
+  }
+
+  .contact-actions {
+    width: 100%;
+    gap: 12px;
+  }
+
+  .contact-actions .button {
+    width: 100%;
+  }
+
+  #routesPage .page-content,
+  #helpPage .page-content {
+    width: 100% !important;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .routes-page-list,
+  .help-page-content,
+  #aboutPage .landing-features,
+  #aboutPage .passenger-flow {
+    overflow: visible;
+  }
+
+  .routes-page-list .planned-route-groups section {
+    min-width: 0;
+    padding: 16px !important;
+  }
+
+  #bookingPage,
+  .company-page {
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 24px 16px 16px;
+    overflow: visible;
+  }
+
+  #bookingPage .booking-progress {
+    margin-top: 0;
+    overflow-x: auto;
+  }
+
+  #bookingPage .booking-progress ol {
+    min-width: max-content;
+    justify-content: flex-start;
+  }
+
+  #bookingPage .original-search-panel {
+    box-sizing: border-box;
+    display: flex !important;
+    width: 100% !important;
+    flex-direction: column;
+    padding: 16px !important;
+    overflow: visible;
+  }
+
+  #bookingPage #searchForm {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #bookingPage .selected-bus-summary,
+  #bookingPage .availability-status,
+  #bookingPage .planned-route-list,
+  #bookingPage #searchSummary,
+  #bookingPage #searchMessage,
+  #bookingPage #passengerDetailsHint,
+  #bookingPage .no-results-actions,
+  #bookingPage #searchResults,
+  #bookingPage .results-pagination {
+    width: 100%;
+  }
+
+  .company-page .company-portal-entry,
+  .company-page .company-application-panel {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 16px !important;
+    overflow: visible;
+  }
+
+  .company-portal-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .company-portal-actions .button {
+    width: 100%;
+  }
+
+  #helpPage .page-heading,
+  #legalPage .page-heading {
+    margin-bottom: 12px;
+  }
+
+  .help-page-content {
+    min-height: 100%;
+  }
+
+  .help-page-body {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    gap: 12px;
+    overflow: visible;
+  }
+
+  .help-page-body #help {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible;
+  }
+
+  .help-page-body #help > summary {
+    display: inline-flex;
+    width: fit-content;
+    min-height: 48px;
+    align-items: center;
+    padding: 0 18px;
+    border: 1px solid var(--wayline-yellow);
+    border-radius: 999px;
+    color: var(--wayline-navy);
+    background: var(--wayline-yellow);
+  }
+
+  .help-page-body .footer-help-content {
+    display: block !important;
+    min-height: 0;
+    max-height: calc(100dvh - 350px) !important;
+    padding: 16px !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .help-page-body #help::details-content,
+  .help-page-body .faq-item::details-content {
+    content-visibility: visible !important;
+  }
+
+  .help-page-body #footerFaqList {
+    display: grid;
+    gap: 8px;
+  }
+
+  .help-page-body #footerFaqList .faq-item {
+    padding: 12px !important;
+  }
+
+  .help-page-body #footerFaqList .faq-item > p {
+    display: block !important;
+    margin-bottom: 0;
+  }
+
+  .help-page-body > a {
+    width: 100%;
+    align-self: stretch;
+  }
+
+  .legal-page-content {
+    box-sizing: border-box;
+    min-height: 100%;
+    overflow: hidden;
+  }
+
+  .legal-page-links {
+    display: flex !important;
+    width: 100%;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 0 0 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .legal-page-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .legal-page-links .button {
+    flex: 0 0 auto;
+    min-height: 48px;
+    padding: 0 16px !important;
+    font-size: 14px !important;
+    white-space: nowrap;
+  }
+
+  .has-legal-document .legal-page-links .button {
+    height: 48px;
+    min-height: 48px !important;
+    padding: 0 16px !important;
+  }
+
+  .has-legal-document .legal-page-links {
+    justify-content: flex-start;
+  }
+
+  .legal-document-view {
+    display: flex !important;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .legal-document-back {
+    flex: 0 0 auto;
+    align-self: flex-start;
+  }
+
+  .legal-document-content {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 16px !important;
+    overflow-x: hidden;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+
+  .site-footer {
+    position: relative;
+    z-index: 10;
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .site-footer .footer-inner,
+  .slim-footer-brand {
+    display: none !important;
+  }
+
+  .slim-footer-bar {
+    box-sizing: border-box;
+    display: flex;
+    width: calc(100% - 32px) !important;
+    height: auto !important;
+    min-height: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin: 0 auto;
+    padding: 8px 0;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .slim-footer-credit {
+    order: 1;
+    font-size: 12px !important;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .slim-footer-links {
+    display: flex;
+    width: 100%;
+    flex: 0 0 auto;
+    order: 2;
+    justify-content: center;
+    gap: 0;
+    overflow: visible;
+    white-space: nowrap;
+  }
+
+  .slim-footer-links a {
+    flex: 0 0 auto;
+    font-size: 12px !important;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .slim-footer-links a + a::before {
+    padding: 0 5px;
+    color: rgba(255, 255, 255, 0.62);
+    content: "|";
+  }
+}

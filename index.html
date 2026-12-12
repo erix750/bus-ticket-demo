@@ -24,27 +24,57 @@
     <meta name="twitter:title" content="Wayline | Rwanda Bus Tickets and Schedules">
     <meta name="twitter:description" content="Find Rwanda bus trips, check RURA-based fares in RWF, and manage your tickets with Wayline.">
     <link rel="stylesheet" href="style.css?v=wayline-home-search-20261119">
+    <link rel="stylesheet" href="styles.css?v=wayline-shared-glass-20261212-11">
 </head>
 <body>
     <header class="site-header">
         <div class="header-inner">
             <a class="brand" href="#home" data-page-link="home" aria-label="Wayline home">
-                <img class="brand-mark" src="icons/wayline-192.png" alt="" aria-hidden="true">
+                <svg class="brand-mark" viewBox="0 0 48 28" aria-hidden="true" focusable="false">
+                    <path d="M3 19.5C13.2 20.8 25.2 17.4 42 5.2 32.2 18.1 20.3 25.8 7.5 24.7c-2.4-.2-4-1.6-4.5-5.2Z" fill="#FFC20E"/>
+                    <path d="M5 14.8C15 15.4 25.7 11 36.8 2.8 28 13.2 17.8 19.1 6.7 19.1 5.3 19.1 4.7 17.8 5 14.8Z" fill="#FFC20E"/>
+                </svg>
                 <span>WAYLINE</span>
             </a>
             <nav class="header-page-nav desktop-header-nav" aria-label="Main navigation">
-                <a class="nav-link is-active" href="#home" data-page-link="home" aria-current="page">Trips</a>
-                <a class="nav-link" href="#contact" data-page-link="contact">Help</a>
-                <a class="nav-link" href="#company" data-page-link="company">Company Sign In</a>
+                <a class="nav-link is-active" href="#/home" data-route="home" aria-current="page">Home</a>
+                <details class="nav-dropdown">
+                    <summary class="nav-link">Book a Bus</summary>
+                    <div class="nav-dropdown-menu">
+                        <a href="#/booking?type=express" data-route="booking">Express</a>
+                        <a href="#/booking?type=premium" data-route="booking">Premium</a>
+                        <a href="#/booking?type=comfort" data-route="booking">Comfort</a>
+                    </div>
+                </details>
+                <a class="nav-link" href="#/buses" data-route="buses">Available Buses</a>
+                <a class="nav-link" href="#/routes" data-route="routes">Routes</a>
+                <a class="nav-link" href="#/about" data-route="about">About Us</a>
+                <a class="nav-link" href="#/contact" data-route="contact">Contact</a>
+                <a class="nav-link" href="#/signin" data-route="signin">Sign In</a>
             </nav>
             <button class="header-button header-menu-toggle" id="siteMenuToggle" type="button" aria-label="Menu" title="Menu" aria-controls="siteMenuPanel" aria-expanded="false">
-                    <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
             </button>
             <div class="header-menu-panel" id="siteMenuPanel" hidden>
                 <nav class="header-page-nav" aria-label="Main navigation">
-                    <a class="nav-link is-active" href="#home" data-page-link="home" aria-current="page">Trips</a>
-                    <a class="nav-link" href="#contact" data-page-link="contact">Help</a>
-                    <a class="nav-link" href="#company" data-page-link="company">Company Sign In</a>
+                    <a class="nav-link is-active" href="#/home" data-route="home" aria-current="page">Home</a>
+                    <details class="nav-dropdown">
+                        <summary class="nav-link">Book a Bus</summary>
+                        <div class="nav-dropdown-menu">
+                            <a href="#/booking?type=express" data-route="booking">Express</a>
+                            <a href="#/booking?type=premium" data-route="booking">Premium</a>
+                            <a href="#/booking?type=comfort" data-route="booking">Comfort</a>
+                        </div>
+                    </details>
+                    <a class="nav-link" href="#/buses" data-route="buses">Available Buses</a>
+                    <a class="nav-link" href="#/routes" data-route="routes">Routes</a>
+                    <a class="nav-link" href="#/about" data-route="about">About Us</a>
+                    <a class="nav-link" href="#/contact" data-route="contact">Contact</a>
+                    <a class="nav-link" href="#/signin" data-route="signin">Sign In</a>
                 </nav>
                 <div class="site-controls" role="group" aria-label="Website settings">
                     <button class="header-button icon-button" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
@@ -257,12 +287,11 @@
         <section class="page-view is-active" id="homePage" data-page-view="home" aria-labelledby="page-title">
             <section class="intro hero-landing" aria-labelledby="page-title">
                 <div class="hero-copy">
-                    <p class="eyebrow hero-eyebrow">Rwanda’s bus booking</p>
-                    <h1 id="page-title">All Your Bus Travel Options, <span class="hero-highlight">In One Place.</span></h1>
-                    <p>Discover available bus trips, compare routes, and choose the company that suits your journey.</p>
+                    <h1 id="page-title">All Your Bus Travel<br>Options, <span class="hero-highlight">In One Place.</span></h1>
+                    <p>Explore destinations, compare buses, and book your journey with confidence.</p>
                 </div>
                 <div class="hero-trip-action">
-                    <a class="button button-primary" href="#availableBusTrips">View available trips <span aria-hidden="true">↓</span></a>
+                    <a class="button button-primary" href="#/buses" data-route="buses">Explore Available Buses <span aria-hidden="true">→</span></a>
                 </div>
                 <section class="company-staff-management" id="companyStaffManagement" hidden aria-labelledby="companyStaffTitle">
                     <h4 id="companyStaffTitle">Company staff access</h4>
@@ -285,14 +314,14 @@
                         </div>
                     </form>
                 </section>
-            </section>
             <section class="home-trust" id="availableBusTrips" aria-labelledby="homeTrustTitle">
                 <div class="home-trust-heading">
                     <div>
                         <p class="eyebrow">PUBLISHED BY TRANSPORT COMPANIES</p>
-                        <h2 id="homeTrustTitle">Available Bus Trips</h2>
+                        <h2 id="homeTrustTitle">Available Buses</h2>
                     </div>
                     <p>Choose a company and trip, then select your boarding point and destination.</p>
+                    <a class="button button-secondary home-view-all" href="#/buses" data-route="buses">View All Buses <span aria-hidden="true">→</span></a>
                 </div>
                 <p class="home-demo-notice" id="homeDemoNotice" hidden>DEMO — Sample companies and trips; not available for real booking.</p>
                 <div class="home-route-grid" id="homeRouteHighlights" aria-live="polite">
@@ -322,6 +351,37 @@
                         </div>
                     </article>
                 </div>
+            </section>
+            </section>
+        </section>
+
+        <section class="page-view" id="busesPage" data-page-view="buses" aria-labelledby="busesTitle" hidden>
+            <section class="page-content buses-page-content">
+                <header class="page-heading">
+                    <div>
+                        <p class="eyebrow">PUBLISHED BY TRANSPORT COMPANIES</p>
+                        <h1 id="busesTitle">Available Buses</h1>
+                    </div>
+                </header>
+                <div class="home-route-grid buses-route-grid" id="busesPageHighlights" aria-live="polite"></div>
+                <nav class="bus-pagination" aria-label="Bus pages">
+                    <button class="button button-secondary" id="busesPrevious" type="button" disabled>Previous</button>
+                    <span id="busesPageStatus" aria-live="polite">Page 1 of 1</span>
+                    <button class="button button-secondary" id="busesNext" type="button" disabled>Next</button>
+                </nav>
+            </section>
+        </section>
+
+        <section class="page-view" id="routesPage" data-page-view="routes" aria-labelledby="routesTitle" hidden>
+            <section class="page-content routes-page-content">
+                <header class="page-heading">
+                    <div>
+                        <p class="eyebrow">PLAN YOUR JOURNEY</p>
+                        <h1 id="routesTitle">Routes</h1>
+                    </div>
+                    <a class="button button-primary" href="#/booking" data-route="booking">Search buses</a>
+                </header>
+                <div class="routes-page-list" id="routesPageList"></div>
             </section>
         </section>
 
@@ -415,7 +475,7 @@
                     <p class="eyebrow">AVAILABLE ONLINE</p>
                     <h3>Book on the website</h3>
                     <p>Search bus schedules, compare fares and available seats, then reserve with your name and phone number.</p>
-                    <a class="button button-secondary" href="#booking" data-page-link="booking">Search buses</a>
+                    <a class="button button-secondary" href="#/booking" data-route="booking">Search buses</a>
                 </article>
                 <article class="booking-method-card booking-method-ussd">
                     <div class="booking-method-title">
@@ -430,6 +490,11 @@
                 </article>
             </div>
         </section>
+        <nav class="about-pagination" aria-label="About page sections">
+            <button type="button" class="button button-secondary" id="aboutPrevious" disabled>Previous</button>
+            <span id="aboutPageStatus" aria-live="polite">Page 1 of 2</span>
+            <button type="button" class="button button-secondary" id="aboutNext">Next</button>
+        </nav>
         </section>
 
         <section class="page-view" id="bookingPage" data-page-view="booking" aria-label="Passenger booking" hidden>
@@ -453,6 +518,7 @@
                     <span class="step-number" aria-hidden="true">01</span>
                 </div>
             </div>
+            <div class="selected-bus-summary" id="selectedBusSummary" hidden aria-live="polite"></div>
             <p class="availability-status" id="availabilityStatus" role="status" aria-live="polite"></p>
             <div class="popular-routes" id="popularRoutes" role="group" aria-label="Available routes" hidden>
                 <span>Available routes</span>
@@ -571,6 +637,11 @@
             </div>
             <p class="field-hint" id="passengerDetailsHint">After you select a bus, enter the passenger's full name and phone number in the booking form.</p>
             <div id="searchResults" class="results-list" aria-live="polite"></div>
+            <nav class="results-pagination" id="searchResultsPagination" aria-label="Search result pages" hidden>
+                <button class="button button-secondary" id="searchResultsPrevious" type="button" disabled>Previous</button>
+                <span id="searchResultsPageStatus" aria-live="polite">Page 1 of 1</span>
+                <button class="button button-secondary" id="searchResultsNext" type="button" disabled>Next</button>
+            </nav>
         </section>
         </section>
 
@@ -582,7 +653,7 @@
                 <div class="contact-actions">
                     <a class="button button-primary" href="mailto:muvunyieric25@gmail.com">Email Wayline</a>
                     <a class="button button-secondary" href="https://wa.me/250798230630">WhatsApp +250 798 230 630</a>
-                    <a class="button button-text" href="booking.html">Find My Booking</a>
+                    <a class="button button-text" href="#/help" data-route="help">Find My Booking</a>
                 </div>
                 <p class="field-hint">Rwanda Time (CAT, UTC+2). Support hours are not published.</p>
             </div>
@@ -1076,11 +1147,52 @@
             </div>
         </section>
         </section>
+        <section class="page-view" id="helpPage" data-page-view="help" aria-labelledby="helpTitle" hidden>
+            <section class="page-content help-page-content">
+                <header class="page-heading">
+                    <div>
+                        <p class="eyebrow">SUPPORT</p>
+                        <h1 id="helpTitle">Help Center</h1>
+                    </div>
+                </header>
+                <div id="helpPageContent" class="help-page-body"></div>
+            </section>
+        </section>
+        <section class="page-view" id="legalPage" data-page-view="legal" aria-labelledby="legalTitle" hidden>
+            <section class="page-content legal-page-content">
+                <header class="page-heading">
+                    <div>
+                        <p class="eyebrow">WAYLINE</p>
+                        <h1 id="legalTitle">Legal</h1>
+                    </div>
+                </header>
+                <nav class="legal-page-links" aria-label="Legal documents">
+                    <a class="button button-secondary" href="#/legal?doc=privacy" data-route="legal" data-legal-doc="privacy">Privacy Policy</a>
+                    <a class="button button-secondary" href="#/legal?doc=terms" data-route="legal" data-legal-doc="terms">Terms of Service</a>
+                    <a class="button button-secondary" href="#/legal?doc=cancellation" data-route="legal" data-legal-doc="cancellation">Cancellation Policy</a>
+                </nav>
+                <section class="legal-document-view" id="legalDocumentView" aria-label="Legal document" hidden>
+                    <a class="button button-text legal-document-back" href="#/legal" data-route="legal">All legal documents</a>
+                    <p class="legal-document-status" id="legalDocumentStatus" role="status" hidden></p>
+                    <article class="panel policy-panel legal-document-content" id="legalDocumentContent"></article>
+                </section>
+            </section>
+        </section>
         <p class="storage-note" hidden>Fares are calculated from the route distance using RURA's published per-kilometre tariffs. Route distance is entered by the operator; fares are rounded to the nearest RWF. <a href="https://www.rura.rw/fileadmin/user_upload/RURA/Documents/Tariffs/Applicaple_pump_prices_and_Public_Transport_tariffs.pdf" target="_blank" rel="noopener noreferrer">View RURA tariff document</a>. Bookings are shared online; payments are not collected yet.</p>
 
     </main>
 
     <footer class="site-footer" id="siteFooter">
+        <div class="slim-footer-bar">
+            <a class="slim-footer-brand" href="#/home" data-route="home">WAYLINE - Your journey, your way.</a>
+            <p class="slim-footer-credit">Created by ME Empire</p>
+            <nav class="slim-footer-links" aria-label="Support and legal links">
+                <a href="#/help" data-route="help">Help</a>
+                <a href="#/legal" data-route="legal">Legal</a>
+                <a href="mailto:muvunyieric25@gmail.com">Email</a>
+                <a href="tel:+250798230630">+250 798 230 630</a>
+            </nav>
+        </div>
         <div class="footer-inner">
             <a class="footer-brand" href="#home" data-page-link="home" aria-label="Wayline home">
                 <strong>WAYLINE</strong>
@@ -1193,6 +1305,7 @@
     <script src="booking-utils.js?v=wayline-unit-test-utils-20261121"></script>
     <script src="company-application-utils.js?v=wayline-licensing-20261126"></script>
     <script src="script.js?v=wayline-home-search-20261119"></script>
+    <script src="app.js?v=wayline-mobile-default-20261212-1"></script>
     <script src="site-menu.js?v=wayline-menu-theme-20261126"></script>
     <script src="pwa.js?v=wayline-home-search-20261119"></script>
     <script src="footer.js?v=wayline-home-search-20261119"></script>

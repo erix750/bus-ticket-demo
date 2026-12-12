@@ -291,66 +291,24 @@ function formatPassengerNames(names) {
     .join(" ");
 }
 
-function navigateToPage(page, updateHistory) {
-  if (page === "booking" && !passengerNames.length) {
-    window.location.href = "index.html?passengerNamesRequired=1#home";
+function navigateToPage(page, updateHistory, params) {
+  if (window.WaylineRouter) {
+    window.WaylineRouter.navigate(page, {
+      replace: updateHistory === false,
+      params: params,
+    });
     return;
   }
+
   const targetPage = pageViews.find(function (view) {
     return view.dataset.pageView === page;
   });
   if (!targetPage) return;
-
-  activePage = page;
   pageViews.forEach(function (view) {
     const isActive = view === targetPage;
     view.hidden = !isActive;
     view.classList.toggle("is-active", isActive);
   });
-  document
-    .querySelectorAll(".header-page-nav [data-page-link]")
-    .forEach(function (link) {
-      const isActive = link.dataset.pageLink === page;
-      link.classList.toggle("is-active", isActive);
-      if (isActive) {
-        link.setAttribute("aria-current", "page");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    });
-  siteFooter.hidden = false;
-  siteFooter.classList.toggle("is-contact", page === "contact");
-
-  if (updateHistory !== false && window.location.hash !== "#" + page) {
-    window.history.pushState(null, "", "#" + page);
-  }
-}
-
-document.querySelectorAll("[data-page-link]").forEach(function (link) {
-  link.addEventListener("click", function (event) {
-    event.preventDefault();
-    navigateToPage(link.dataset.pageLink);
-  });
-});
-
-window.addEventListener("hashchange", function () {
-  const page = window.location.hash.slice(1);
-  if (
-    pageViews.some(function (view) {
-      return view.dataset.pageView === page;
-    })
-  ) {
-    navigateToPage(page, false);
-  }
-});
-
-const initialPage = window.location.hash.slice(1);
-if (
-  pageViews.some(function (view) {
-    return view.dataset.pageView === initialPage;
-  })
-) {
-  navigateToPage(initialPage, false);
 }
 
 function showPasswordRecoveryForm() {
@@ -2134,7 +2092,7 @@ function renderHomeTrustCues() {
       const action = makeElement(
         "button",
         "button button-primary home-route-action available-trip-action",
-        "View Trip",
+        "Book Now",
       );
       action.type = "button";
       action.dataset.busId = bus.id;
@@ -2163,16 +2121,18 @@ function showAvailableTripPlaceholder(imageWrap) {
 function renderDemoTripCards(container) {
   const sampleTrips = [
     {
-      company: "Fictional Demo Operator",
+      company: "Wayline Comfort",
+      busType: "Comfort",
       from: "Kigali",
       to: "Musanze",
       stops: ["Rulindo", "Gakenke"],
       departureTime: "08:00",
-      fare: 3000,
+      fare: 8000,
       seats: 32,
     },
     {
       company: "Fictional Transport Company",
+      busType: "Express",
       from: "Kigali",
       to: "Rubavu",
       stops: ["Muhanga", "Karongi"],
@@ -2182,6 +2142,7 @@ function renderDemoTripCards(container) {
     },
     {
       company: "Fictional City Express",
+      busType: "Premium",
       from: "Kigali",
       to: "Nyagatare",
       stops: ["Rwamagana", "Kayonza"],
@@ -2227,9 +2188,15 @@ function renderDemoTripCards(container) {
     const action = makeElement(
       "a",
       "button button-primary home-route-action demo-trip-action",
-      "View Trip",
+      "Book Now",
     );
-    action.href = "demo.html";
+    action.href = "#/booking?type=" + encodeURIComponent(trip.busType);
+    action.dataset.busType = trip.busType;
+    action.dataset.company = trip.company;
+    action.dataset.from = trip.from;
+    action.dataset.to = trip.to;
+    action.dataset.departureTime = trip.departureTime;
+    action.dataset.fare = String(trip.fare);
     card.append(imageWrap, company, route, stops, timing, seats, fare, action);
     container.appendChild(card);
   });
@@ -3741,6 +3708,87 @@ if (bookingSeatCount) {
 }
 syncBookingPassengerFields();
 
+function showSelectedBusSummary(bus) {
+  const summary = document.getElementById("selectedBusSummary");
+  if (!summary) return;
+  const busName = bus.name || bus.company || "Bus";
+  const departure = bus.departureTime
+    ? " · " + bus.departureTime
+    : "";
+  const fare = Number.isFinite(Number(bus.fare))
+    ? " · " + formatFare(bus.fare)
+    : "";
+  summary.textContent =
+    busName + " · " + bus.from + " to " + bus.to + departure + fare;
+  summary.hidden = false;
+}
+
+function prepareBusBooking(bus) {
+  document.getElementById("from").value = bus.from;
+  document.getElementById("to").value = bus.to;
+  document.getElementById("date").value = bus.date || "";
+  document.getElementById("seatCount").value = "1";
+  companyFilter.value = bus.company || "";
+  syncBookingPassengerFields();
+  showSelectedBusSummary(bus);
+  if (document.documentElement.dataset.route !== "booking") {
+    navigateToPage("booking");
+  }
+  window.requestAnimationFrame(function () {
+    if (bus.date) searchForm.requestSubmit();
+  });
+}
+
+function prepareDemoBusBooking(trip) {
+  document.getElementById("from").value = trip.from || "";
+  document.getElementById("to").value = trip.to || "";
+  document.getElementById("seatCount").value = "1";
+  companyFilter.value = "";
+  syncBookingPassengerFields();
+  showSelectedBusSummary({
+    name: trip.company,
+    company: trip.company,
+    from: trip.from,
+    to: trip.to,
+    departureTime: trip.departureTime,
+    fare: trip.fare,
+  });
+  if (document.documentElement.dataset.route !== "booking") {
+    navigateToPage("booking");
+  }
+}
+
+function selectBusType(busType) {
+  const requestedType = String(busType || "").toLowerCase();
+  const bus = buses.find(function (item) {
+    return (
+      item.name.toLowerCase().includes(requestedType) ||
+      item.company.toLowerCase().includes(requestedType)
+    );
+  });
+  if (bus) {
+    prepareBusBooking(bus);
+    return true;
+  }
+
+  const demoAction = Array.from(
+    document.querySelectorAll(".demo-trip-action[data-bus-type]"),
+  ).find(function (action) {
+    return action.dataset.busType.toLowerCase() === requestedType;
+  });
+  if (demoAction) {
+    prepareDemoBusBooking(demoAction.dataset);
+    return true;
+  }
+
+  return false;
+}
+
+window.WaylineBookingNavigation = {
+  selectType: selectBusType,
+  selectDemo: prepareDemoBusBooking,
+};
+
 document
   .getElementById("homeRouteHighlights")
   .addEventListener("click", function (event) {
@@ -3751,16 +3799,7 @@ document
     });
     if (!bus) return;
 
-    document.getElementById("from").value = bus.from;
-    document.getElementById("to").value = bus.to;
-    document.getElementById("date").value = bus.date;
-    document.getElementById("seatCount").value = "1";
-    companyFilter.value = bus.company;
-    syncBookingPassengerFields();
-    navigateToPage("booking");
-    window.requestAnimationFrame(function () {
-      searchForm.requestSubmit();
-    });
+    prepareBusBooking(bus);
   });
 
 busForm.addEventListener("submit", async function (event) {

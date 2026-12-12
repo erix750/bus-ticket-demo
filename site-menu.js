@@ -43,17 +43,19 @@
 
     function updateCurrentPage() {
         const path = window.location.pathname.toLowerCase();
-        const fragment = window.location.hash.slice(1);
+        const fragment = window.location.hash
+            .replace(/^#\/?/, "")
+            .split("?")[0];
         const homePage = path.endsWith("/") || path.endsWith("/index.html");
         const currentPage = path.endsWith("/admin.html")
             ? "company"
             : path.endsWith("/booking.html")
                 ? "booking"
-                : ["home", "booking", "company", "about", "contact"].includes(fragment)
+                : ["home", "buses", "booking", "routes", "about", "contact", "signin", "help", "legal"].includes(fragment)
                     ? fragment
                     : homePage ? "home" : "";
-        document.querySelectorAll(".header-page-nav [data-site-page], .header-page-nav [data-page-link]").forEach(function(link) {
-            const page = link.dataset.sitePage || link.dataset.pageLink;
+        document.querySelectorAll(".header-page-nav [data-site-page], .header-page-nav [data-page-link], .header-page-nav [data-route]").forEach(function(link) {
+            const page = link.dataset.sitePage || link.dataset.pageLink || link.dataset.route;
             const isCurrent = page === currentPage;
             link.classList.toggle("is-active", isCurrent);
             if (isCurrent) link.setAttribute("aria-current", "page");

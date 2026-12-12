@@ -603,3 +603,364 @@ main {
     width: auto !important;
   }
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #0A1440 !important;
+  color: #fff;
+}
+
+.site-header {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  border: 0;
+  background: transparent !important;
+  box-shadow: none;
+}
+
+.header-inner {
+  width: min(100% - 64px, 1200px);
+  min-height: 76px;
+}
+
+.brand {
+  gap: 8px;
+  color: #fff;
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: block;
+  width: 44px;
+  height: 28px;
+  border-radius: 0;
+  background: transparent;
+}
+
+.desktop-header-nav .nav-link {
+  min-height: 40px;
+  padding: 9px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #fff !important;
+  background: transparent !important;
+}
+
+.desktop-header-nav [data-page-link="contact"],
+.header-menu-panel [data-page-link="contact"] {
+  display: none;
+}
+
+.desktop-header-nav .nav-link.is-active {
+  color: #0A1440 !important;
+  background: #FFC20E !important;
+}
+
+.desktop-header-nav [data-page-link="company"] {
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.welcome-main {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#homePage {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.intro.hero-landing {
+  box-sizing: border-box;
+  display: flex !important;
+  width: 100%;
+  height: 100vh;
+  min-height: 680px !important;
+  flex-direction: column;
+  align-items: stretch !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 112px max(32px, calc((100vw - 1200px) / 2)) 30px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: #0A1440 !important;
+  background-image:
+    linear-gradient(90deg, rgba(5,15,50,0.9) 0%, rgba(5,15,50,0.55) 40%, rgba(5,15,50,0.1) 100%),
+    url("/images/wayline-bus-bg.png"),
+    url("assets/hero-bus.png") !important;
+  background-size: cover, cover, 64% auto !important;
+  background-position: right bottom, right bottom, right bottom !important;
+  background-repeat: no-repeat !important;
+  box-shadow: none !important;
+}
+
+.hero-landing .hero-copy {
+  max-width: 540px;
+  margin-bottom: 16px;
+}
+
+.hero-landing h1 {
+  max-width: 540px;
+  margin: 0 0 14px;
+  color: #fff !important;
+  font-size: clamp(32px, 3.6vw, 48px) !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0 !important;
+}
+
+.hero-landing .hero-highlight {
+  color: #FFC20E !important;
+}
+
+.hero-copy > p:not(.eyebrow) {
+  max-width: 400px;
+  margin: 0;
+  color: #fff !important;
+  font-size: 16px !important;
+  line-height: 1.5;
+}
+
+.hero-trip-action {
+  align-self: flex-start;
+  margin-bottom: 24px;
+}
+
+.hero-trip-action .button {
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 0 !important;
+  border-radius: 999px;
+  color: #0A1440 !important;
+  background: #FFC20E !important;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.hero-trip-action .button:hover {
+  color: #0A1440 !important;
+  background: #ffd447 !important;
+}
+
+.home-trust {
+  width: 100%;
+  margin: auto 0 0;
+  padding: 0;
+  color: #fff;
+  background: transparent !important;
+}
+
+.home-trust-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 14px;
+  padding: 0;
+  background: transparent !important;
+}
+
+.home-trust-heading .eyebrow,
+.home-trust-heading > p:not(.home-view-all) {
+  display: none;
+}
+
+.home-trust-heading h2 {
+  margin: 0;
+  color: #fff !important;
+  font-size: clamp(24px, 2.2vw, 30px);
+  line-height: 1.15;
+}
+
+.home-trust-heading h2::before {
+  display: block;
+  width: 38px;
+  height: 4px;
+  margin-bottom: 9px;
+  border-radius: 2px;
+  background: #FFC20E;
+  content: "";
+}
+
+.home-view-all {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.8) !important;
+  border-radius: 999px;
+  color: #fff !important;
+  background: transparent !important;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.home-demo-notice {
+  display: none !important;
+}
+
+.home-route-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.home-route-card.available-trip-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto auto;
+  align-items: center;
+  gap: 5px 12px;
+  min-width: 0;
+  min-height: 162px;
+  padding: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  background: rgba(5, 15, 50, 0.76) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(6px);
+}
+
+.available-trip-card .available-trip-image {
+  display: block !important;
+  grid-column: 1;
+  grid-row: 1 / span 5;
+  width: 100%;
+  height: 100%;
+  min-height: 138px;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.08);
+  background-image: url("assets/hero-bus.png");
+  background-position: 64% center;
+  background-size: cover;
+}
+
+.available-trip-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.available-trip-image-placeholder .available-trip-placeholder-icon {
+  display: none;
+}
+
+.available-trip-card .available-trip-company {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0 !important;
+  color: #FFC20E !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.available-trip-card .home-route-name {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0 !important;
+  color: #fff !important;
+  font-size: 17px !important;
+  line-height: 1.2;
+}
+
+.available-trip-card .available-trip-stops,
+.available-trip-card .available-trip-seats {
+  display: none;
+}
+
+.available-trip-card .available-trip-timing {
+  grid-column: 2;
+  grid-row: 3;
+  margin: 0 !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+  font-size: 12px;
+}
+
+.available-trip-card .home-route-fare {
+  display: inline-flex;
+  grid-column: 2;
+  grid-row: 4;
+  align-items: center;
+  justify-self: start;
+  margin: 0 !important;
+  padding: 4px 9px !important;
+  border: 0 !important;
+  border-radius: 6px;
+  color: #0A1440 !important;
+  background: #FFC20E;
+  font-size: 13px;
+}
+
+.available-trip-card .home-route-fare-label {
+  display: none;
+}
+
+.available-trip-card .home-route-fare strong {
+  color: #0A1440 !important;
+}
+
+.available-trip-card .home-route-action {
+  grid-column: 2;
+  grid-row: 5;
+  width: 100% !important;
+  min-height: 34px;
+  margin: 0 !important;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 194, 14, 0.5) !important;
+  border-radius: 7px;
+  color: #fff !important;
+  background: #0A1440 !important;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.home-trust-points {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .header-inner {
+    width: calc(100% - 32px) !important;
+  }
+
+  .intro.hero-landing {
+    height: auto;
+    min-height: 100vh !important;
+    padding: 104px 24px 28px !important;
+  }
+
+  .home-route-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .intro.hero-landing {
+    min-height: 100vh !important;
+    padding: 98px 20px 24px !important;
+    background-position: right bottom, 72% bottom, 72% bottom !important;
+  }
+
+  .hero-landing h1 {
+    font-size: clamp(32px, 8vw, 42px) !important;
+  }
+
+  .home-trust-heading {
+    align-items: center;
+  }
+
+  .home-route-card.available-trip-card {
+    min-height: 150px;
+  }
+}

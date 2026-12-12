@@ -24,9 +24,52 @@
     <meta name="twitter:title" content="Wayline | Rwanda Bus Tickets and Schedules">
     <meta name="twitter:description" content="Find Rwanda bus trips, check RURA-based fares in RWF, and manage your tickets with Wayline.">
     <link rel="stylesheet" href="style.css?v=wayline-shared-layout-20261212-1">
-    <link rel="stylesheet" href="styles.css?v=wayline-shared-glass-20261212-12">
+    <link rel="stylesheet" href="styles.css?v=wayline-splash-20261212-1">
 </head>
-<body>
+<body class="splash-active">
+    <div class="wayline-splash" id="waylineSplash" role="dialog" aria-modal="true" aria-labelledby="splashWord">
+        <div class="splash-blue-light" aria-hidden="true"></div>
+        <div class="splash-ray" aria-hidden="true"></div>
+        <div class="splash-floor-glow" aria-hidden="true"></div>
+        <div class="splash-stage">
+            <svg class="splash-mark" viewBox="0 0 440 280" role="img" aria-label="Wayline W logo">
+                <defs>
+                    <linearGradient id="splashBlueGradient" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#69C5FF"/>
+                        <stop offset="0.48" stop-color="#1B6BFF"/>
+                        <stop offset="1" stop-color="#0A1440"/>
+                    </linearGradient>
+                    <filter id="splashBlueGlow" x="-35%" y="-35%" width="170%" height="170%">
+                        <feGaussianBlur stdDeviation="5" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                    <filter id="splashGoldGlow" x="-80%" y="-80%" width="260%" height="260%">
+                        <feGaussianBlur stdDeviation="4" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+                <path class="splash-w-ghost" d="M62 50 L126 224 L207 99 L267 224 L365 50"/>
+                <path class="splash-w-fill" d="M62 50 L126 224 L207 99 L267 224 L365 50"/>
+                <path class="splash-w-draw" pathLength="1" d="M62 50 L126 224 L207 99 L267 224 L365 50"/>
+                <path class="splash-road-edge" d="M267 224 L365 50"/>
+                <path class="splash-road" d="M267 224 L365 50"/>
+                <path class="splash-road-dashes" d="M267 224 L365 50"/>
+                <path class="splash-gold-tip" d="M356 63 L389 16 L380 72 Z"/>
+            </svg>
+            <div class="splash-wordmark">
+                <h1 class="splash-name" id="splashWord"><span class="splash-way">WAY</span><span class="splash-line">LINE</span></h1>
+                <p class="splash-name-reflection" aria-hidden="true">WAYLINE</p>
+                <span class="splash-gold-underline" aria-hidden="true"></span>
+            </div>
+        </div>
+        <button class="splash-skip" type="button">Skip</button>
+    </div>
     <header class="site-header">
         <div class="header-inner">
             <a class="brand" href="#home" data-page-link="home" aria-label="Wayline home">
@@ -1305,7 +1348,7 @@
     <script src="booking-utils.js?v=wayline-unit-test-utils-20261121"></script>
     <script src="company-application-utils.js?v=wayline-licensing-20261126"></script>
     <script src="script.js?v=wayline-hash-router-20261212-1"></script>
-    <script src="app.js?v=wayline-mobile-default-20261212-1"></script>
+    <script src="app.js?v=wayline-splash-20261212-1"></script>
     <script src="site-menu.js?v=wayline-hash-menu-20261212-1"></script>
     <script src="pwa.js?v=wayline-home-search-20261119"></script>
     <script src="footer.js?v=wayline-home-search-20261119"></script>

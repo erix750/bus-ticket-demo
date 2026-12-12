@@ -1,6 +1,44 @@
 (function () {
   "use strict";
 
+  const splashOverlay = document.getElementById("waylineSplash");
+  if (splashOverlay) {
+    let alreadyPlayed = false;
+    try {
+      alreadyPlayed = sessionStorage.getItem("waylineIntroPlayed") === "1";
+      if (!alreadyPlayed) {
+        sessionStorage.setItem("waylineIntroPlayed", "1");
+      }
+    } catch (error) {
+      console.error("Could not access the Wayline splash session flag.", error);
+    }
+
+    if (alreadyPlayed) {
+      splashOverlay.remove();
+      document.body.classList.remove("splash-active");
+    } else {
+      const finishSplash = function () {
+        splashOverlay.remove();
+        document.body.classList.remove("splash-active");
+      };
+      const skipButton = splashOverlay.querySelector(".splash-skip");
+
+      splashOverlay.addEventListener("animationend", function (event) {
+        if (
+          event.target === splashOverlay &&
+          (event.animationName === "wayline-splash-exit" ||
+            event.animationName === "wayline-splash-reduced-exit")
+        ) {
+          finishSplash();
+        }
+      });
+      if (skipButton) {
+        skipButton.addEventListener("click", finishSplash);
+      }
+      splashOverlay.classList.add("is-playing");
+    }
+  }
+
   const routeViews = {
     home: "home",
     buses: "buses",

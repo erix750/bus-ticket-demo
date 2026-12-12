@@ -2564,3 +2564,569 @@ a:focus-visible {
     content: "|";
   }
 }
+
+:root {
+  --wayline-splash-duration: 5.2s;
+}
+
+body.splash-active {
+  overflow: hidden !important;
+}
+
+.wayline-splash {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 52%, rgba(10, 20, 64, 0.72), transparent 58%),
+    #02030f;
+  isolation: isolate;
+}
+
+.wayline-splash.is-playing {
+  animation: wayline-splash-exit var(--wayline-splash-duration) ease-in forwards;
+}
+
+.splash-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(40vw, 760px);
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(-2vh);
+}
+
+.splash-mark {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.splash-w-ghost,
+.splash-w-fill,
+.splash-w-draw,
+.splash-road-edge,
+.splash-road,
+.splash-road-dashes {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.splash-w-ghost {
+  stroke: #0a1440;
+  stroke-width: 42;
+  opacity: 0.58;
+}
+
+.splash-w-fill {
+  stroke: url("#splashBlueGradient");
+  stroke-width: 42;
+  opacity: 0;
+  filter: url("#splashBlueGlow");
+}
+
+.splash-w-draw {
+  stroke: #8bcfff;
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  filter: url("#splashBlueGlow");
+}
+
+.splash-road-edge {
+  stroke: #123265;
+  stroke-width: 30;
+  opacity: 0;
+}
+
+.splash-road {
+  stroke: #080d18;
+  stroke-width: 23;
+  opacity: 0;
+}
+
+.splash-road-dashes {
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-dasharray: 7 13;
+  stroke-dashoffset: 0;
+  opacity: 0;
+}
+
+.splash-gold-tip {
+  fill: #ffc20e;
+  opacity: 0;
+  filter: url("#splashGoldGlow");
+}
+
+.splash-blue-light,
+.splash-ray,
+.splash-floor-glow,
+.splash-wordmark,
+.splash-gold-underline {
+  position: absolute;
+  pointer-events: none;
+}
+
+.splash-blue-light {
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(27, 107, 255, 0.18) 30%,
+    #1b6bff 50%,
+    rgba(27, 107, 255, 0.18) 70%,
+    transparent 100%
+  );
+  box-shadow: 0 0 9px 3px rgba(27, 107, 255, 0.75);
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.splash-ray {
+  top: 51%;
+  left: 50%;
+  width: min(58vw, 1100px);
+  height: 3px;
+  transform: rotate(-32deg) scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #1b6bff, rgba(27, 107, 255, 0));
+  box-shadow: 0 0 14px 4px rgba(27, 107, 255, 0.6);
+  opacity: 0;
+}
+
+.splash-floor-glow {
+  bottom: 11%;
+  left: 50%;
+  width: min(54vw, 920px);
+  height: 100px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 194, 14, 0.3) 0%,
+    rgba(255, 194, 14, 0.08) 36%,
+    transparent 72%
+  );
+  filter: blur(9px);
+  opacity: 0;
+}
+
+.splash-wordmark {
+  top: 100%;
+  left: 0;
+  width: 100%;
+  margin-top: -1%;
+  text-align: center;
+  opacity: 0;
+}
+
+.splash-name {
+  display: flex;
+  justify-content: center;
+  gap: 0.08em;
+  margin: 0;
+  font-size: clamp(22px, 3.8vw, 52px) !important;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.42em;
+  white-space: nowrap;
+}
+
+.splash-way {
+  color: #e8edf7;
+  background: linear-gradient(180deg, #fff 5%, #cbd4e3 58%, #8793a7 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.splash-line {
+  color: #1b6bff;
+  background: linear-gradient(180deg, #80c6ff 0%, #1b6bff 62%, #1245b2 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.splash-name-reflection {
+  height: 0.85em;
+  margin: 3px 0 0;
+  color: #9eb4dc;
+  font-size: clamp(22px, 3.8vw, 52px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.42em;
+  transform: scaleY(-1);
+  opacity: 0.16;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 76%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 76%);
+}
+
+.splash-gold-underline {
+  bottom: -0.75em;
+  left: 14%;
+  width: 72%;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: center;
+  background: linear-gradient(90deg, transparent, #ffc20e 20%, #fff2b0 50%, #ffc20e 80%, transparent);
+  box-shadow: 0 0 12px 3px rgba(255, 194, 14, 0.55);
+  opacity: 0;
+}
+
+.splash-skip {
+  position: absolute;
+  z-index: 2;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  padding: 8px 10px;
+  border: 0;
+  color: rgba(255, 255, 255, 0.7);
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.splash-skip:hover,
+.splash-skip:focus-visible {
+  color: #fff;
+}
+
+.splash-skip:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.75);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wayline-splash.is-playing .splash-blue-light {
+  animation: splash-blue-line var(--wayline-splash-duration) ease-out both;
+}
+
+.wayline-splash.is-playing .splash-ray {
+  animation: splash-ray-sweep var(--wayline-splash-duration) ease-out both;
+}
+
+.wayline-splash.is-playing .splash-w-fill {
+  animation: splash-w-fill var(--wayline-splash-duration) ease-out both;
+}
+
+.wayline-splash.is-playing .splash-w-draw {
+  animation: splash-w-draw var(--wayline-splash-duration) ease-in-out both;
+}
+
+.wayline-splash.is-playing .splash-road-edge,
+.wayline-splash.is-playing .splash-road {
+  animation: splash-road-reveal var(--wayline-splash-duration) linear both;
+}
+
+.wayline-splash.is-playing .splash-road-dashes {
+  animation: splash-road-march var(--wayline-splash-duration) linear both;
+}
+
+.wayline-splash.is-playing .splash-gold-tip {
+  animation: splash-gold-tip var(--wayline-splash-duration) ease-in-out both;
+}
+
+.wayline-splash.is-playing .splash-wordmark {
+  animation: splash-name-reveal var(--wayline-splash-duration) ease-out both;
+}
+
+.wayline-splash.is-playing .splash-name,
+.wayline-splash.is-playing .splash-name-reflection {
+  animation: splash-letter-tighten var(--wayline-splash-duration) ease-out both;
+}
+
+.wayline-splash.is-playing .splash-gold-underline {
+  animation: splash-gold-sweep var(--wayline-splash-duration) ease-out both;
+}
+
+.wayline-splash.is-playing .splash-floor-glow {
+  animation: splash-floor-flash var(--wayline-splash-duration) ease-out both;
+}
+
+@keyframes splash-blue-line {
+  0%, 2% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  8% {
+    opacity: 1;
+  }
+  17.3% {
+    opacity: 0.95;
+    transform: scaleX(1);
+  }
+  22%,
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splash-ray-sweep {
+  0%,
+  17.2% {
+    opacity: 0;
+    transform: rotate(-32deg) scaleX(0);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  34.6% {
+    opacity: 0;
+    transform: rotate(-32deg) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-32deg) scaleX(1);
+  }
+}
+
+@keyframes splash-w-fill {
+  0%,
+  22.9% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes splash-w-draw {
+  0%,
+  22.9% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  25% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes splash-road-reveal {
+  0%,
+  45.9% {
+    opacity: 0;
+  }
+  63.5%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes splash-road-march {
+  0%,
+  45.9% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  46.1% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes splash-gold-tip {
+  0%,
+  72.9% {
+    opacity: 0;
+  }
+  75% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 0.65;
+  }
+  82% {
+    opacity: 1;
+  }
+  88.5%,
+  100% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes splash-name-reveal {
+  0%,
+  61.4% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  75%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splash-letter-tighten {
+  0%,
+  61.4% {
+    letter-spacing: 0.42em;
+  }
+  75%,
+  100% {
+    letter-spacing: 0.08em;
+  }
+}
+
+@keyframes splash-gold-sweep {
+  0%,
+  72.9% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  88.5% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splash-floor-flash {
+  0%,
+  72.9% {
+    opacity: 0;
+  }
+  88.5% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes wayline-splash-exit {
+  0%,
+  88.4% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 640px) {
+  .splash-stage {
+    width: 70vw;
+  }
+
+  .splash-ray {
+    width: 75vw;
+  }
+
+  .splash-floor-glow {
+    bottom: 12%;
+    width: 82vw;
+    height: 64px;
+  }
+
+  .splash-name {
+    font-size: clamp(22px, 7vw, 32px) !important;
+  }
+
+  .splash-name-reflection {
+    font-size: clamp(22px, 7vw, 32px);
+  }
+
+  .splash-skip {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wayline-splash.is-playing {
+    animation: wayline-splash-reduced-exit 1.35s ease-out forwards;
+  }
+
+  .wayline-splash.is-playing .splash-blue-light,
+  .wayline-splash.is-playing .splash-ray,
+  .wayline-splash.is-playing .splash-w-fill,
+  .wayline-splash.is-playing .splash-w-draw,
+  .wayline-splash.is-playing .splash-road-edge,
+  .wayline-splash.is-playing .splash-road,
+  .wayline-splash.is-playing .splash-road-dashes,
+  .wayline-splash.is-playing .splash-gold-tip,
+  .wayline-splash.is-playing .splash-wordmark,
+  .wayline-splash.is-playing .splash-name,
+  .wayline-splash.is-playing .splash-name-reflection,
+  .wayline-splash.is-playing .splash-gold-underline,
+  .wayline-splash.is-playing .splash-floor-glow {
+    animation: none;
+  }
+
+  .wayline-splash.is-playing .splash-blue-light,
+  .wayline-splash.is-playing .splash-ray {
+    opacity: 0;
+  }
+
+  .wayline-splash.is-playing .splash-w-fill,
+  .wayline-splash.is-playing .splash-road-edge,
+  .wayline-splash.is-playing .splash-road,
+  .wayline-splash.is-playing .splash-road-dashes,
+  .wayline-splash.is-playing .splash-gold-tip,
+  .wayline-splash.is-playing .splash-wordmark {
+    opacity: 1;
+  }
+
+  .wayline-splash.is-playing .splash-w-draw {
+    opacity: 0;
+  }
+
+  .wayline-splash.is-playing .splash-name {
+    letter-spacing: 0.08em;
+    transform: none;
+  }
+
+  .wayline-splash.is-playing .splash-name-reflection {
+    letter-spacing: 0.08em;
+  }
+
+  .wayline-splash.is-playing .splash-gold-underline {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .wayline-splash.is-playing .splash-floor-glow {
+    opacity: 0.55;
+  }
+}
+
+@keyframes wayline-splash-reduced-exit {
+  0%,
+  74% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}

@@ -3130,3 +3130,492 @@ body.splash-active {
     transform: scale(1.02);
   }
 }
+
+/* Shared interaction states */
+a[href],
+button,
+summary,
+input,
+select,
+textarea,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input[type="checkbox"],
+input[type="radio"],
+label[for],
+[role="button"],
+[role="link"],
+[tabindex]:not([tabindex="-1"]),
+.brand,
+.page-view .button,
+.partner-dialog .button,
+.trip-detail-dialog .button,
+.btn-primary,
+.button-primary,
+.btn-outline,
+.button-secondary,
+.btn-dark,
+.book-now,
+.bus-card,
+.route-card,
+.feature-card,
+.step-card,
+.available-trip-card,
+.passenger-flow-steps li,
+.routes-page-list .planned-route-groups section,
+.tab,
+.tab-button,
+[role="tab"],
+.legal-page-links .button,
+.slim-footer-bar a,
+.slim-footer-links a,
+.footer-bar a,
+.bus-thumb img,
+.available-trip-image img,
+.price-badge,
+.header-menu-toggle,
+.desktop-header-nav .nav-link,
+.header-menu-panel .nav-link,
+.nav-dropdown > summary,
+.nav-dropdown-menu a,
+.header-menu-panel .nav-dropdown-menu a {
+  transition: all 0.2s ease;
+}
+
+a[href],
+button:not(:disabled),
+summary,
+select,
+input[type="button"]:not(:disabled),
+input[type="submit"]:not(:disabled),
+input[type="reset"]:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+label[for],
+[role="button"],
+[role="link"],
+[tabindex]:not([tabindex="-1"]),
+.bus-card,
+.route-card,
+.feature-card,
+.step-card,
+.available-trip-card,
+.passenger-flow-steps li,
+.routes-page-list .planned-route-groups section {
+  cursor: pointer;
+}
+
+button:disabled,
+button[disabled],
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+a[href]:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible,
+[role="link"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible,
+[contenteditable="true"]:focus-visible {
+  outline: 2px solid #FFC20E !important;
+  outline-offset: 3px !important;
+}
+
+.desktop-header-nav .nav-link,
+.header-menu-panel .nav-link,
+.nav-dropdown > summary {
+  position: relative;
+}
+
+.desktop-header-nav .nav-link:not(.is-active)::after,
+.header-menu-panel .nav-link:not(.is-active)::after,
+.nav-dropdown:not(.is-active) > summary::after {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: calc(100% - 32px);
+  height: 2px;
+  background: #FFC20E;
+  content: "";
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: all 0.2s ease;
+}
+
+.desktop-header-nav .nav-link:not(.is-active):active,
+.header-menu-panel .nav-link:not(.is-active):active,
+.nav-dropdown:not(.is-active) > summary:active {
+  color: #FFC20E !important;
+}
+
+.desktop-header-nav .nav-link:not(.is-active):active::after,
+.header-menu-panel .nav-link:not(.is-active):active::after,
+.nav-dropdown:not(.is-active) > summary:active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.desktop-header-nav .nav-link.is-active:active,
+.header-menu-panel .nav-link.is-active:active,
+.nav-dropdown.is-active > summary:active {
+  background: #FFC20E !important;
+}
+
+.brand:active {
+  transform: scale(1.04);
+}
+
+.desktop-header-nav [data-route="signin"]:not(.is-active):active,
+.header-menu-panel [data-route="signin"]:not(.is-active):active {
+  border-color: #FFC20E !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.btn-primary:not(:disabled):active,
+.button-primary:not(:disabled):active,
+.page-view .button-primary:not(:disabled):active,
+.partner-dialog .button-primary:not(:disabled):active,
+.trip-detail-dialog .button-primary:not(:disabled):active {
+  background: #FFD13D !important;
+  box-shadow: 0 4px 12px rgba(255, 194, 14, 0.25);
+  transform: translateY(0);
+}
+
+.btn-outline:not(:disabled):active,
+.button-secondary:not(:disabled):active,
+.page-view .button-secondary:not(:disabled):active,
+.partner-dialog .button-secondary:not(:disabled):active,
+.trip-detail-dialog .button-secondary:not(:disabled):active {
+  border-color: #FFC20E !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+.btn-dark:not(:disabled):active,
+.book-now:not(:disabled):active {
+  background: #1B2FBF !important;
+  transform: translateY(1px);
+}
+
+.bus-card:active,
+.route-card:active,
+.feature-card:active,
+.step-card:active,
+.available-trip-card:active,
+.passenger-flow-steps li:active,
+.routes-page-list .planned-route-groups section:active {
+  border-color: rgba(255, 194, 14, 0.55) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32) !important;
+  transform: translateY(-4px);
+}
+
+.bus-card:active .price-badge {
+  transform: scale(1.05);
+}
+
+.bus-card:active .bus-thumb img,
+.available-trip-card:active .available-trip-image img,
+.home-route-card:active .available-trip-image img {
+  transform: scale(1.05);
+}
+
+.bus-thumb,
+.available-trip-image {
+  overflow: hidden;
+}
+
+.tab:not(.is-active):not([aria-selected="true"]):active,
+.tab-button:not(.is-active):not([aria-selected="true"]):active,
+[role="tab"]:not([aria-selected="true"]):active,
+.legal-page-links .button:not(.is-active):not([aria-current="page"]):active {
+  border-color: #FFC20E !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+.tab.is-active,
+.tab[aria-selected="true"],
+.tab-button.is-active,
+.tab-button[aria-selected="true"],
+[role="tab"][aria-selected="true"],
+.legal-page-links .button.is-active,
+.legal-page-links .button[aria-current="page"] {
+  background: #FFC20E !important;
+}
+
+.slim-footer-bar a,
+.slim-footer-links a,
+.footer-bar a {
+  text-decoration: none !important;
+}
+
+.slim-footer-bar a:active,
+.slim-footer-links a:active,
+.footer-bar a:active {
+  color: #FFC20E !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]):active,
+select:active,
+textarea:active {
+  border-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]):focus,
+select:focus,
+textarea:focus {
+  border-color: #FFC20E !important;
+  box-shadow: 0 0 12px rgba(255, 194, 14, 0.35) !important;
+}
+
+.previous-button:not(:disabled):active,
+.btn-prev:not(:disabled):active,
+button[id$="Previous"]:not(:disabled):active {
+  border-color: #FFC20E !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  transform: translateX(-3px);
+}
+
+.next-button:not(:disabled):active,
+.btn-next:not(:disabled):active,
+button[id$="Next"]:not(:disabled):active {
+  border-color: #FFC20E !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  transform: translateX(3px);
+}
+
+.header-menu-toggle:active {
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1) !important;
+  transform: scale(0.95);
+}
+
+.header-menu-panel .nav-link:not(.is-active):active,
+.header-menu-panel .nav-dropdown:not(.is-active) > summary:active,
+.header-menu-panel .nav-dropdown-menu a:active {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+#siteMenuPanel .nav-link.is-active:active,
+#siteMenuPanel .nav-dropdown.is-active > summary:active {
+  background: #FFC20E !important;
+}
+
+@media (hover: hover) {
+  .desktop-header-nav .nav-link:not(.is-active):hover,
+  .header-menu-panel .nav-link:not(.is-active):hover,
+  .nav-dropdown:not(.is-active) > summary:hover {
+    color: #FFC20E !important;
+  }
+
+  .desktop-header-nav .nav-link:not(.is-active):hover::after,
+  .header-menu-panel .nav-link:not(.is-active):hover::after,
+  .nav-dropdown:not(.is-active) > summary:hover::after {
+    transform: translateX(-50%) scaleX(1);
+  }
+
+  .desktop-header-nav .nav-link.is-active:hover,
+  .header-menu-panel .nav-link.is-active:hover,
+  .nav-dropdown.is-active > summary:hover {
+    background: #FFD13D !important;
+  }
+
+  .brand:hover {
+    transform: scale(1.04);
+  }
+
+  .desktop-header-nav [data-route="signin"]:not(.is-active):hover,
+  .header-menu-panel [data-route="signin"]:not(.is-active):hover {
+    border-color: #FFC20E !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .btn-primary:not(:disabled):hover,
+  .button-primary:not(:disabled):hover,
+  .page-view .button-primary:not(:disabled):hover,
+  .partner-dialog .button-primary:not(:disabled):hover,
+  .trip-detail-dialog .button-primary:not(:disabled):hover {
+    border-color: #FFD13D !important;
+    background: #FFD13D !important;
+    box-shadow: 0 8px 24px rgba(255, 194, 14, 0.35);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline:not(:disabled):hover,
+  .button-secondary:not(:disabled):hover,
+  .page-view .button-secondary:not(:disabled):hover,
+  .partner-dialog .button-secondary:not(:disabled):hover,
+  .trip-detail-dialog .button-secondary:not(:disabled):hover {
+    border-color: #FFC20E !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+  }
+
+  .btn-dark:not(:disabled):hover,
+  .book-now:not(:disabled):hover {
+    background: #1B2FBF !important;
+    transform: translateY(-2px);
+  }
+
+  .bus-card:hover,
+  .route-card:hover,
+  .feature-card:hover,
+  .step-card:hover,
+  .available-trip-card:hover,
+  .passenger-flow-steps li:hover,
+  .routes-page-list .planned-route-groups section:hover {
+    border-color: rgba(255, 194, 14, 0.55) !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32) !important;
+    transform: translateY(-4px);
+  }
+
+  .bus-card:hover .price-badge {
+    transform: scale(1.05);
+  }
+
+  .bus-card:hover .bus-thumb img,
+  .available-trip-card:hover .available-trip-image img,
+  .home-route-card:hover .available-trip-image img {
+    transform: scale(1.05);
+  }
+
+  .tab:not(.is-active):not([aria-selected="true"]):hover,
+  .tab-button:not(.is-active):not([aria-selected="true"]):hover,
+  [role="tab"]:not([aria-selected="true"]):hover,
+  .legal-page-links .button:not(.is-active):not([aria-current="page"]):hover {
+    border-color: #FFC20E !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+  }
+
+  .tab.is-active:hover,
+  .tab[aria-selected="true"]:hover,
+  .tab-button.is-active:hover,
+  .tab-button[aria-selected="true"]:hover,
+  [role="tab"][aria-selected="true"]:hover,
+  .legal-page-links .button.is-active:hover,
+  .legal-page-links .button[aria-current="page"]:hover {
+    background: #FFC20E !important;
+  }
+
+  .slim-footer-bar a:hover,
+  .slim-footer-links a:hover,
+  .footer-bar a:hover {
+    color: #FFC20E !important;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]):hover,
+  select:hover,
+  textarea:hover {
+    border-color: rgba(255, 255, 255, 0.55) !important;
+  }
+
+  .previous-button:not(:disabled):hover,
+  .btn-prev:not(:disabled):hover,
+  button[id$="Previous"]:not(:disabled):hover {
+    border-color: #FFC20E !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    transform: translateX(-3px);
+  }
+
+  .next-button:not(:disabled):hover,
+  .btn-next:not(:disabled):hover,
+  button[id$="Next"]:not(:disabled):hover {
+    border-color: #FFC20E !important;
+    background: rgba(255, 255, 255, 0.14) !important;
+    transform: translateX(3px);
+  }
+
+  .header-menu-toggle:hover {
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a[href],
+  button,
+  summary,
+  select,
+  input,
+  textarea,
+  [role="button"],
+  [role="link"],
+  [tabindex]:not([tabindex="-1"]),
+  .brand,
+  .page-view .button,
+  .partner-dialog .button,
+  .trip-detail-dialog .button,
+  .btn-primary,
+  .button-primary,
+  .btn-outline,
+  .button-secondary,
+  .btn-dark,
+  .book-now,
+  .bus-card,
+  .route-card,
+  .feature-card,
+  .step-card,
+  .available-trip-card,
+  .passenger-flow-steps li,
+  .routes-page-list .planned-route-groups section,
+  .tab,
+  .tab-button,
+  [role="tab"],
+  .legal-page-links .button,
+  .slim-footer-bar a,
+  .slim-footer-links a,
+  .footer-bar a,
+  .bus-thumb img,
+  .available-trip-image img,
+  .price-badge,
+  .header-menu-toggle {
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .brand,
+  .btn-primary,
+  .button-primary,
+  .btn-outline,
+  .button-secondary,
+  .btn-dark,
+  .book-now,
+  .bus-card,
+  .route-card,
+  .feature-card,
+  .step-card,
+  .available-trip-card,
+  .passenger-flow-steps li,
+  .routes-page-list .planned-route-groups section,
+  .bus-thumb img,
+  .available-trip-image img,
+  .price-badge,
+  .header-menu-toggle,
+  .previous-button,
+  .next-button,
+  .btn-prev,
+  .btn-next,
+  button[id$="Previous"],
+  button[id$="Next"] {
+    transform: none !important;
+  }
+
+  .desktop-header-nav .nav-link:not(.is-active)::after,
+  .header-menu-panel .nav-link:not(.is-active)::after,
+  .nav-dropdown:not(.is-active) > summary::after {
+    left: 0;
+    width: 0;
+    transform: none !important;
+    transition: none;
+  }
+
+  .desktop-header-nav .nav-link:not(.is-active):hover::after,
+  .header-menu-panel .nav-link:not(.is-active):hover::after,
+  .nav-dropdown:not(.is-active) > summary:hover::after,
+  .desktop-header-nav .nav-link:not(.is-active):active::after,
+  .header-menu-panel .nav-link:not(.is-active):active::after,
+  .nav-dropdown:not(.is-active) > summary:active::after {
+    width: 100%;
+    transform: none !important;
+  }
+}

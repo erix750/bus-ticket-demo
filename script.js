@@ -1992,13 +1992,11 @@ function renderHomeTrustCues() {
     new Set(
       availableBuses.map(function (bus) {
         return bus.company.trim();
-      }),
+      }).filter(Boolean),
     ),
-  )
-    .filter(Boolean)
-    .sort(function (first, second) {
-      return first.localeCompare(second);
-    });
+  ).sort(function (first, second) {
+    return first.localeCompare(second);
+  });
   document.getElementById("homeCompanyCount").textContent = String(
     companies.length,
   );
@@ -2317,7 +2315,7 @@ function renderSearchResults(matchingBuses, requestedSeats) {
                 estimatedArrival.time
             : "not available")
         : isFullRoute
-          ? " | Arrival and duration not provided by operator"
+          ? " | Arrival and duration not provided"
           : " | Segment duration and arrival time not provided";
     const farePerPassenger = Number(bus.selectedFare) || bus.fare;
     const routeDistance = Number(bus.selectedDistanceKm) || bus.routeDistanceKm;
@@ -4134,3 +4132,13 @@ document
     activeTripDetailBus = null;
     document.getElementById("tripDetailDialog").close();
   });
+
+const dashboardMenuToggle = document.getElementById("dashboardMenuToggle");
+if (dashboardMenuToggle) {
+  dashboardMenuToggle.addEventListener("click", function () {
+    const dashboard = document.getElementById("managementPanel");
+    if (!dashboard) return;
+    const isOpen = dashboard.classList.toggle("sidebar-open");
+    dashboardMenuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+}

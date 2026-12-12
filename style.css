@@ -698,7 +698,7 @@ body {
   background-color: #0A1440 !important;
   background-image:
     linear-gradient(90deg, rgba(5,15,50,0.9) 0%, rgba(5,15,50,0.55) 40%, rgba(5,15,50,0.1) 100%),
-    url("/images/wayline-bus-bg.png"),
+    url("images/wayline-bus-bg.png"),
     url("assets/hero-bus.png") !important;
   background-size: cover, cover, 64% auto !important;
   background-position: right bottom, right bottom, right bottom !important;

@@ -979,7 +979,7 @@ body {
   background-color: var(--wayline-navy) !important;
   background-image:
     linear-gradient(90deg, rgba(5, 15, 50, 0.9) 0%, rgba(5, 15, 50, 0.55) 40%, rgba(5, 15, 50, 0.1) 100%),
-    url("/images/wayline-bus-bg.png"),
+    url("images/wayline-bus-bg.png"),
     url("assets/hero-bus.png") !important;
   background-size: cover !important;
   background-position: right center !important;
@@ -1889,7 +1889,7 @@ a:focus-visible {
     background-image:
       linear-gradient(180deg, rgba(5, 15, 50, 0.84) 0%, rgba(5, 15, 50, 0.28) 48%, rgba(5, 15, 50, 0.84) 100%),
       linear-gradient(90deg, rgba(5, 15, 50, 0.82) 0%, rgba(5, 15, 50, 0.18) 100%),
-      url("/images/wayline-bus-bg.png"),
+      url("images/wayline-bus-bg.png"),
       url("assets/hero-bus.png") !important;
     background-size: cover !important;
     background-position: 75% center !important;

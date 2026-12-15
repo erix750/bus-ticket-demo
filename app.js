@@ -46,7 +46,9 @@
     routes: "routes",
     about: "about",
     contact: "contact",
-    signin: "company",
+    signin: "partners",
+    partners: "partners",
+    company: "company",
     help: "help",
     legal: "legal",
   };
@@ -209,7 +211,6 @@
       .trim()
       .toLowerCase()
       .replace(/^\/+/, "");
-    if (normalized === "company") return "signin";
     return Object.prototype.hasOwnProperty.call(routeViews, normalized)
       ? normalized
       : "home";
@@ -312,11 +313,25 @@
 
   function showPage(route) {
     const viewName = routeViews[route];
+    const enteringPartnerView =
+      route === "partners" &&
+      !pageViews.some(function (view) {
+        return view.dataset.pageView === "partners" && !view.hidden;
+      });
     pageViews.forEach(function (view) {
       const active = view.dataset.pageView === viewName;
       view.hidden = !active;
       view.classList.toggle("is-active", active);
     });
+    if (enteringPartnerView) {
+      const partnerCard = document.querySelector(".partner-auth-card");
+      if (partnerCard) {
+        partnerCard.scrollTop = 0;
+        requestAnimationFrame(function () {
+          partnerCard.scrollTop = 0;
+        });
+      }
+    }
     if (route === "about") {
       aboutPageIndex = 0;
       updateAboutPage();

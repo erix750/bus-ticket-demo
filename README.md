@@ -64,6 +64,18 @@ Apply the SQL migrations in `supabase/migrations/` in timestamp order after inst
 
 Configure Supabase Auth Site URL and Redirect URLs for both local and hosted environments. Enable email confirmation and MFA settings for company accounts as required.
 
+### Company signup confirmation emails
+
+Company signup sends through Supabase Auth (`auth.signUp`); this static site has no Vercel email function or server-side mail credentials. Supabase's default SMTP is for development only: it only sends to project team addresses and is currently limited to two emails per hour. Configure custom SMTP in the Supabase project's Authentication SMTP settings for public signups.
+
+In Supabase Authentication:
+
+1. Enable **Confirm email** for the Email provider.
+2. Configure **Custom SMTP** with the provider's verified sender address, SMTP host, port, username, and password. Keep the SMTP password in Supabase, not in this repository or Vercel.
+3. In **URL Configuration**, set the Site URL to the primary production URL and add redirect URLs for `https://erix750.github.io/bus-ticket-demo/**`, `https://<your-vercel-domain>/**`, `http://localhost:5173/**`, and `http://127.0.0.1:5173/**` for local development. Replace the Vercel placeholder with the project's actual domain.
+4. In **Email Templates > Confirm signup**, keep a confirmation link using `{{ .ConfirmationURL }}`. If constructing a custom link using the redirect target, use `{{ .RedirectTo }}` rather than only `{{ .SiteURL }}`.
+5. Check Supabase Auth logs and the SMTP provider's delivery events after sending a test confirmation.
+
 Key security areas include:
 
 - Company licensing and document review
@@ -108,7 +120,7 @@ USSD booking remains inactive until a shortcode is provisioned and configured.
 
 Deploy the repository root with GitHub Pages or another static host. Because the pages and assets use relative paths, the site can be hosted from a subdirectory.
 
-Set `siteUrl` in `config.js` and configure the matching URL in Supabase Auth redirects.
+Auth email links use the active page's HTTP(S) origin and path, so add the matching hosted domain and path to Supabase Auth's Redirect URLs. `siteUrl` in `config.js` remains the fallback for non-HTTP deployments.
 
 For GitHub Pages, the existing hosted URL is:
 

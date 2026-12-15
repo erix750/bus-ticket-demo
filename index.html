@@ -24,7 +24,8 @@
     <meta name="twitter:title" content="Wayline | Rwanda Bus Tickets and Schedules">
     <meta name="twitter:description" content="Find Rwanda bus trips, check RURA-based fares in RWF, and manage your tickets with Wayline.">
     <link rel="stylesheet" href="style.css?v=wayline-shared-layout-20261212-1">
-    <link rel="stylesheet" href="styles.css?v=wayline-splash-20261212-1">
+    <link rel="stylesheet" href="styles.css?v=wayline-auth-email-20261215-2">
+    <link rel="stylesheet" href="dashboard-restyle.css?v=wayline-company-dashboard-20261215">
 </head>
 <body class="splash-active">
     <div class="wayline-splash" id="waylineSplash" role="dialog" aria-modal="true" aria-labelledby="splashWord">
@@ -93,7 +94,7 @@
                 <a class="nav-link" href="#/routes" data-route="routes">Routes</a>
                 <a class="nav-link" href="#/about" data-route="about">About Us</a>
                 <a class="nav-link" href="#/contact" data-route="contact">Contact</a>
-                <a class="nav-link" href="#/signin" data-route="signin">Sign In</a>
+                <a class="nav-link" href="#/partners" data-route="partners">Sign In</a>
             </nav>
             <button class="header-button header-menu-toggle" id="siteMenuToggle" type="button" aria-label="Menu" title="Menu" aria-controls="siteMenuPanel" aria-expanded="false">
                 <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -117,7 +118,7 @@
                     <a class="nav-link" href="#/routes" data-route="routes">Routes</a>
                     <a class="nav-link" href="#/about" data-route="about">About Us</a>
                     <a class="nav-link" href="#/contact" data-route="contact">Contact</a>
-                    <a class="nav-link" href="#/signin" data-route="signin">Sign In</a>
+                    <a class="nav-link" href="#/partners" data-route="partners">Sign In</a>
                 </nav>
                 <div class="site-controls" role="group" aria-label="Website settings">
                     <button class="header-button icon-button" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
@@ -128,57 +129,6 @@
             </div>
         </div>
     </header>
-
-    <dialog class="partner-dialog" id="partnerLoginScreen" aria-labelledby="partnerLoginTitle">
-        <button class="dialog-close" id="closePartnerLogin" type="button" aria-label="Close company sign in">&times;</button>
-        <div class="partner-dialog-content">
-            <section class="login-copy" aria-labelledby="partnerLoginTitle">
-                <p class="eyebrow">WAYLINE PARTNERS</p>
-                <h1 id="partnerLoginTitle">For bus companies</h1>
-                <p>Sign in or create a company account to add schedules and manage bookings.</p>
-            </section>
-            <form id="partnerLoginForm" class="login-form">
-                <p class="eyebrow">COMPANY ACCOUNT</p>
-                <p class="field-hint" id="companyAccountStepHint">Step 1 of 5: create your account and confirm your email.</p>
-                <h2 id="partnerFormTitle">Company sign in</h2>
-                <p class="login-intro" id="partnerFormIntro">Access your company schedules and bookings.</p>
-                <div class="field">
-                    <label for="partnerEmail">Email address</label>
-                    <input type="email" id="partnerEmail" autocomplete="username" placeholder="you@company.com" required>
-                </div>
-                <div class="field">
-                    <label for="partnerPassword">Password</label>
-                    <input type="password" id="partnerPassword" autocomplete="current-password" placeholder="At least 12 characters with upper/lowercase, number and symbol" required>
-                </div>
-                <button class="button button-primary" id="partnerSubmitButton" type="submit">Sign in</button>
-                <p class="form-message" id="loginMessage" role="status" aria-live="polite"></p>
-                <button class="button button-text" id="forgotPassword" type="button">Forgot your password?</button>
-                <details class="reset-link-help">
-                    <summary>Didn't get the reset link?</summary>
-                    <p>Check your spam or junk folder and make sure you entered the email used for your company account. If it still hasn't arrived, you can send another link.</p>
-                    <button class="button button-text" id="resendPasswordReset" type="button">Send another reset link</button>
-                </details>
-                <button class="button button-text" id="togglePartnerMode" type="button">Create a company account</button>
-                <p class="login-note">Use an email inbox you can access and confirm it before creating a company account.</p>
-            </form>
-            <form id="passwordRecoveryForm" class="login-form" hidden>
-                <p class="eyebrow">ACCOUNT RECOVERY</p>
-                <h2>Choose a new password</h2>
-                <p class="login-intro">Enter a new password for your company account.</p>
-                <div class="field">
-                    <label for="newPartnerPassword">New password</label>
-                    <input type="password" id="newPartnerPassword" autocomplete="new-password" minlength="12" maxlength="128" placeholder="At least 12 characters with upper/lowercase, number and symbol" required>
-                </div>
-                <div class="field">
-                    <label for="confirmPartnerPassword">Confirm new password</label>
-                    <input type="password" id="confirmPartnerPassword" autocomplete="new-password" minlength="12" maxlength="128" placeholder="Enter the password again" required>
-                </div>
-                <button class="button button-primary" id="saveNewPassword" type="submit">Save new password</button>
-                <p class="form-message" id="passwordRecoveryMessage" role="status" aria-live="polite"></p>
-                <button class="button button-text" id="backToSignIn" type="button">Back to sign in</button>
-            </form>
-        </div>
-    </dialog>
 
     <dialog class="partner-dialog company-mfa-dialog" id="companyMfaDialog" aria-labelledby="companyMfaTitle">
         <div class="partner-dialog-content">
@@ -395,7 +345,7 @@
                     </article>
                 </div>
             </section>
-            </section>
+        </section>
         </section>
 
         <section class="page-view" id="busesPage" data-page-view="buses" aria-labelledby="busesTitle" hidden>
@@ -702,6 +652,76 @@
             </div>
         </section>
 
+        <section class="page-view partners-page partner-page" id="partnerLoginScreen" data-page-view="partners" aria-labelledby="partnerLoginTitle" hidden>
+            <div class="partners-page-layout">
+                <section class="partners-hero" aria-labelledby="partnerLoginTitle">
+                    <p class="eyebrow">WAYLINE PARTNERS</p>
+                    <h1 id="partnerLoginTitle">For bus companies</h1>
+                    <p>Sign in or create a company account to add schedules and manage bookings.</p>
+                </section>
+                <section class="partner-auth-card" aria-label="Company account">
+                    <a class="partner-back-link" id="closePartnerLogin" href="#/home"><span aria-hidden="true">←</span> Back</a>
+                    <div class="partner-auth-tabs" role="tablist" aria-label="Company account options">
+                        <button class="partner-auth-tab" id="partnerCreateTab" type="button" role="tab" aria-selected="false" aria-controls="partnerLoginForm">Create account</button>
+                        <button class="partner-auth-tab is-active" id="partnerSignInTab" type="button" role="tab" aria-selected="true" aria-controls="partnerLoginForm">Sign in</button>
+                    </div>
+                    <div class="partner-auth-content">
+                        <div class="partner-signup-progress" id="partnerSignupProgress" hidden>
+                            <div class="partner-progress-segments" aria-hidden="true">
+                                <span class="is-current"></span><span></span><span></span><span></span><span></span>
+                            </div>
+                            <p class="field-hint" id="companyAccountStepHint"><strong>Step 1 of 5</strong><span>: create your account and confirm your email.</span></p>
+                        </div>
+                        <form id="partnerLoginForm" class="login-form">
+                            <p class="eyebrow">COMPANY ACCOUNT</p>
+                            <h2 id="partnerFormTitle">Company sign in</h2>
+                            <p class="login-intro" id="partnerFormIntro">Access your company schedules and bookings.</p>
+                            <div class="field">
+                                <label for="partnerEmail">Email address</label>
+                                <input type="email" id="partnerEmail" autocomplete="username" placeholder="you@company.com" required>
+                            </div>
+                            <div class="field">
+                                <label for="partnerPassword">Password</label>
+                                <input type="password" id="partnerPassword" autocomplete="current-password" placeholder="At least 12 characters with upper/lowercase, number and symbol" required>
+                            </div>
+                            <button class="button button-primary" id="partnerSubmitButton" type="submit">Sign in</button>
+                            <p class="form-message" id="loginMessage" role="status" aria-live="polite"></p>
+                            <div class="partner-account-links">
+                                <button class="button button-text" id="forgotPassword" type="button">Forgot your password?</button>
+                                <details class="reset-link-help">
+                                    <summary>Didn't get the reset link?</summary>
+                                    <p>Check your spam or junk folder and make sure you entered the email used for your company account. If it still hasn't arrived, you can send another link.</p>
+                                    <button class="button button-text" id="resendPasswordReset" type="button">Send another reset link</button>
+                                </details>
+                                <button class="button button-text" id="togglePartnerMode" type="button" hidden>Already have an account? Sign in</button>
+                                <button class="button button-text" id="resendSignupConfirmation" type="button" hidden>Resend confirmation email</button>
+                            </div>
+                            <div class="login-note">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+                                <p>Use an email inbox you can access and confirm it before creating a company account.</p>
+                            </div>
+                        </form>
+                        <form id="passwordRecoveryForm" class="login-form" hidden>
+                            <p class="eyebrow">ACCOUNT RECOVERY</p>
+                            <h2>Choose a new password</h2>
+                            <p class="login-intro">Enter a new password for your company account.</p>
+                            <div class="field">
+                                <label for="newPartnerPassword">New password</label>
+                                <input type="password" id="newPartnerPassword" autocomplete="new-password" minlength="12" maxlength="128" placeholder="At least 12 characters with upper/lowercase, number and symbol" required>
+                            </div>
+                            <div class="field">
+                                <label for="confirmPartnerPassword">Confirm new password</label>
+                                <input type="password" id="confirmPartnerPassword" autocomplete="new-password" minlength="12" maxlength="128" placeholder="Enter the password again" required>
+                            </div>
+                            <button class="button button-primary" id="saveNewPassword" type="submit">Save new password</button>
+                            <p class="form-message" id="passwordRecoveryMessage" role="status" aria-live="polite"></p>
+                            <button class="button button-text" id="backToSignIn" type="button">Back to sign in</button>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </section>
+
         <section class="page-view company-page" id="companyPage" data-page-view="company" aria-label="Bus company portal" hidden>
         <section class="company-portal-entry" id="companyPortalEntry" aria-labelledby="companyPortalTitle">
             <p class="eyebrow">WAYLINE PARTNERS</p>
@@ -891,99 +911,249 @@
         </section>
         <section class="company-dashboard" id="managementPanel" hidden aria-label="Company dashboard">
             <aside class="dashboard-sidebar">
-                <a class="dashboard-brand" href="#dashboardOverview">
-                    <img src="icons/wayline-192.png" alt="" aria-hidden="true">
-                    <span>WAYLINE <small>COMPANY</small></span>
+                <a class="dashboard-brand" href="#dashboardOverview" data-dashboard-view="dashboard">
+                    <svg class="dashboard-logo-mark" viewBox="0 0 48 36" aria-hidden="true">
+                        <path d="M3 5h8l6 18 7-12 7 12 8-18h7L34 32h-8l-2-4-2 4h-8L3 5Z" fill="currentColor"/>
+                        <path d="m34 5 10 0-5 7" fill="none" stroke="#FFC20E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="dashboard-brand-name">WAYLINE</span>
+                    <small>Company Portal</small>
                 </a>
                 <nav class="dashboard-nav" aria-label="Company dashboard">
-                    <a class="is-active" href="#dashboardOverview">Dashboard</a>
-                    <a href="#dashboardSchedules">Schedule management</a>
-                    <a href="#dashboardBookings">Bookings</a>
-                    <a id="companyEbmNavItem" href="#dashboardEbm" hidden>RRA / EBM</a>
+                    <a class="is-active" href="#dashboardOverview" data-dashboard-view="dashboard">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="11" width="7" height="10" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/></svg>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#dashboardSchedules" data-dashboard-view="my-buses">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM6 6V4m12 2V4M3 10h18"/><circle cx="8" cy="14" r="1"/><circle cx="12" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg>
+                        <span>My Buses</span>
+                    </a>
+                    <a href="#dashboardSchedules" data-dashboard-view="routes">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 16l4-5 3 2 5-7"/><path d="M16 6h3v3"/></svg>
+                        <span>Routes &amp; Schedules</span>
+                    </a>
+                    <a href="#dashboardBookings" data-dashboard-view="bookings">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 0 0 4v2a2 2 0 0 0 0 4v2h16v-2a2 2 0 0 1 0-4v-2a2 2 0 0 1 0-4V5H4zM12 8v1m0 3v1m0 3v1"/></svg>
+                        <span>Bookings</span>
+                    </a>
+                    <a href="#dashboardAnalytics" data-dashboard-view="analytics">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-7"/></svg>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="#companyProfilePanel" data-dashboard-view="profile">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0M3 4h18v16H3z"/></svg>
+                        <span>Company Profile</span>
+                    </a>
+                    <button class="dashboard-nav-placeholder" type="button" data-dashboard-view="settings">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg>
+                        <span>Settings</span>
+                    </button>
+                    <a id="companyEbmNavItem" href="#dashboardEbm" data-dashboard-view="ebm" hidden>RRA / EBM</a>
+                    <span class="dashboard-nav-divider" aria-hidden="true"></span>
+                    <button class="dashboard-signout-link" id="partnerLogout" type="button" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
+                        <span>Sign Out</span>
+                    </button>
                 </nav>
-                <div class="dashboard-sidebar-account">
-                    <span class="eyebrow">SIGNED IN AS</span>
-                    <strong id="dashboardCompanyName"></strong>
+                <div class="dashboard-sidebar-promo">
+                    <p>Together for a<br><strong>better journey</strong></p>
                 </div>
             </aside>
             <div class="dashboard-main">
                 <header class="dashboard-topbar">
-                    <div>
-                        <p class="eyebrow">WAYLINE PARTNERS</p>
-                        <h2>Company dashboard</h2>
+                    <button class="dashboard-menu-button" id="dashboardMenuToggle" type="button" aria-label="Toggle dashboard menu" aria-controls="managementPanel" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <span class="dashboard-topbar-divider" aria-hidden="true"></span>
+                    <div class="dashboard-topbar-title">
+                        <h1>Dashboard</h1>
+                        <p>Welcome to your Wayline Company Portal</p>
                     </div>
-                    <button class="header-button" id="partnerLogout" type="button" hidden>Sign out</button>
+                    <div class="dashboard-top-actions">
+                        <span class="dashboard-bell" aria-label="3 notifications">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg>
+                            <b>3</b>
+                        </span>
+                        <span class="dashboard-topbar-divider" aria-hidden="true"></span>
+                        <span class="dashboard-profile-avatar" aria-hidden="true">
+                            <svg viewBox="0 0 48 36"><path d="M3 5h8l6 18 7-12 7 12 8-18h7L34 32h-8l-2-4-2 4h-8L3 5Z" fill="currentColor"/><path d="m34 5 10 0-5 7" fill="none" stroke="#FFC20E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="dashboard-profile-name" id="dashboardCompanyName">Wayline Transport Co.</span>
+                        <svg class="dashboard-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+                    </div>
                 </header>
-                <section class="dashboard-overview" id="dashboardOverview" aria-labelledby="dashboardWelcome">
-                    <p class="license-expiry-warning" id="licenseExpiryWarning" role="status" hidden></p>
-                    <div class="dashboard-welcome">
-                        <h3 id="dashboardWelcome">Welcome back</h3>
-                        <p>Manage your schedules and keep track of seat availability and bookings.</p>
-                    </div>
-                    <div class="dashboard-stat-grid">
-                        <article class="dashboard-stat-card">
-                            <span>Total schedules</span>
-                            <strong id="dashboardScheduleCount">0</strong>
-                            <small>Upcoming bus schedules</small>
-                        </article>
-                        <article class="dashboard-stat-card">
-                            <span>Active schedules</span>
-                            <strong id="dashboardActiveCount">0</strong>
-                            <small>Visible to passengers</small>
-                        </article>
-                        <article class="dashboard-stat-card">
-                            <span>Bookings</span>
-                            <strong id="dashboardBookingCount">0</strong>
-                            <small>Saved booking records</small>
-                        </article>
-                        <article class="dashboard-stat-card">
-                            <span>Seats available</span>
-                            <strong id="dashboardSeatCount">0</strong>
-                            <small>Across active schedules</small>
-                        </article>
-                    </div>
-                    <div class="dashboard-quick-actions">
-                        <h3>Quick actions</h3>
-                        <div>
-                            <a href="#busForm">Add a schedule</a>
-                            <a href="#dashboardSchedules">Manage schedules</a>
-                            <a href="#dashboardBookings">View bookings</a>
+                <div class="dashboard-content">
+                    <section class="dashboard-view dashboard-overview-view" data-dashboard-view-panel="dashboard">
+                    <section class="dashboard-overview" id="dashboardOverview" aria-labelledby="dashboardWelcome">
+                        <p class="license-expiry-warning" id="licenseExpiryWarning" role="status" hidden></p>
+                        <div class="dashboard-welcome">
+                            <h2 class="dashboard-welcome-title" aria-hidden="true"><span>Manage Your Fleet,</span><strong>Grow Your Business</strong></h2>
+                            <h2 class="dashboard-sr-only" id="dashboardWelcome">Welcome back</h2>
+                            <p>Track bookings, manage routes and keep your operations efficient.</p>
                         </div>
-                    </div>
-                </section>
-                <section class="dashboard-panel company-profile-panel" aria-labelledby="companyProfileTitle">
-                    <div class="dashboard-section-heading">
-                        <div>
-                            <p class="eyebrow">COMPANY PROFILE</p>
-                            <h3 id="companyProfileTitle">Edit profile picture</h3>
+                        <div class="dashboard-stat-grid">
+                            <article class="dashboard-stat-card">
+                                <span>Total Schedules</span>
+                                <strong id="dashboardScheduleCount">0</strong>
+                                <small>Upcoming bus schedules</small>
+                                <svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v11H3zM6 18v2m12-2v2M5 7l2-4h10l2 4M7 11h2m6 0h2M6 15h1m10 0h1"/></svg>
+                            </article>
+                            <article class="dashboard-stat-card">
+                                <span>Active Schedules</span>
+                                <strong id="dashboardActiveCount">0</strong>
+                                <small>Visible to passengers</small>
+                                <svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-7"/></svg>
+                            </article>
+                            <article class="dashboard-stat-card">
+                                <span>Total Bookings</span>
+                                <strong id="dashboardBookingCount">0</strong>
+                                <small>Saved booking records</small>
+                                <svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 0 0 4v2a2 2 0 0 0 0 4v2h16v-2a2 2 0 0 1 0-4v-2a2 2 0 0 1 0-4V5H4zM12 8v1m0 3v1m0 3v1"/></svg>
+                            </article>
+                            <article class="dashboard-stat-card">
+                                <span>Seats Available</span>
+                                <strong id="dashboardSeatCount">0</strong>
+                                <small>Across active schedules</small>
+                                <svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                            </article>
                         </div>
-                    </div>
-                    <p class="section-note">Choose the picture passengers will see with your company name and bus trips.</p>
-                    <form id="companyProfileForm" class="company-profile-form">
-                        <div class="company-profile-preview">
-                            <img id="companyProfilePicture" alt="Current company profile picture" hidden>
-                            <span id="companyProfilePicturePlaceholder">No picture yet</span>
+                        <div class="dashboard-data-grid">
+                            <section class="dashboard-summary-card dashboard-analytics-card" id="dashboardAnalytics" aria-labelledby="dashboardAnalyticsTitle">
+                                <header class="dashboard-card-header">
+                                    <h2 id="dashboardAnalyticsTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-7"/></svg>Booking &amp; Revenue Analytics</h2>
+                                    <span class="dashboard-header-pill">Last 30 Days <span aria-hidden="true">⌄</span></span>
+                                </header>
+                                <div class="dashboard-chart-body">
+                                    <div class="dashboard-chart-legend"><span><i></i>Bookings</span><span><i></i>Revenue (RWF)</span></div>
+                                    <svg class="dashboard-chart" viewBox="0 0 620 180" role="img" aria-label="Illustrative bookings and revenue trend for the last 30 days">
+                                        <g class="chart-grid-lines"><path d="M42 20H610M42 55H610M42 90H610M42 125H610M42 160H610"/></g>
+                                        <g class="chart-y-labels"><text x="0" y="23">1,000</text><text x="12" y="58">750</text><text x="12" y="93">500</text><text x="12" y="128">250</text><text x="22" y="163">0</text></g>
+                                        <path class="chart-area-bookings" d="M45 134 C85 128 90 105 130 111 S185 92 218 100 S269 78 305 88 S355 61 392 72 S438 50 476 63 S537 38 606 42 V160H45Z"/>
+                                        <path class="chart-area-revenue" d="M45 148 C95 138 102 125 142 132 S196 113 231 124 S276 99 316 111 S366 87 401 98 S448 78 486 90 S546 69 606 74 V160H45Z"/>
+                                        <path class="chart-line-bookings" d="M45 134 C85 128 90 105 130 111 S185 92 218 100 S269 78 305 88 S355 61 392 72 S438 50 476 63 S537 38 606 42"/>
+                                        <path class="chart-line-revenue" d="M45 148 C95 138 102 125 142 132 S196 113 231 124 S276 99 316 111 S366 87 401 98 S448 78 486 90 S546 69 606 74"/>
+                                        <g class="chart-x-labels"><text x="42" y="178">Nov 22</text><text x="125" y="178">Nov 25</text><text x="210" y="178">Nov 28</text><text x="295" y="178">Dec 01</text><text x="380" y="178">Dec 04</text><text x="465" y="178">Dec 07</text><text x="560" y="178">Dec 09</text></g>
+                                    </svg>
+                                </div>
+                            </section>
+                            <section class="dashboard-summary-card dashboard-fleet-overview" aria-labelledby="dashboardFleetTitle">
+                                <header class="dashboard-card-header">
+                                    <h2 id="dashboardFleetTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v11H3zM6 18v2m12-2v2M5 7l2-4h10l2 4M7 11h2m6 0h2"/></svg>Fleet Overview</h2>
+                                    <a class="dashboard-header-pill" href="#dashboardSchedules" data-dashboard-view="my-buses">View All <span aria-hidden="true">→</span></a>
+                                </header>
+                                <div class="dashboard-summary-copy">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v11H3zM6 18v2m12-2v2M5 7l2-4h10l2 4"/></svg>
+                                    <p>Manage your buses, schedules, and availability.</p>
+                                    <a href="#dashboardSchedules" data-dashboard-view="my-buses">Open My Buses <span aria-hidden="true">→</span></a>
+                                </div>
+                            </section>
+                            <section class="dashboard-summary-card dashboard-recent-bookings" aria-labelledby="dashboardRecentTitle">
+                                <header class="dashboard-card-header">
+                                    <h2 id="dashboardRecentTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 0 0 4v2a2 2 0 0 0 0 4v2h16v-2a2 2 0 0 1 0-4v-2a2 2 0 0 1 0-4V5H4zM12 8v1m0 3v1m0 3v1"/></svg>Recent Bookings</h2>
+                                    <a class="dashboard-header-pill" href="#dashboardBookings" data-dashboard-view="bookings">View All <span aria-hidden="true">→</span></a>
+                                </header>
+                                <div class="dashboard-summary-copy">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 0 0 4v2a2 2 0 0 0 0 4v2h16v-2a2 2 0 0 1 0-4v-2a2 2 0 0 1 0-4V5H4z"/></svg>
+                                    <p>Review passenger bookings and their current status.</p>
+                                    <a href="#dashboardBookings" data-dashboard-view="bookings">Open Bookings <span aria-hidden="true">→</span></a>
+                                </div>
+                            </section>
+                            <section class="dashboard-summary-card dashboard-quick-actions" aria-labelledby="dashboardQuickActionsTitle">
+                                <header class="dashboard-card-header">
+                                    <h2 id="dashboardQuickActionsTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg>Quick Actions</h2>
+                                </header>
+                                <div class="dashboard-action-tiles">
+                                    <a href="#busForm" data-dashboard-view="routes">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v11H3zM6 18v2m12-2v2M5 7l2-4h10l2 4M7 11h2m6 0h2"/></svg>
+                                        <strong>Add Bus</strong><small>Register a new bus</small>
+                                    </a>
+                                    <a href="#dashboardSchedules" data-dashboard-view="routes">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-7"/></svg>
+                                        <strong>Add Route</strong><small>Create a new route</small>
+                                    </a>
+                                    <a href="#dashboardBookings" data-dashboard-view="analytics">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-7"/></svg>
+                                        <strong>View Reports</strong><small>Check analytics</small>
+                                    </a>
+                                </div>
+                            </section>
                         </div>
-                        <div class="field company-profile-upload">
-                            <label for="companyProfilePictureFile">Choose a company picture</label>
-                            <input type="file" id="companyProfilePictureFile" name="companyProfilePictureFile" accept="image/png,image/jpeg,image/webp">
-                            <p class="field-hint">PNG, JPG, or WebP, up to 10 MB. The image is resized for display.</p>
-                        </div>
-                        <div class="company-profile-actions">
-                            <button class="button button-primary" id="saveCompanyProfilePicture" type="submit">Save profile picture</button>
-                            <p id="companyProfileMessage" class="form-message" role="status" aria-live="polite"></p>
-                        </div>
-                    </form>
-                </section>
-                <section class="dashboard-panel" id="dashboardSchedules" aria-labelledby="dashboardSchedulesTitle">
+                    </section>
+                    </section>
+                    <section class="dashboard-view dashboard-buses-view" data-dashboard-view-panel="my-buses" hidden>
+                        <section class="dashboard-summary-card dashboard-table-card" aria-labelledby="dashboardBusesViewTitle">
+                            <header class="dashboard-card-header">
+                                <h2 id="dashboardBusesViewTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v11H3zM6 18v2m12-2v2M5 7l2-4h10l2 4M7 11h2m6 0h2"/></svg>My Buses</h2>
+                                <a class="dashboard-header-pill" href="#dashboardSchedules" data-dashboard-view="routes">Add schedule <span aria-hidden="true">+</span></a>
+                            </header>
+                            <div class="dashboard-list-body dashboard-bus-view-body">
+                                <div class="dashboard-filters dashboard-summary-filters" aria-label="Filter schedules">
+                                    <label class="field"><span>Search schedules</span><input id="scheduleSearch" type="search" placeholder="Bus, company, route"></label>
+                                    <label class="field">
+                                        <span>Schedule status</span>
+                                        <select id="scheduleStatusFilter">
+                                            <option value="all">All schedules</option><option value="upcoming">Upcoming</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option><option value="hidden">Hidden from passengers</option><option value="full">Full</option>
+                                        </select>
+                                    </label>
+                                </div>
+                                <div class="dashboard-table-header" aria-hidden="true"><span>Bus and company</span><span>Route and schedule</span><span>Availability</span><span>Actions</span></div>
+                                <div id="busList" class="record-list dashboard-fleet-list dashboard-table-list" aria-live="polite"></div>
+                            </div>
+                        </section>
+                    </section>
+                    <section class="dashboard-view dashboard-profile-view" data-dashboard-view-panel="profile" hidden>
+                        <section class="dashboard-panel company-profile-panel" id="companyProfilePanel" aria-labelledby="companyProfileTitle">
+                            <header class="dashboard-panel-header">
+                                <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0M3 4h18v16H3z"/></svg>Company Profile</h2>
+                            </header>
+                            <div class="dashboard-panel-body">
+                                <div class="dashboard-section-heading">
+                                    <div>
+                                        <p class="eyebrow">COMPANY PROFILE</p>
+                                        <h3 id="companyProfileTitle">Edit profile picture</h3>
+                                    </div>
+                                </div>
+                                <p class="section-note">Choose the picture passengers will see with your company name and bus trips.</p>
+                                <form id="companyProfileForm" class="company-profile-form">
+                                    <div class="field company-profile-upload field-wide">
+                                        <label class="company-profile-drop-area" for="companyProfilePictureFile">
+                                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5"/></svg>
+                                            <span>Choose a company picture</span>
+                                            <small id="companyProfilePictureFileName">No picture yet</small>
+                                            <div class="company-profile-preview">
+                                                <img id="companyProfilePicture" alt="Current company profile picture" hidden>
+                                                <span id="companyProfilePicturePlaceholder">No picture yet</span>
+                                                <img id="companyProfilePictureSelectionPreview" alt="Selected company picture preview" hidden>
+                                            </div>
+                                            <input type="file" id="companyProfilePictureFile" name="companyProfilePictureFile" accept="image/png,image/jpeg,image/webp">
+                                        </label>
+                                        <p class="field-hint">PNG, JPG, or WebP, up to 10 MB. The image is resized for display.</p>
+                                    </div>
+                                    <div class="company-profile-actions field-wide">
+                                        <button class="button button-primary" id="saveCompanyProfilePicture" type="submit">Save profile picture</button>
+                                        <p id="companyProfileMessage" class="form-message" role="status" aria-live="polite"></p>
+                                    </div>
+                                </form>
+                            </div>
+                        </section>
+                    </section>
+                    <section class="dashboard-view dashboard-routes-view" data-dashboard-view-panel="routes" hidden>
+                    <section class="dashboard-panel" id="dashboardSchedules" aria-labelledby="dashboardSchedulesTitle">
+                        <header class="dashboard-panel-header">
+                            <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 16l4-5 3 2 5-7"/><path d="M16 6h3v3"/></svg>Schedules and Fares</h2>
+                            <span id="busCount" class="dashboard-card-count">0 schedules</span>
+                        </header>
+                        <div class="dashboard-panel-body">
                     <div class="dashboard-section-heading">
                         <div>
                             <p class="eyebrow">SCHEDULES AND FARES</p>
                             <h3 id="dashboardSchedulesTitle">Manage your bus schedules</h3>
                         </div>
-                        <span id="busCount" class="muted-label">0 schedules</span>
                     </div>
-                    <p class="section-note">Add or edit routes, departure times, and seat capacity. Fares are calculated from the route distance and selected RURA fare area. Seat changes preserve reserved seats. Trip cancellation cancels all existing reservations and releases their seats; contact passengers directly about the cancelled service or refunds.</p>
+                    <div class="dashboard-info-box">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+                        <p class="section-note">Add or edit routes, departure times, and seat capacity. Fares are calculated from the route distance and selected RURA fare area. Seat changes preserve reserved seats. Trip cancellation cancels all existing reservations and releases their seats; contact passengers directly about the cancelled service or refunds.</p>
+                    </div>
                 <form id="busForm" class="form-grid">
                     <div class="field">
                         <label for="company">Bus company</label>
@@ -1073,56 +1243,66 @@
                     </div>
                 </form>
                 <p id="busMessage" class="form-message" role="status" aria-live="polite"></p>
-                <div class="inventory-heading">
-                    <h4>Current schedules</h4>
-                </div>
-                <div class="dashboard-filters" aria-label="Filter schedules">
-                    <label class="field">
-                        <span>Search schedules</span>
-                        <input id="scheduleSearch" type="search" placeholder="Bus, company, route">
-                    </label>
-                    <label class="field">
-                        <span>Schedule status</span>
-                        <select id="scheduleStatusFilter">
-                            <option value="all">All schedules</option>
-                            <option value="upcoming">Upcoming</option>
-                            <option value="completed">Completed</option>
-                            <option value="cancelled">Cancelled</option>
-                            <option value="hidden">Hidden from passengers</option>
-                            <option value="full">Full</option>
-                        </select>
-                    </label>
-                </div>
-                <div id="busList" class="record-list"></div>
-                </section>
-                <section class="dashboard-panel" id="dashboardBookings" aria-labelledby="dashboardBookingsTitle">
+                        </div>
+                    </section>
+                    </section>
+                    <section class="dashboard-view dashboard-bookings-view" data-dashboard-view-panel="bookings" hidden>
+                    <section class="dashboard-panel" id="dashboardBookings" aria-labelledby="dashboardBookingsTitle">
+                        <header class="dashboard-panel-header">
+                            <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 0 0 4v2a2 2 0 0 0 0 4v2h16v-2a2 2 0 0 1 0-4v-2a2 2 0 0 1 0-4V5H4zM12 8v1m0 3v1m0 3v1"/></svg>Bookings</h2>
+                            <span id="companyBookingCount" class="dashboard-card-count">0</span>
+                        </header>
+                        <div class="dashboard-panel-body">
                     <div class="dashboard-section-heading">
                         <div>
                             <p class="eyebrow">PASSENGER ACTIVITY</p>
                             <h3 id="dashboardBookingsTitle">Bookings for your schedules</h3>
                         </div>
-                        <span id="companyBookingCount" class="count-badge">0</span>
                     </div>
                     <p class="field-hint">Bookings show their unpaid, expired, or cancelled status. Wayline does not process payments yet.</p>
-                    <div class="dashboard-filters" aria-label="Filter bookings">
-                        <label class="field">
-                            <span>Search bookings</span>
-                            <input id="bookingSearch" type="search" placeholder="Passenger, reference, route">
-                        </label>
+                    <div class="dashboard-filters dashboard-summary-filters" aria-label="Filter bookings">
+                        <label class="field"><span>Search bookings</span><input id="bookingSearch" type="search" placeholder="Passenger, reference, route"></label>
                         <label class="field">
                             <span>Trip status</span>
                             <select id="bookingStatusFilter">
-                                <option value="all">All trips</option>
-                                <option value="upcoming">Upcoming</option>
-                                <option value="completed">Completed</option>
-                                <option value="expired">Expired reservations</option>
-                                <option value="cancelled">Cancelled</option>
+                                <option value="all">All trips</option><option value="upcoming">Upcoming</option><option value="completed">Completed</option><option value="expired">Expired reservations</option><option value="cancelled">Cancelled</option>
                             </select>
                         </label>
                     </div>
-                    <div id="companyBookingList" class="booking-status-groups"></div>
-                </section>
-                <section class="dashboard-panel" id="dashboardEbm" aria-labelledby="dashboardEbmTitle" hidden>
+                    <div id="companyBookingList" class="booking-status-groups dashboard-booking-list dashboard-booking-table" aria-live="polite"></div>
+                        </div>
+                    </section>
+                    </section>
+                    <section class="dashboard-view dashboard-analytics-view" data-dashboard-view-panel="analytics" hidden>
+                        <section class="dashboard-summary-card dashboard-analytics-page-card" aria-labelledby="dashboardAnalyticsPageTitle">
+                            <header class="dashboard-card-header">
+                                <h2 id="dashboardAnalyticsPageTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-7"/></svg>Booking &amp; Revenue Analytics</h2>
+                                <span class="dashboard-header-pill">Last 30 Days</span>
+                            </header>
+                            <div class="dashboard-chart-body">
+                                <div class="dashboard-chart-legend"><span><i></i>Bookings</span><span><i></i>Revenue (RWF)</span></div>
+                                <svg class="dashboard-chart" viewBox="0 0 620 180" role="img" aria-label="Illustrative bookings and revenue trend for the last 30 days">
+                                    <g class="chart-grid-lines"><path d="M42 20H610M42 55H610M42 90H610M42 125H610M42 160H610"/></g>
+                                    <g class="chart-y-labels"><text x="0" y="23">1,000</text><text x="12" y="58">750</text><text x="12" y="93">500</text><text x="12" y="128">250</text><text x="22" y="163">0</text></g>
+                                    <path class="chart-area-bookings" d="M45 134 C85 128 90 105 130 111 S185 92 218 100 S269 78 305 88 S355 61 392 72 S438 50 476 63 S537 38 606 42 V160H45Z"/>
+                                    <path class="chart-area-revenue" d="M45 148 C95 138 102 125 142 132 S196 113 231 124 S276 99 316 111 S366 87 401 98 S448 78 486 90 S546 69 606 74 V160H45Z"/>
+                                    <path class="chart-line-bookings" d="M45 134 C85 128 90 105 130 111 S185 92 218 100 S269 78 305 88 S355 61 392 72 S438 50 476 63 S537 38 606 42"/>
+                                    <path class="chart-line-revenue" d="M45 148 C95 138 102 125 142 132 S196 113 231 124 S276 99 316 111 S366 87 401 98 S448 78 486 90 S546 69 606 74"/>
+                                    <g class="chart-x-labels"><text x="42" y="178">Nov 22</text><text x="125" y="178">Nov 25</text><text x="210" y="178">Nov 28</text><text x="295" y="178">Dec 01</text><text x="380" y="178">Dec 04</text><text x="465" y="178">Dec 07</text><text x="560" y="178">Dec 09</text></g>
+                                </svg>
+                            </div>
+                        </section>
+                    </section>
+                    <section class="dashboard-view dashboard-settings-view" data-dashboard-view-panel="settings" hidden>
+                        <section class="dashboard-panel" aria-labelledby="dashboardSettingsTitle">
+                            <header class="dashboard-panel-header"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg><span id="dashboardSettingsTitle">Settings</span></h2></header>
+                            <div class="dashboard-panel-body"><p>Settings are not currently available.</p></div>
+                        </section>
+                    </section>
+                    <section class="dashboard-view dashboard-ebm-view" data-dashboard-view-panel="ebm" hidden>
+                    <section class="dashboard-panel" id="dashboardEbm" aria-labelledby="dashboardEbmTitle" hidden>
+                        <header class="dashboard-panel-header"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8m-8 4h5"/></svg>RRA / EBM information</h2></header>
+                        <div class="dashboard-panel-body">
                     <div class="dashboard-section-heading">
                         <div>
                             <p class="eyebrow">COMPANY TAX PROFILE</p>
@@ -1186,7 +1366,10 @@
                         </div>
                         <p id="companyEbmChangeMessage" class="form-message field-wide" role="status" aria-live="polite"></p>
                     </form>
-                </section>
+                        </div>
+                    </section>
+                    </section>
+                </div>
             </div>
         </section>
         </section>
@@ -1342,13 +1525,13 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0" integrity="sha384-gnyZit14c5lnGcarmA166QQjjJXpucw25ogZXuwH3HxxY904zHkBqmxVpelsPorb" crossorigin="anonymous"></script>
     <script src="config.js?v=password-recovery-redirect-20261029-1"></script>
-    <script src="database.js?v=company-auth-hardening-20261119"></script>
+    <script src="database.js?v=wayline-auth-email-20261215-1"></script>
     <script src="booking-status.js?v=wayline-hold-expiration-20261119"></script>
     <script src="route-utils.js?v=wayline-rwanda-corridors-20261110"></script>
     <script src="booking-utils.js?v=wayline-unit-test-utils-20261121"></script>
     <script src="company-application-utils.js?v=wayline-licensing-20261126"></script>
-    <script src="script.js?v=wayline-hash-router-20261212-1"></script>
-    <script src="app.js?v=wayline-splash-20261212-1"></script>
+    <script src="script.js?v=wayline-auth-email-20261215-2"></script>
+    <script src="app.js?v=wayline-partners-20261215-4"></script>
     <script src="site-menu.js?v=wayline-hash-menu-20261212-1"></script>
     <script src="pwa.js?v=wayline-home-search-20261119"></script>
     <script src="footer.js?v=wayline-home-search-20261119"></script>

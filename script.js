@@ -79,7 +79,6 @@ const busList = document.getElementById("busList");
 const companyFilter = document.getElementById("companyFilter");
 const passengerPhoneInput = document.getElementById("passengerPhone");
 const managementPanel = document.getElementById("managementPanel");
-const partnerLoginScreen = document.getElementById("partnerLoginScreen");
 const companyPortalEntry = document.getElementById("companyPortalEntry");
 const companyApplicationPanel = document.getElementById(
   "companyApplicationPanel",
@@ -315,7 +314,7 @@ function showPasswordRecoveryForm() {
   document.getElementById("partnerLoginForm").hidden = true;
   passwordRecoveryForm.hidden = false;
   document.getElementById("passwordRecoveryMessage").textContent = "";
-  if (!partnerLoginScreen.open) partnerLoginScreen.showModal();
+  navigateToPage("partners");
   document.getElementById("newPartnerPassword").focus();
 }
 
@@ -353,7 +352,6 @@ function setPartnerPreview(active) {
     : "Welcome back";
   if (signedIn) {
     navigateToPage("company");
-    if (partnerLoginScreen.open) partnerLoginScreen.close();
   }
 }
 
@@ -718,8 +716,63 @@ function setCompanyProfilePicture(logo) {
   else image.removeAttribute("src");
 }
 
+const companyProfilePictureFileInput = document.getElementById(
+  "companyProfilePictureFile",
+);
+const companyProfilePictureFileName = document.getElementById(
+  "companyProfilePictureFileName",
+);
+const companyProfilePictureSelectionPreview = document.getElementById(
+  "companyProfilePictureSelectionPreview",
+);
+if (
+  companyProfilePictureFileInput &&
+  companyProfilePictureFileName &&
+  companyProfilePictureSelectionPreview
+) {
+  companyProfilePictureFileInput.addEventListener("change", function () {
+    const file = companyProfilePictureFileInput.files[0];
+    companyProfilePictureFileName.textContent = file
+      ? file.name
+      : "No picture yet";
+    companyProfilePictureSelectionPreview.hidden = true;
+    companyProfilePictureSelectionPreview.removeAttribute("src");
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.addEventListener("load", function () {
+      if (typeof reader.result !== "string") {
+        companyProfilePictureFileName.textContent =
+          "Picture preview unavailable.";
+        return;
+      }
+      companyProfilePictureSelectionPreview.src = reader.result;
+      companyProfilePictureSelectionPreview.hidden = false;
+    });
+    reader.addEventListener("error", function () {
+      companyProfilePictureFileName.textContent =
+        "Could not preview selected picture.";
+    });
+    reader.readAsDataURL(file);
+  });
+}
+
 function setPartnerFormMode(signUp) {
   isPartnerSignUp = signUp;
+  document.getElementById("partnerCreateTab").classList.toggle("is-active", signUp);
+  document.getElementById("partnerCreateTab").setAttribute(
+    "aria-selected",
+    String(signUp),
+  );
+  document.getElementById("partnerSignInTab").classList.toggle("is-active", !signUp);
+  document.getElementById("partnerSignInTab").setAttribute(
+    "aria-selected",
+    String(!signUp),
+  );
+  document.getElementById("partnerSignupProgress").hidden = !signUp;
+  document.querySelector("#partnerLoginForm > .eyebrow").hidden = signUp;
+  document.getElementById("forgotPassword").hidden = signUp;
+  document.querySelector(".reset-link-help").hidden = signUp;
   document.getElementById("partnerFormTitle").textContent = signUp
     ? "Step 1: create your company account"
     : "Company sign in";
@@ -732,6 +785,8 @@ function setPartnerFormMode(signUp) {
   document.getElementById("togglePartnerMode").textContent = signUp
     ? "Already have an account? Sign in"
     : "Create a company account";
+  document.getElementById("togglePartnerMode").hidden = !signUp;
+  document.getElementById("resendSignupConfirmation").hidden = !signUp;
   document.getElementById("partnerPassword").autocomplete = signUp
     ? "new-password"
     : "current-password";
@@ -743,6 +798,51 @@ function setPartnerFormMode(signUp) {
 }
 
 const partnerEmailInput = document.getElementById("partnerEmail");
+const resendSignupConfirmationButton = document.getElementById(
+  "resendSignupConfirmation",
+);
+let signupResendCooldownUntil = 0;
+let signupResendCooldownTimer = null;
+
+function formatPartnerAuthFailure(action, error) {
+  const details = [];
+  if (error && error.status) details.push("HTTP " + error.status);
+  if (error && error.code) details.push("code " + error.code);
+  const status = details.length ? " (" + details.join(", ") + ")" : "";
+  const message =
+    error && error.message ? error.message : "Unknown Supabase Auth error.";
+  return "Supabase Auth could not " + action + status + ": " + message;
+}
+
+function updateSignupResendCooldown() {
+  const remaining = Math.ceil((signupResendCooldownUntil - Date.now()) / 1000);
+  if (remaining > 0) {
+    resendSignupConfirmationButton.disabled = true;
+    resendSignupConfirmationButton.textContent =
+      "Resend confirmation email (" + remaining + "s)";
+    return;
+  }
+  if (signupResendCooldownTimer !== null) {
+    window.clearInterval(signupResendCooldownTimer);
+    signupResendCooldownTimer = null;
+  }
+  signupResendCooldownUntil = 0;
+  resendSignupConfirmationButton.disabled = false;
+  resendSignupConfirmationButton.textContent = "Resend confirmation email";
+}
+
+function startSignupResendCooldown() {
+  if (signupResendCooldownTimer !== null) {
+    window.clearInterval(signupResendCooldownTimer);
+  }
+  signupResendCooldownUntil = Date.now() + 60000;
+  updateSignupResendCooldown();
+  signupResendCooldownTimer = window.setInterval(
+    updateSignupResendCooldown,
+    1000,
+  );
+}
+
 partnerEmailInput.addEventListener("input", function () {
   this.setCustomValidity("");
 });
@@ -756,6 +856,31 @@ partnerEmailInput.addEventListener("invalid", function () {
       ? "Enter an email address you can access."
       : "This email address is not available. Enter a valid address you can access.",
   );
+});
+
+resendSignupConfirmationButton.addEventListener("click", async function () {
+  const email = partnerEmailInput.value.trim();
+  loginMessage.textContent = "";
+  if (!window.WaylineDatabase.isValidEmail(email)) {
+      loginMessage.textContent = "Enter a valid email address first.";
+      partnerEmailInput.focus();
+      return;
+  }
+
+  resendSignupConfirmationButton.disabled = true;
+  resendSignupConfirmationButton.textContent = "Sending...";
+  try {
+      await window.WaylineDatabase.resendSignupConfirmation(email);
+      loginMessage.textContent =
+        "Supabase Auth accepted a resend request. If this address has an unconfirmed company account, check its inbox and spam folder.";
+  } catch (error) {
+      loginMessage.textContent = formatPartnerAuthFailure(
+        "resend the confirmation email",
+        error,
+      );
+  } finally {
+      startSignupResendCooldown();
+  }
 });
 
 async function refreshAppData() {
@@ -849,7 +974,7 @@ function openCompanySignIn(signUp) {
   loginMessage.textContent = "";
   showPartnerLoginForm();
   setPartnerFormMode(signUp);
-  partnerLoginScreen.showModal();
+  navigateToPage("partners");
 }
 
 document
@@ -866,8 +991,10 @@ document
 
 document
   .getElementById("closePartnerLogin")
-  .addEventListener("click", function () {
-    partnerLoginScreen.close();
+  .addEventListener("click", function (event) {
+    event.preventDefault();
+    if (window.history.length > 1) window.history.back();
+    else navigateToPage("home");
   });
 
 async function sendPasswordResetLink(button) {
@@ -977,9 +1104,22 @@ document
           return;
         }
         const result = await window.WaylineDatabase.signUp(email, password);
+        if (!result || !result.user) {
+          loginMessage.textContent =
+            "Supabase Auth did not return a user for this sign-up request. No confirmation email was confirmed. Try the resend action, or contact support if the problem continues.";
+          return;
+        }
+        if (
+          Array.isArray(result.user.identities) &&
+          result.user.identities.length === 0
+        ) {
+          loginMessage.textContent =
+            "Supabase Auth did not create a new account identity for this address, so no confirmation email was confirmed. If you already started signup, use Resend confirmation email; otherwise try another address or sign in.";
+          return;
+        }
         if (!result.session) {
           loginMessage.textContent =
-            "Check your inbox and confirm your email before signing in. If you can't receive the link, this email isn't available—check the address and try again.";
+            "Supabase Auth accepted the sign-up request, but this app cannot verify email delivery. Check your inbox and spam folder; if no email arrives, use Resend confirmation email. Delivery settings must be checked in Supabase Auth.";
           return;
         }
         currentUser = result.user;
@@ -1027,18 +1167,16 @@ document
       resetCompanyIdleTimer();
       setPartnerPreview(true);
     } catch (error) {
-      const signUpEmailUnavailable =
-        isPartnerSignUp &&
-        /invalid email|email.*invalid|already registered|user already exists|email.*already|already.*email/i.test(
-          error.message || "",
-        );
       const invalidSignIn =
         !isPartnerSignUp &&
         /invalid login credentials|email not confirmed/i.test(
           error.message || "",
         );
-      loginMessage.textContent = signUpEmailUnavailable
-        ? "Email not available. Check the address or use an email account you can access."
+      loginMessage.textContent = isPartnerSignUp
+        ? formatPartnerAuthFailure(
+            "create the account or request its confirmation email",
+            error,
+          )
         : invalidSignIn
           ? "Sign-in failed. Only registered company accounts can sign in. Check your email and password; if you just signed up, verify your email first."
           : error.message || "Could not complete company account sign-in.";
@@ -1106,6 +1244,18 @@ document
   .getElementById("togglePartnerMode")
   .addEventListener("click", function () {
     setPartnerFormMode(!isPartnerSignUp);
+  });
+
+document
+  .getElementById("partnerCreateTab")
+  .addEventListener("click", function () {
+    setPartnerFormMode(true);
+  });
+
+document
+  .getElementById("partnerSignInTab")
+  .addEventListener("click", function () {
+    setPartnerFormMode(false);
   });
 
 document.querySelectorAll("[data-application-next]").forEach(function (button) {
@@ -3165,6 +3315,7 @@ function editSchedule(bus) {
     bus.companyId !== companyPortalStatus.company_id
   )
     return;
+  activateDashboardView("routes");
   editingBusId = bus.id;
   document.getElementById("company").value = bus.company;
   document.getElementById("busName").value = bus.name;
@@ -3215,11 +3366,81 @@ document.getElementById("cancelBusEdit").addEventListener("click", function () {
     "Schedule edit cancelled.";
 });
 
-document.querySelectorAll(".dashboard-nav a").forEach(function (link) {
-  link.addEventListener("click", function () {
-    document.querySelectorAll(".dashboard-nav a").forEach(function (item) {
-      item.classList.toggle("is-active", item === link);
+const dashboardViewDetails = {
+  dashboard: {
+    title: "Dashboard",
+    subtitle: "Welcome to your Wayline Company Portal",
+  },
+  "my-buses": {
+    title: "My Buses",
+    subtitle: "Manage your buses and fleet availability",
+  },
+  routes: {
+    title: "Routes & Schedules",
+    subtitle: "Manage bus schedules, routes and fares",
+  },
+  bookings: {
+    title: "Bookings",
+    subtitle: "Review bookings for your schedules",
+  },
+  analytics: {
+    title: "Analytics",
+    subtitle: "Booking and revenue trends",
+  },
+  profile: {
+    title: "Company Profile",
+    subtitle: "Manage how passengers see your company",
+  },
+  settings: {
+    title: "Settings",
+    subtitle: "Company settings",
+  },
+  ebm: {
+    title: "RRA / EBM",
+    subtitle: "Manage your company tax profile",
+  },
+};
+
+function activateDashboardView(viewName) {
+  const view = Array.from(
+    document.querySelectorAll("[data-dashboard-view-panel]"),
+  ).find(function (panel) {
+    return panel.dataset.dashboardViewPanel === viewName;
+  });
+  const details = dashboardViewDetails[viewName];
+  if (!view || !details) return;
+
+  document
+    .querySelectorAll("[data-dashboard-view-panel]")
+    .forEach(function (panel) {
+      panel.hidden = panel !== view;
     });
+  document.getElementById("managementPanel").dataset.activeView = viewName;
+  document
+    .querySelectorAll(".dashboard-nav [data-dashboard-view]")
+    .forEach(function (item) {
+      const active = item.dataset.dashboardView === viewName;
+      item.classList.toggle("is-active", active);
+      if (active) item.setAttribute("aria-current", "page");
+      else item.removeAttribute("aria-current");
+    });
+
+  document.querySelector(".dashboard-topbar-title h1").textContent =
+    details.title;
+  document.querySelector(".dashboard-topbar-title p").textContent =
+    details.subtitle;
+  document.querySelector(".dashboard-content").scrollTop = 0;
+  const menuToggle = document.getElementById("dashboardMenuToggle");
+  if (menuToggle) {
+    document.getElementById("managementPanel").classList.remove("sidebar-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
+}
+
+document.querySelectorAll("[data-dashboard-view]").forEach(function (control) {
+  control.addEventListener("click", function (event) {
+    event.preventDefault();
+    activateDashboardView(control.dataset.dashboardView);
   });
 });
 
@@ -4033,13 +4254,13 @@ if (recoveryError.get("error_code") === "otp_expired") {
   window.history.replaceState(
     null,
     "",
-    window.location.pathname + window.location.search,
+    window.location.pathname + window.location.search + "#/partners",
   );
   showPartnerLoginForm();
   setPartnerFormMode(false);
   loginMessage.textContent =
     "This email link has expired or was already used. Request a fresh confirmation or password-reset email, then open the newest link once. Use Create a company account for email confirmation or Forgot your password for a reset.";
-  partnerLoginScreen.showModal();
+  navigateToPage("partners");
 }
 
 initializeApp().catch(function (error) {

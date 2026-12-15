@@ -32,8 +32,34 @@
         return result.data;
     }
 
+    function throwAuthError(result) {
+        if (result.error) {
+            const error = new Error(result.error.message || "Supabase Auth returned an error.");
+            error.name = result.error.name || "AuthApiError";
+            if (result.error.status) error.status = result.error.status;
+            if (result.error.code) error.code = result.error.code;
+            throw error;
+        }
+        return result.data;
+    }
+
     function normalizeEmail(email) {
         return String(email || "").trim().toLowerCase();
+    }
+
+    function getAuthRedirectUrl() {
+        const location = window.location;
+        if (
+            location &&
+            (location.protocol === "http:" || location.protocol === "https:")
+        ) {
+            return new URL(location.pathname || "/", location.origin).toString();
+        }
+        const siteUrl = (config.siteUrl || "").trim();
+        if (!siteUrl) {
+            throw new Error("Set the published Wayline URL in config.js before requesting an email link.");
+        }
+        return siteUrl;
     }
 
     function isValidEmail(email) {
@@ -752,10 +778,8 @@
     async function sendPasswordRecovery(email) {
         const normalizedEmail = normalizeEmail(email);
         if (!isValidEmail(normalizedEmail)) throw new Error("Enter a valid email address.");
-        const siteUrl = (config.siteUrl || "").trim();
-        if (!siteUrl) throw new Error("Set the published Wayline URL in config.js before requesting a password reset.");
         const result = await supabase.auth.resetPasswordForEmail(normalizedEmail, {
-            redirectTo: siteUrl
+            redirectTo: getAuthRedirectUrl()
         });
         throwIfError(result);
     }
@@ -772,17 +796,28 @@
         if (!isValidEmail(normalizedEmail)) throw new Error("Enter a valid company email address.");
         const passwordError = getPasswordValidationError(password);
         if (passwordError) throw new Error(passwordError);
-        const siteUrl = (config.siteUrl || "").trim();
-        if (!siteUrl) throw new Error("Set the published Wayline URL in config.js before creating a company account.");
         const result = await supabase.auth.signUp({
             email: normalizedEmail,
             password: password,
             options: {
                 data: { company_name: "Company application" },
-                emailRedirectTo: siteUrl
+                emailRedirectTo: getAuthRedirectUrl()
             }
         });
-        return throwIfError(result);
+        return throwAuthError(result);
+    }
+
+    async function resendSignupConfirmation(email) {
+        const normalizedEmail = normalizeEmail(email);
+        if (!isValidEmail(normalizedEmail)) throw new Error("Enter a valid company email address.");
+        const result = await supabase.auth.resend({
+            type: "signup",
+            email: normalizedEmail,
+            options: {
+                emailRedirectTo: getAuthRedirectUrl()
+            }
+        });
+        return throwAuthError(result);
     }
 
     async function signOut() {
@@ -831,6 +866,7 @@
         sendPasswordRecovery: sendPasswordRecovery,
         updatePassword: updatePassword,
         signUp: signUp,
+        resendSignupConfirmation: resendSignupConfirmation,
         signOut: signOut
     };
 })();

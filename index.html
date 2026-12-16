@@ -739,27 +739,39 @@
                     <p class="eyebrow">WAYLINE PARTNERS</p>
                     <h2 id="companyApplicationTitle">Company verification</h2>
                 </div>
-                <button class="header-button" id="applicationLogout" type="button">Sign out</button>
+                <button class="button button-secondary header-button" id="applicationLogout" type="button">Sign out</button>
             </header>
-            <div class="application-status-card">
-                <p class="eyebrow">APPLICATION STATUS</p>
-                <h3 id="companyApplicationStatus">Not submitted</h3>
-                <p id="companyApplicationMessage" role="status" aria-live="polite"></p>
-                <p id="companyApplicationReviewNotes" class="application-review-notes" hidden></p>
-            </div>
-            <form id="companyApplicationForm" class="application-form" enctype="multipart/form-data" novalidate>
-                <div>
-                    <p class="eyebrow">COMPANY APPLICATION</p>
-                    <h3>Register your transport company</h3>
-                    <p class="section-note">Complete each step in order. Progress is saved when you continue, and company schedules stay locked until your application and EBM information are approved.</p>
-                </div>
-                <ol class="application-progress" id="applicationProgress" aria-label="Company application progress">
-                    <li data-progress-step="1">1. Account</li>
-                    <li data-progress-step="2">2. Company details</li>
-                    <li data-progress-step="3">3. Registration and licence</li>
-                    <li data-progress-step="4">4. RRA / EBM</li>
-                    <li data-progress-step="5">5. Documents and review</li>
-                </ol>
+            <div class="application-layout">
+                <aside class="application-sidebar">
+                    <div class="application-status-card">
+                        <p class="eyebrow">APPLICATION STATUS</p>
+                        <h3 id="companyApplicationStatus">Not submitted</h3>
+                        <p id="companyApplicationMessage" role="status" aria-live="polite"></p>
+                        <p id="companyApplicationReviewNotes" class="application-review-notes" hidden></p>
+                    </div>
+                    <section class="application-stepper-card" aria-label="Application steps">
+                        <p class="eyebrow">COMPANY APPLICATION</p>
+                        <h3>Register your transport company</h3>
+                        <ol class="application-progress" id="applicationProgress" aria-label="Company application progress">
+                            <li data-progress-step="1"><span class="application-step-number">1</span><span class="application-step-label">Account</span><span class="application-step-lock" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></span></li>
+                            <li data-progress-step="2"><span class="application-step-number">2</span><span class="application-step-label">Company details</span><span class="application-step-lock" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></span></li>
+                            <li data-progress-step="3"><span class="application-step-number">3</span><span class="application-step-label">Registration and licence</span><span class="application-step-lock" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></span></li>
+                            <li data-progress-step="4"><span class="application-step-number">4</span><span class="application-step-label">RRA / EBM</span><span class="application-step-lock" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></span></li>
+                            <li data-progress-step="5"><span class="application-step-number">5</span><span class="application-step-label">Documents and review</span><span class="application-step-lock" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg></span></li>
+                        </ol>
+                        <p class="section-note">Complete each step in order. Progress is saved when you continue, and company schedules stay locked until your application and EBM information are approved.</p>
+                    </section>
+                    <p class="field-hint application-help">Need help? <a href="mailto:muvunyieric25@gmail.com">Contact Wayline support</a>.</p>
+                </aside>
+                <section class="application-step-card" aria-label="Current application step">
+                    <header class="application-step-card-header">
+                        <p class="eyebrow" id="applicationStepCount">Step 2 of 5</p>
+                        <h3 id="applicationCurrentStepTitle" tabindex="-1">Company details</h3>
+                        <div class="application-progress-segments" aria-label="Progress">
+                            <span class="is-done"></span><span class="is-current"></span><span></span><span></span><span></span>
+                        </div>
+                    </header>
+                    <form id="companyApplicationForm" class="application-form" enctype="multipart/form-data" novalidate>
                 <section class="application-step application-fields" data-application-step="2" aria-labelledby="applicationCompanyStepTitle">
                     <h4 id="applicationCompanyStepTitle" class="field-wide">Step 2: Company details</h4>
                     <div class="field">
@@ -827,7 +839,7 @@
                         <textarea id="applicationAllowedRoutes" name="allowedRoutesAreas" minlength="2" maxlength="1000" rows="2" required></textarea>
                     </div>
                     <div class="field-wide application-step-actions">
-                        <button class="button button-text" type="button" data-application-previous="2">Back</button>
+                        <button class="button button-secondary" type="button" data-application-previous="2">Back</button>
                         <button class="button button-primary" type="button" data-application-next="4">Save and continue</button>
                     </div>
                 </section>
@@ -869,16 +881,20 @@
                         <small class="field-hint">The required credential fields are not yet confirmed with RRA. Leave blank until RRA provides the official field list. Saved credentials are encrypted and never returned to this page.</small>
                     </div>
                     <div class="field field-wide">
-                        <label for="applicationEbmCertificate">RRA / EBM registration certificate</label>
-                        <input id="applicationEbmCertificate" name="ebmCertificate" type="file" accept="application/pdf,image/jpeg,image/png,image/webp">
-                        <small class="field-hint" id="applicationEbmCertificateStatus">PDF, JPG, PNG, or WebP up to 10 MB. Upload your company's certificate from RRA.</small>
+                        <label class="application-file-upload" for="applicationEbmCertificate">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>
+                            <span>RRA / EBM registration certificate</span>
+                            <small class="field-hint" id="applicationEbmCertificateStatus">PDF, JPG, PNG, or WebP up to 10 MB. Upload your company's certificate from RRA.</small>
+                            <input id="applicationEbmCertificate" name="ebmCertificate" type="file" accept="application/pdf,image/jpeg,image/png,image/webp">
+                        </label>
+                        <div class="application-selected-file" hidden><span data-file-name></span><button type="button" data-file-remove>Remove</button></div>
                     </div>
                     <label class="field-wide route-check-label" for="applicationEbmOwnerConfirmation">
                         <input id="applicationEbmOwnerConfirmation" type="checkbox" required>
                         <span>I confirm this is my company's own RRA information and I am authorized to use it.</span>
                     </label>
                     <div class="field-wide application-step-actions">
-                        <button class="button button-text" type="button" data-application-previous="3">Back</button>
+                        <button class="button button-secondary" type="button" data-application-previous="3">Back</button>
                         <button class="button button-primary" type="button" data-application-next="5">Save and continue</button>
                     </div>
                 </section>
@@ -886,28 +902,41 @@
                     <h4 id="applicationDocumentsStepTitle" class="field-wide">Step 5: Documents and review</h4>
                     <p id="applicationReviewSummary" class="section-note field-wide"></p>
                     <div class="field field-wide">
-                        <label for="applicationBusinessDocument">Business registration document</label>
-                        <input id="applicationBusinessDocument" name="businessDocument" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" required>
-                        <small class="field-hint">PDF, JPG, PNG, or WebP; maximum 10 MB. Do not upload unrelated personal documents.</small>
+                        <label class="application-file-upload" for="applicationBusinessDocument">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>
+                            <span>Business registration document</span>
+                            <small class="field-hint">PDF, JPG, PNG, or WebP; maximum 10 MB. Do not upload unrelated personal documents.</small>
+                            <input id="applicationBusinessDocument" name="businessDocument" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" required>
+                        </label>
+                        <div class="application-selected-file" hidden><span data-file-name></span><button type="button" data-file-remove>Remove</button></div>
                     </div>
                     <div class="field field-wide">
-                        <label for="applicationTransportLicense">Transport operating licence / authorization</label>
-                        <input id="applicationTransportLicense" name="transportLicense" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" required>
-                        <small class="field-hint">PDF, JPG, PNG, or WebP; maximum 10 MB. A valid transport licence is required.</small>
+                        <label class="application-file-upload" for="applicationTransportLicense">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>
+                            <span>Transport operating licence / authorization</span>
+                            <small class="field-hint">PDF, JPG, PNG, or WebP; maximum 10 MB. A valid transport licence is required.</small>
+                            <input id="applicationTransportLicense" name="transportLicense" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" required>
+                        </label>
+                        <div class="application-selected-file" hidden><span data-file-name></span><button type="button" data-file-remove>Remove</button></div>
                     </div>
                     <div class="field field-wide">
-                        <label for="applicationRepresentativeIdDocument">Representative ID document</label>
-                        <input id="applicationRepresentativeIdDocument" name="representativeIdDocument" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" required>
-                        <small class="field-hint">PDF, JPG, PNG, or WebP; maximum 10 MB. Stored in private company document storage.</small>
+                        <label class="application-file-upload" for="applicationRepresentativeIdDocument">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>
+                            <span>Representative ID document</span>
+                            <small class="field-hint">PDF, JPG, PNG, or WebP; maximum 10 MB. Stored in private company document storage.</small>
+                            <input id="applicationRepresentativeIdDocument" name="representativeIdDocument" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" required>
+                        </label>
+                        <div class="application-selected-file" hidden><span data-file-name></span><button type="button" data-file-remove>Remove</button></div>
                     </div>
                     <div class="field-wide application-step-actions">
-                        <button class="button button-text" type="button" data-application-previous="4">Back</button>
+                        <button class="button button-secondary" type="button" data-application-previous="4">Back</button>
                         <button class="button button-primary" id="submitCompanyApplication" type="submit">Submit for review</button>
                     </div>
                     <p id="companyApplicationFormMessage" class="form-message field-wide" role="status" aria-live="polite"></p>
                 </section>
             </form>
-            <p class="field-hint">Need help? <a href="mailto:muvunyieric25@gmail.com">Contact Wayline support</a>.</p>
+                </section>
+            </div>
         </section>
         <section class="company-dashboard" id="managementPanel" hidden aria-label="Company dashboard">
             <aside class="dashboard-sidebar">

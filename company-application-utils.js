@@ -99,11 +99,19 @@
         return days <= 30;
     }
 
+    function getLocalApplicationPreviewStep(hostname, search) {
+        const localHosts = ["localhost", "127.0.0.1", "::1", "[::1]"];
+        if (!localHosts.includes(String(hostname || "").toLowerCase())) return null;
+        const step = new URLSearchParams(search || "").get("step");
+        return ["3", "4", "5"].includes(step) ? Number(step) : null;
+    }
+
     const api = {
         parseDate: parseDate,
         validateCompanyApplication: validateCompanyApplication,
         validateCompanyEbmInformation: validateCompanyEbmInformation,
-        isLicenceExpiring: isLicenceExpiring
+        isLicenceExpiring: isLicenceExpiring,
+        getLocalApplicationPreviewStep: getLocalApplicationPreviewStep
     };
 
     if (typeof module !== "undefined" && module.exports) module.exports = api;

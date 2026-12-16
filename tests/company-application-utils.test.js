@@ -5,7 +5,8 @@ const assert = require("node:assert/strict");
 const {
     validateCompanyApplication,
     validateCompanyEbmInformation,
-    isLicenceExpiring
+    isLicenceExpiring,
+    getLocalApplicationPreviewStep
 } = require("../company-application-utils");
 
 const validApplication = {
@@ -71,6 +72,19 @@ test("warns for expired licences and licences expiring within 30 days", function
     assert.equal(isLicenceExpiring("2026-05-31", "2026-06-01"), true);
     assert.equal(isLicenceExpiring("2026-07-02", "2026-06-01"), false);
     assert.equal(isLicenceExpiring("invalid", "2026-06-01"), false);
+});
+
+test("allows localhost application previews for steps 3 through 5 only", function() {
+    assert.equal(getLocalApplicationPreviewStep("localhost", "?step=3"), 3);
+    assert.equal(getLocalApplicationPreviewStep("127.0.0.1", "?step=4"), 4);
+    assert.equal(getLocalApplicationPreviewStep("::1", "?step=5"), 5);
+    assert.equal(getLocalApplicationPreviewStep("localhost", "?step=2"), null);
+});
+
+test("does not allow application previews on public hosts or for invalid steps", function() {
+    assert.equal(getLocalApplicationPreviewStep("wayline.example", "?step=3"), null);
+    assert.equal(getLocalApplicationPreviewStep("localhost", "?step=6"), null);
+    assert.equal(getLocalApplicationPreviewStep("localhost", "?step=3.0"), null);
 });
 
 test("accepts complete company EBM information with an existing certificate", function() {

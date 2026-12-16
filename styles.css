@@ -4069,3 +4069,698 @@ button[id$="Next"]:not(:disabled):active {
     transition: none;
   }
 }
+
+/* Company application verification */
+.company-page #companyApplicationPanel {
+  box-sizing: border-box;
+  display: flex;
+  width: min(calc(100% - 48px), 1200px);
+  height: 100%;
+  max-height: 100%;
+  flex-direction: column;
+  gap: 16px;
+  margin: auto;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+}
+
+.application-portal-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.application-portal-header .eyebrow {
+  margin: 0 0 4px;
+  color: var(--wayline-yellow) !important;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.application-portal-header h2 {
+  margin: 0;
+  color: var(--wayline-white);
+  font-size: 36px !important;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.application-portal-header .header-button {
+  height: 42px;
+  min-height: 42px;
+  flex: 0 0 auto;
+  padding: 0 18px !important;
+  white-space: nowrap;
+}
+
+.application-layout {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: minmax(280px, 320px) minmax(0, 1fr);
+  gap: 32px;
+}
+
+.application-sidebar,
+.application-step-card {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--wayline-border);
+  border-radius: var(--wayline-radius);
+  padding: 28px;
+  color: var(--wayline-white);
+  background: rgba(10, 20, 64, 0.78);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+.application-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: auto;
+}
+
+.application-status-card {
+  flex: 0 0 auto;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none;
+}
+
+.application-status-card .eyebrow,
+.application-stepper-card > .eyebrow {
+  margin: 0 0 4px;
+  color: var(--wayline-yellow) !important;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.application-status-card h3 {
+  display: inline-flex;
+  min-height: 26px;
+  align-items: center;
+  margin: 0 0 6px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 3px 11px;
+  color: var(--wayline-white);
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.application-status-card h3[data-status="not_submitted"] {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.application-status-card h3[data-status="pending"],
+.application-status-card h3[data-status="under_review"] {
+  border-color: var(--wayline-yellow);
+  color: var(--wayline-navy);
+  background: var(--wayline-yellow);
+}
+
+.application-status-card h3[data-status="approved"] {
+  border-color: #37C990;
+  color: var(--wayline-navy);
+  background: #37C990;
+}
+
+.application-status-card h3[data-status="rejected"],
+.application-status-card h3[data-status="suspended"] {
+  border-color: #FF5C68;
+  color: var(--wayline-white);
+  background: #FF5C68;
+}
+
+.application-status-card > p:not(.eyebrow) {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.application-status-card .application-review-notes {
+  margin-top: 8px !important;
+}
+
+.application-stepper-card {
+  flex: 0 0 auto;
+}
+
+.application-stepper-card h3 {
+  margin: 0 0 8px;
+  color: var(--wayline-white);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.application-progress {
+  position: relative;
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.application-progress::before {
+  position: absolute;
+  top: 16px;
+  bottom: 16px;
+  left: 15px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.22);
+  content: "";
+}
+
+.application-progress li {
+  position: relative;
+  display: grid;
+  min-height: 32px;
+  grid-template-columns: 32px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 3px 4px 3px 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.application-progress li:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.application-progress li:active {
+  background: rgba(255, 194, 14, 0.12);
+}
+
+.application-step-number {
+  z-index: 1;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.72);
+  background: var(--wayline-navy);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.application-step-label {
+  min-width: 0;
+}
+
+.application-step-lock {
+  display: grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+}
+
+.application-step-lock svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.application-progress li.is-complete,
+.application-progress li.is-current {
+  color: var(--wayline-white);
+  opacity: 1;
+}
+
+.application-progress li.is-current {
+  font-weight: 700;
+}
+
+.application-progress li.is-complete .application-step-number {
+  border-color: #37C990;
+  color: var(--wayline-navy);
+  background: #37C990;
+  font-size: 0;
+}
+
+.application-progress li.is-complete .application-step-number::after {
+  content: "✓";
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.application-progress li.is-current .application-step-number {
+  border-color: var(--wayline-yellow);
+  color: var(--wayline-navy);
+  background: var(--wayline-yellow);
+}
+
+.application-progress li.is-complete .application-step-lock,
+.application-progress li.is-current .application-step-lock {
+  visibility: hidden;
+}
+
+.application-stepper-card .section-note {
+  margin: 4px 0 0;
+  border-left: 3px solid var(--wayline-yellow);
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(91, 174, 255, 0.12);
+  font-size: 13px !important;
+  line-height: 1.5;
+}
+
+.application-help {
+  flex: 0 0 auto;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72) !important;
+  font-size: 11px !important;
+}
+
+.application-help a {
+  color: var(--wayline-yellow);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.application-help a:hover,
+.application-help a:active {
+  color: var(--wayline-white);
+}
+
+.application-step-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.application-step-card-header {
+  flex: 0 0 auto;
+  margin-bottom: 12px;
+}
+
+.application-step-card-header .eyebrow {
+  margin: 0 0 4px;
+  color: var(--wayline-yellow) !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.application-step-card-header h3 {
+  margin: 0 0 15px;
+  color: var(--wayline-white);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.application-progress-segments {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.application-progress-segments span {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.application-progress-segments span.is-done,
+.application-progress-segments span.is-current {
+  background: var(--wayline-yellow);
+}
+
+.application-form {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.application-fields {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 13px 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 4px 8px 0 0;
+  scrollbar-color: rgba(255, 194, 14, 0.55) rgba(255, 255, 255, 0.08);
+  scrollbar-width: thin;
+}
+
+.application-fields > h4 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.application-fields .field-wide {
+  grid-column: 1 / -1;
+}
+
+.application-fields .field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.application-fields .field > label:not(.application-file-upload),
+.application-fields .field-label {
+  color: var(--wayline-white);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.application-fields input:not([type="checkbox"]):not([type="file"]),
+.application-fields select {
+  height: 46px !important;
+  min-height: 46px !important;
+  border-radius: 12px !important;
+}
+
+.application-fields input:not([type="checkbox"]):not([type="file"]):hover,
+.application-fields select:hover,
+.application-fields textarea:hover {
+  border-color: rgba(255, 255, 255, 0.52) !important;
+}
+
+.application-fields input:not([type="checkbox"]):not([type="file"]):active,
+.application-fields select:active,
+.application-fields textarea:active {
+  border-color: var(--wayline-yellow) !important;
+}
+
+.application-fields textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.application-fields .field-hint {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72) !important;
+  font-size: 11px !important;
+  line-height: 1.4;
+}
+
+.application-fields .section-note {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px !important;
+  line-height: 1.45;
+}
+
+.application-fields .application-step-actions {
+  position: sticky;
+  z-index: 2;
+  bottom: -1px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 12px 0 1px;
+  background: rgba(10, 20, 64, 0.96);
+}
+
+.application-fields .application-step-actions .button {
+  min-height: 50px;
+}
+
+.application-fields .application-step-actions .button-primary {
+  margin-left: auto;
+}
+
+.application-fields .route-check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13px;
+}
+
+.application-file-upload {
+  position: relative;
+  display: flex;
+  min-height: 112px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px dashed rgba(255, 255, 255, 0.48);
+  border-radius: 12px;
+  padding: 14px;
+  color: var(--wayline-white);
+  background: rgba(255, 255, 255, 0.04);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.application-file-upload:hover,
+.application-file-upload:focus-within {
+  border-color: var(--wayline-yellow);
+  background: rgba(255, 194, 14, 0.08);
+}
+
+.application-file-upload:active {
+  background: rgba(255, 194, 14, 0.16);
+}
+
+.application-file-upload:focus-within {
+  outline: 2px solid var(--wayline-yellow);
+  outline-offset: 3px;
+}
+
+.application-file-upload > svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: var(--wayline-yellow);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.application-file-upload > span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.application-file-upload .field-hint {
+  font-size: 11px !important;
+}
+
+.application-file-upload input[type="file"] {
+  position: absolute;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 1px !important;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  opacity: 0;
+}
+
+.application-selected-file:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9px;
+  padding: 7px 10px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.application-selected-file > span {
+  min-width: 0;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.application-selected-file button {
+  flex: 0 0 auto;
+  border: 0;
+  padding: 4px 7px;
+  color: var(--wayline-yellow);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.application-selected-file button:hover {
+  text-decoration: underline;
+}
+
+.application-selected-file button:active {
+  transform: scale(0.96);
+}
+
+.application-fields :is(input, select, textarea, button, a):focus-visible,
+.application-help a:focus-visible,
+.application-selected-file button:focus-visible {
+  outline: 2px solid var(--wayline-yellow) !important;
+  outline-offset: 3px !important;
+}
+
+.application-fields input[aria-invalid="true"],
+.application-fields select[aria-invalid="true"],
+.application-fields textarea[aria-invalid="true"] {
+  border-color: #FF5C68 !important;
+}
+
+.application-fields .form-message {
+  margin: 0;
+  color: #FF7B83;
+  font-size: 13px;
+}
+
+@media (max-width: 767px) {
+  .company-page {
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  .company-page #companyApplicationPanel {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    flex: 0 0 auto;
+    align-self: stretch;
+    gap: 12px;
+    margin: 0;
+    overflow: visible;
+  }
+
+  .application-portal-header h2 {
+    font-size: clamp(28px, 8vw, 36px) !important;
+  }
+
+  .application-layout {
+    flex: 0 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    overflow: visible;
+  }
+
+  .application-sidebar {
+    display: contents;
+  }
+
+  .application-sidebar,
+  .application-step-card {
+    padding: 18px;
+  }
+
+  .application-status-card {
+    grid-row: 1;
+    border: 1px solid var(--wayline-border) !important;
+    border-radius: var(--wayline-radius) !important;
+    padding: 16px !important;
+    background: rgba(10, 20, 64, 0.78) !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2) !important;
+    backdrop-filter: blur(12px);
+  }
+
+  .application-stepper-card {
+    display: none;
+  }
+
+  .application-step-card {
+    grid-row: 2;
+    height: min(72vh, 640px);
+    min-height: min(520px, 72vh);
+  }
+
+  .application-step-card-header {
+    display: grid;
+    grid-template-areas:
+      "count progress"
+      "title title";
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 7px 12px;
+    margin-bottom: 10px;
+  }
+
+  .application-step-card-header .eyebrow {
+    grid-area: count;
+    margin: 0;
+  }
+
+  .application-step-card-header h3 {
+    grid-area: title;
+  }
+
+  .application-progress-segments {
+    grid-area: progress;
+  }
+
+  .application-step-card-header h3 {
+    margin-bottom: 12px;
+    font-size: 23px;
+  }
+
+  .application-progress-segments {
+    gap: 5px;
+  }
+
+  .application-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-right: 2px;
+  }
+
+  .application-fields .field-wide {
+    grid-column: auto;
+  }
+
+  .application-fields .application-step-actions {
+    grid-column: 1;
+  }
+
+  .application-help {
+    grid-row: 3;
+    margin: 0 0 4px;
+    padding: 0 3px;
+  }
+}

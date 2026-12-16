@@ -90,6 +90,7 @@ const passwordRecoveryForm = document.getElementById("passwordRecoveryForm");
 let activePage = "home";
 let companyPortalStatus = null;
 let applicationWizardStep = 2;
+let localCompanyApplicationPreview = false;
 let passengerNames = [];
 let companyMfaFactorId = null;
 let companyMfaSetupFactorId = null;
@@ -392,7 +393,9 @@ function renderCompanyPortalStatus(status) {
   const statusElement = document.getElementById("companyApplicationStatus");
   statusElement.textContent =
     statusLabels[applicationStatus] || "Not submitted";
-  statusElement.dataset.status = applicationStatus || "pending";
+  statusElement.dataset.status = submitted
+    ? applicationStatus || "pending"
+    : "not_submitted";
   document.getElementById("companyApplicationMessage").textContent =
     messages[applicationStatus] || messages.pending;
 
@@ -569,7 +572,56 @@ function setApplicationWizardStep(step) {
     '[data-application-step="' + applicationWizardStep + '"]',
   );
   const heading = activeStep && activeStep.querySelector("h4");
-  if (heading) heading.focus({ preventScroll: true });
+  if (heading) {
+    document.getElementById("applicationStepCount").textContent =
+      "Step " + applicationWizardStep + " of 5";
+    document.getElementById("applicationCurrentStepTitle").textContent =
+      heading.textContent.replace(/^Step \d+:\s*/, "");
+    document
+      .getElementById("applicationCurrentStepTitle")
+      .focus({ preventScroll: true });
+  }
+  document
+    .querySelectorAll(".application-progress-segments span")
+    .forEach(function (segment, index) {
+      segment.classList.toggle("is-done", index + 1 < applicationWizardStep);
+      segment.classList.toggle("is-current", index + 1 === applicationWizardStep);
+    });
+}
+
+function updateCompanyApplicationFileSelection(input) {
+  const file = input.files[0];
+  const selection = input
+    .closest(".field")
+    .querySelector(".application-selected-file");
+  selection.hidden = !file;
+  selection.querySelector("[data-file-name]").textContent = file
+    ? file.name
+    : "";
+}
+
+function showLocalCompanyApplicationPreview() {
+  const step = companyApplicationUtils.getLocalApplicationPreviewStep(
+    window.location.hostname,
+    window.location.search,
+  );
+  if (!step) return;
+
+  localCompanyApplicationPreview = true;
+  navigateToPage("company");
+  companyPortalEntry.hidden = true;
+  managementPanel.hidden = true;
+  companyApplicationPanel.hidden = false;
+  document.getElementById("applicationLogout").hidden = false;
+  document.getElementById("companyApplicationStatus").textContent =
+    "Not submitted";
+  document.getElementById("companyApplicationStatus").dataset.status =
+    "not_submitted";
+  document.getElementById("companyApplicationMessage").textContent =
+    "Complete each company application step and submit all required documents for review.";
+  document.getElementById("companyApplicationReviewNotes").hidden = true;
+  document.getElementById("companyApplicationForm").hidden = false;
+  setApplicationWizardStep(step);
 }
 
 function getCompanyApplicationValues() {
@@ -643,6 +695,7 @@ function getCompanyApplicationValues() {
 }
 
 async function saveAndContinueCompanyApplication(nextStep) {
+  if (localCompanyApplicationPreview) return;
   const application = getCompanyApplicationValues();
   const activePanel = document.querySelector(
     '[data-application-step="' + applicationWizardStep + '"]',
@@ -1260,6 +1313,7 @@ document
 
 document.querySelectorAll("[data-application-next]").forEach(function (button) {
   button.addEventListener("click", function () {
+    if (localCompanyApplicationPreview) return;
     saveAndContinueCompanyApplication(Number(button.dataset.applicationNext));
   });
 });
@@ -1276,6 +1330,7 @@ document
   .getElementById("companyApplicationForm")
   .addEventListener("submit", async function (event) {
     event.preventDefault();
+    if (localCompanyApplicationPreview) return;
     const form = event.currentTarget;
     if (applicationWizardStep !== 5) {
       await saveAndContinueCompanyApplication(applicationWizardStep + 1);
@@ -1405,6 +1460,7 @@ document.getElementById("partnerLogout").addEventListener("click", function () {
 document
   .getElementById("applicationLogout")
   .addEventListener("click", function () {
+    if (localCompanyApplicationPreview) return;
     signOutCompany(this);
   });
 
@@ -1426,6 +1482,31 @@ document
         companyPortalStatus &&
         companyPortalStatus.ebm_registration_certificate_path
       );
+  });
+
+document
+  .querySelectorAll(".application-file-upload input[type='file']")
+  .forEach(function (input) {
+    input.addEventListener("change", function () {
+      updateCompanyApplicationFileSelection(input);
+    });
+    input
+      .closest(".field")
+      .querySelector("[data-file-remove]")
+      .addEventListener("click", function () {
+        input.value = "";
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+  });
+
+document
+  .getElementById("companyApplicationForm")
+  .addEventListener("reset", function () {
+    window.setTimeout(function () {
+      document
+        .querySelectorAll(".application-file-upload input[type='file']")
+        .forEach(updateCompanyApplicationFileSelection);
+    }, 0);
   });
 
 document
@@ -4268,7 +4349,7 @@ initializeApp().catch(function (error) {
   searchMessage.textContent =
     "Could not connect to the shared booking database. Check your internet connection and reload the page.";
   console.error(error);
-});
+}).then(showLocalCompanyApplicationPreview);
 
 let activeTripDetailBus = null;
 
